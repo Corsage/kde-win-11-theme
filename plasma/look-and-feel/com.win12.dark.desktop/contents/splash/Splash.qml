@@ -36,7 +36,7 @@ Rectangle {
                     ctx.reset();
                     ctx.lineWidth = 3;
                     ctx.lineCap = "round";
-                    ctx.strokeStyle = "#4cc2ff";
+                    ctx.strokeStyle = "#a855f7";
                     ctx.beginPath();
                     ctx.arc(width / 2, height / 2, 13, 0, Math.PI * 1.35);
                     ctx.stroke();
