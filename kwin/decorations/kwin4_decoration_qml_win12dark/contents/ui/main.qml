@@ -208,8 +208,8 @@ Decoration {
         ButtonGroup {
             id: rightButtonGroup
             z: 10
-            height: 20
-            spacing: 4
+            height: root.titleHeight
+            spacing: 0
             explicitSpacer: 20
             buttons: options.titleButtonsRight
             menuButton: menuBtnComponent
@@ -219,9 +219,7 @@ Decoration {
             closeButton: closeBtnComponent
             anchors {
                 top: titleRow.top
-                topMargin: 8
                 right: titleRow.right
-                rightMargin: 8
             }
         }
     }
@@ -235,17 +233,20 @@ Decoration {
         }
     }
 
-    // Minimize Button (Native DecorationButton, 32x20)
+    // Minimize Button (Native DecorationButton, 46x36 full titlebar height)
     Component {
         id: minBtnComponent
         DecorationButton {
             id: btn
             buttonType: DecorationOptions.DecorationButtonMinimize
-            width: 32
-            height: 20
+            width: 46
+            height: root.titleHeight
             Rectangle {
                 anchors.fill: parent
-                radius: 4
+                topLeftRadius: 0
+                topRightRadius: 0
+                bottomLeftRadius: 0
+                bottomRightRadius: 0
                 color: btn.pressed ? Qt.rgba(1, 1, 1, 0.06)
                      : (btn.hovered ? Qt.rgba(1, 1, 1, 0.10) : "transparent")
                 Rectangle {
@@ -259,17 +260,20 @@ Decoration {
         }
     }
 
-    // Maximize / Restore Button (Native DecorationButton, 32x20)
+    // Maximize / Restore Button (Native DecorationButton, 46x36 full titlebar height)
     Component {
         id: maxBtnComponent
         DecorationButton {
             id: btn
             buttonType: DecorationOptions.DecorationButtonMaximizeRestore
-            width: 32
-            height: 20
+            width: 46
+            height: root.titleHeight
             Rectangle {
                 anchors.fill: parent
-                radius: 4
+                topLeftRadius: 0
+                topRightRadius: 0
+                bottomLeftRadius: 0
+                bottomRightRadius: 0
                 color: btn.pressed ? Qt.rgba(1, 1, 1, 0.06)
                      : (btn.hovered ? Qt.rgba(1, 1, 1, 0.10) : "transparent")
                 Rectangle {
@@ -285,17 +289,27 @@ Decoration {
         }
     }
 
-    // Close Button (Native DecorationButton, 32x20, #C42B1C red hover)
+    // Close Button (Native DecorationButton, 46x36 full titlebar height, #C42B1C red hover)
     Component {
         id: closeBtnComponent
         DecorationButton {
             id: btn
+            readonly property bool inLeftGroup: {
+                var p = btn.parent;
+                while (p && p !== leftButtonGroup && p !== rightButtonGroup) {
+                    p = p.parent;
+                }
+                return p === leftButtonGroup;
+            }
             buttonType: DecorationOptions.DecorationButtonClose
-            width: 32
-            height: 20
+            width: 46
+            height: root.titleHeight
             Rectangle {
                 anchors.fill: parent
-                radius: 4
+                topLeftRadius: btn.inLeftGroup ? root.cornerRadius : 0
+                topRightRadius: btn.inLeftGroup ? 0 : root.cornerRadius
+                bottomLeftRadius: 0
+                bottomRightRadius: 0
                 color: btn.pressed ? "#b12618"
                      : (btn.hovered ? "#c42b1c" : "transparent")
                 Item {

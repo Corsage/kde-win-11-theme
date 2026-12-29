@@ -7,11 +7,11 @@
             }
         ],
         "Category": "Windows and Tasks",
-        "Description": "Glassmorphic Task View button that invokes KWin Overview.",
+        "Description": "Switch between open windows and desktops.",
         "Icon": "win12-taskview",
         "Id": "com.win12.taskview",
         "License": "GPL-3.0-or-later",
-        "Name": "Midnight Glass Task View",
+        "Name": "Task View",
         "Version": "1.0.0"
     },
     "X-Plasma-API-Minimum-Version": "6.0"

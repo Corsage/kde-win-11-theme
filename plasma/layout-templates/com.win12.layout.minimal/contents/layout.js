@@ -76,14 +76,13 @@ for (var k = 0; k < verifiedPins.length; k++) {
     verifiedTaskLaunchers.push("applications:" + verifiedPins[k]);
 }
 
-// Left: Start Menu + Search + Task View + Pinned/Running Apps
+// Left: Start Menu + Task View + Pinned/Running Apps
 var startMenu = panel.addWidget("com.win12.startmenu");
 startMenu.globalShortcut = "Alt+F1";
 startMenu.currentConfigGroup = ["General"];
 startMenu.writeConfig("pinnedApps", verifiedPins);
 startMenu.writeConfig("pinsInitialized", true);
 
-panel.addWidget("com.win12.searchpill");
 panel.addWidget("com.win12.taskview");
 
 var tasks = panel.addWidget("org.kde.plasma.icontasks");
@@ -117,8 +116,10 @@ trayClockSpacer.writeConfig("length", 12);
 var clock = panel.addWidget("org.kde.plasma.digitalclock");
 clock.currentConfigGroup = ["Appearance"];
 clock.writeConfig("autoFontAndSize", false);
-clock.writeConfig("fontSize", 12);
-clock.writeConfig("fontWeight", 600);
+clock.writeConfig("fontFamily", "Noto Sans");
+clock.writeConfig("fontWeight", 400);
+clock.writeConfig("fontStyleName", "Regular");
+clock.writeConfig("fontSize", 10);
 clock.writeConfig("showDate", true);
 clock.writeConfig("dateDisplayFormat", "BelowTime");
 clock.writeConfig("dateFormat", "custom");

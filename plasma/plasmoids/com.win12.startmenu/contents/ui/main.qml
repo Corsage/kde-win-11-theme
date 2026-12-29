@@ -359,8 +359,8 @@ PlasmoidItem {
 
         Item {
             anchors.centerIn: parent
-            width: 38
-            height: 38
+            width: 34
+            height: 34
             scale: compactRoot.pressed ? 0.90 : 1.0
             Behavior on scale { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } }
 
@@ -370,21 +370,21 @@ PlasmoidItem {
             Kirigami.Icon {
                 anchors.fill: parent
                 roundToIconSize: false
-                source: "start-here-win12"
+                source: "start-here-bazzite"
                 opacity: (!parent.isActive && !parent.isHover) ? 1.0 : 0.0
                 Behavior on opacity { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
             }
             Kirigami.Icon {
                 anchors.fill: parent
                 roundToIconSize: false
-                source: "start-here-win12-hover"
+                source: "start-here-bazzite-hover"
                 opacity: parent.isHover ? 1.0 : 0.0
                 Behavior on opacity { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
             }
             Kirigami.Icon {
                 anchors.fill: parent
                 roundToIconSize: false
-                source: "start-here-win12-active"
+                source: "start-here-bazzite-active"
                 opacity: parent.isActive ? 1.0 : 0.0
                 Behavior on opacity { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
             }

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Synchronize the Midnight Glass Dark palette (KDE colors, Kvantum, GTK3/4, Start icon)
+Synchronize the Midnight Glass Dark palette (KDE colors, Kvantum, GTK3/4)
 to the user's chosen KDE accent color or an explicit --accent hex value.
 Uses Python 3 stdlib only.
 """
@@ -236,7 +236,6 @@ def patch_kvantum(pal: dict[str, RGB], kv_dir: Path, data_dir: Path) -> None:
 
 def patch_gtk(pal: dict[str, RGB], conf_dir: Path, data_dir: Path) -> None:
     h = {k: rgb_to_hex(v) for k, v in pal.items()}
-    gtk_tpl = find_template("gtk/gtk.css", "gtk.css", data_dir)
     tokens = {
         "window_bg_color": h["window_bg"],
         "window_fg_color": h["fg_normal"],
@@ -244,6 +243,7 @@ def patch_gtk(pal: dict[str, RGB], conf_dir: Path, data_dir: Path) -> None:
         "view_fg_color": h["fg_normal"],
         "headerbar_bg_color": h["window_bg"],
         "headerbar_fg_color": h["fg_normal"],
+        "headerbar_backdrop_color": h["window_inactive"],
         "popover_bg_color": h["menu_bg"],
         "popover_fg_color": h["fg_normal"],
         "accent_bg_color": h["accent"],
@@ -254,6 +254,9 @@ def patch_gtk(pal: dict[str, RGB], conf_dir: Path, data_dir: Path) -> None:
         css = conf_dir / sub / "gtk.css"
         if not css.is_file():
             continue
+        gtk_tpl = find_template(f"gtk/{sub}.css", f"{sub}.css", data_dir)
+        if gtk_tpl is None:
+            gtk_tpl = find_template("gtk/gtk.css", "gtk.css", data_dir)
         text = gtk_tpl.read_text(encoding="utf-8") if gtk_tpl is not None else css.read_text(encoding="utf-8")
         for token, hex_val in tokens.items():
             text = re.sub(
@@ -264,23 +267,7 @@ def patch_gtk(pal: dict[str, RGB], conf_dir: Path, data_dir: Path) -> None:
         css.write_text(text, encoding="utf-8")
 
 
-def patch_start_icons(pal: dict[str, RGB], data_dir: Path) -> None:
-    h = {k: rgb_to_hex(v) for k, v in pal.items()}
-    apps_dir = data_dir / "icons" / "Win12-Fluent-Dark" / "apps" / "scalable"
-    icon_stops = {
-        "start-here-win12.svg": (h["accent_pale"], h["accent"], h["accent_alt"]),
-        "start-here-win12-hover.svg": (h["accent_hover_hi"], h["accent_hover"], h["accent"]),
-        "start-here-win12-active.svg": (h["accent"], h["accent_alt"], h["accent_deep"]),
-    }
-    for filename, (c_hi, c_mid, c_lo) in icon_stops.items():
-        svg_path = apps_dir / filename
-        if not svg_path.is_file():
-            continue
-        text = svg_path.read_text(encoding="utf-8")
-        for stop_id, color in (("stop-hi", c_hi), ("stop-mid", c_mid), ("stop-lo", c_lo)):
-            text = re.sub(rf'(<stop id="{stop_id}"[^>]*stop-color=")#[0-9a-fA-F]{{6}}(")', rf"\g<1>{color}\2", text)
-        svg_path.write_text(text, encoding="utf-8")
-
+def clear_icon_cache() -> None:
     icon_cache = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "icon-cache.kcache"
     if icon_cache.exists():
         try:
@@ -366,7 +353,7 @@ def main() -> int:
     write_kde_colorscheme(pal, data_dir / "color-schemes" / "Win12Adaptive.colors")
     patch_kvantum(pal, conf_dir / "Kvantum" / "Win12Dark", data_dir)
     patch_gtk(pal, conf_dir, data_dir)
-    patch_start_icons(pal, data_dir)
+    clear_icon_cache()
 
     print(
         f"==> Synced Midnight Glass Adaptive palette from {rgb_to_hex(accent)} "

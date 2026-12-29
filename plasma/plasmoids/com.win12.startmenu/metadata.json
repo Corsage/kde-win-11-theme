@@ -7,11 +7,11 @@
             }
         ],
         "Category": "Application Launchers",
-        "Description": "Floating Start Menu with drag-to-reorder Pinned apps, Recommended, All apps, live search, user/power footer, and optional Clear Glass mode.",
-        "Icon": "start-here-win12",
+        "Description": "Open apps and search your system.",
+        "Icon": "start-here-bazzite",
         "Id": "com.win12.startmenu",
         "License": "GPL-3.0-or-later",
-        "Name": "Midnight Glass Start Menu",
+        "Name": "Start Menu",
         "Version": "1.0.0"
     },
     "X-Plasma-API-Minimum-Version": "6.0",

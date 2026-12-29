@@ -13,7 +13,7 @@ A modern Dark Mode Global Theme Suite built for **Bazzite** and modern **KDE Pla
 
 ## Key Features
 
-- **Neutral Dark Surfaces + Dynamic User Accent:** Base UI surfaces use calm, layered dark grays (`#202020` window/titlebar, `#191919` content view, `#2a2a2a` controls, `#242424` menus), while automatically deriving highlights, active controls, folder icons, and the Start button gradient from your chosen KDE accent color.
+- **Neutral Dark Surfaces + Dynamic User Accent:** Base UI surfaces use calm, layered dark grays (`#202020` window/titlebar, `#191919` content view, `#2a2a2a` controls, `#242424` menus), while automatically deriving highlights, active controls, and folder icons from your chosen KDE accent color. The Start button uses the Bazzite logo.
 - **Two Taskbar Layouts:**
   - **Full-Width Taskbar (Default):** Edge-to-edge centered taskbar (`dodgewindows` auto-hide, group-by-program, click-active-to-minimize, middle-click new instance).
   - **Minimal Floating Taskbar (`--minimal`):** Centered, non-stretched, auto-sizing floating single-island taskbar.
@@ -25,8 +25,8 @@ A modern Dark Mode Global Theme Suite built for **Bazzite** and modern **KDE Pla
   - **Customizable Pinned Grid:** Drag-and-drop to reorder pins, right-click any app across *Pinned*, *Recommended*, *All apps*, or *Search* to **Pin/Unpin from Start** or **Pin to Taskbar**, or drag `.desktop` launchers onto the grid.
   - **Verified Default Pins:** Automatically detects your system's default browser along with Dolphin, Konsole, and Bazaar — verifying each application exists before pinning.
   - Full-bleed bottom footer with user avatar, System Settings shortcut, and Power/Session menu.
-- **Configurable Taskbar Search (`com.win12.searchpill`):** Defaults to a compact glassmorphic Search icon matching Task View; right-click → **Configure…** to switch between **Search icon only** and **Search box**. Clicking it opens the Start Menu in search mode: just the search box at first, growing to show results as you type. Without a Midnight Glass Start Menu on the same panel, it opens its own search popup.
-- **Pure-QML KWin Window Decoration:** Uniform `1px` specular borders on all four sides, `12px` rounded top corners that square off automatically when maximized or tiled, unclipped drop shadows, and full-height draggable titlebars.
+- **Optional Taskbar Search (`com.win12.searchpill`):** Not placed on the taskbar by default. If added manually, it defaults to a compact glassmorphic Search icon matching Task View; right-click → **Configure…** to switch between **Search icon only** and **Search box**. Clicking it opens the Start Menu in search mode: just the search box at first, growing to show results as you type. Without a Midnight Glass Start Menu on the same panel, it opens its own search popup.
+- **Pure-QML KWin Window Decoration:** Uniform `1px` specular borders on all four sides, `12px` rounded top corners that square off automatically when maximized or tiled, unclipped drop shadows, and full-height draggable titlebars. The installer also disables Bazaar's `force-adwaita-icons` override so its libadwaita titlebar uses the same Win12 window-control glyphs.
 - **Pro-Inspector Dolphin & Clean Portal Dialogs:** Scoped solid dark-gray Dolphin layout (wide `8px` rounded breadcrumb bar, flat list canvas, decluttered `F11` right-hand Inspector/Preview pane, full-width status bar with zoom slider, minimal hairline tab close icons) plus opaque dark-gray `xdg-desktop-portal-kde` Open/Save dialogs.
 
 ---
@@ -74,7 +74,7 @@ When you change your accent color in **System Settings → Colors & Themes → C
    python3 scripts/sync-colors.py --accent "#a78bfa" --apply
    ```
 
-This updates `Win12Adaptive.colors`, Kvantum (`Win12Dark`), GTK3/GTK4 CSS, the 3-state Start button gradient SVGs, and reloads KWin and `xdg-desktop-portal-kde`.
+This updates `Win12Adaptive.colors`, Kvantum (`Win12Dark`), and GTK3/GTK4 CSS, and reloads KWin and `xdg-desktop-portal-kde`.
 
 ---
 
@@ -97,7 +97,7 @@ This updates `Win12Adaptive.colors`, Kvantum (`Win12Dark`), GTK3/GTK4 CSS, the 3
 - **Dolphin Titlebar & Tabs:** Stock Dolphin uses KWin server-side window decorations, so folder tabs render in a strip directly below the titlebar rather than merged inside the titlebar chrome.
 - **Open / Save File Dialogs:** Browser and Flatpak Open/Save pickers are rendered by `xdg-desktop-portal-kde` (`KFileWidget`), not Dolphin. They inherit the opaque dark-gray Kvantum theme and user accent color automatically, though their internal widget layout is fixed by KDE Frameworks.
 - **Taskbar Right-Click Menu vs. Start Pins:** Stock Plasma `org.kde.plasma.icontasks` manages its own taskbar pins separately from Start Menu pins; to pin an app to Start, right-click it inside the Start Menu, drag a `.desktop` launcher onto the Pinned grid, or add it in **Configure Midnight Glass Start Menu…**.
-- **Accent Color Re-Sync:** Kvantum SVGs, GTK CSS, and the Start button gradient SVG do not auto-regenerate in the background when KDE's accent swatch changes until you click **Sync Accent Color Now** in Start settings (or run `sync-colors.py --apply`).
+- **Accent Color Re-Sync:** Kvantum SVGs and GTK CSS do not auto-regenerate in the background when KDE's accent swatch changes until you click **Sync Accent Color Now** in Start settings (or run `sync-colors.py --apply`).
 
 ---
 

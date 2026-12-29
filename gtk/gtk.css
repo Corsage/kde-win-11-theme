@@ -1,22 +1,164 @@
 /* Optional user-space GTK3/GTK4 Dark frosted tokens for Bazzite Flatpak & GTK apps */
+@import url("colors.css");
+
 @define-color window_bg_color #202020;
 @define-color window_fg_color #f3f3f3;
 @define-color view_bg_color #191919;
 @define-color view_fg_color #f3f3f3;
 @define-color headerbar_bg_color #202020;
 @define-color headerbar_fg_color #f3f3f3;
+@define-color headerbar_backdrop_color #181818;
 @define-color card_bg_color rgba(255, 255, 255, 0.06);
 @define-color popover_bg_color #242424;
 @define-color popover_fg_color #f3f3f3;
-@define-color accent_bg_color #4cc2ff;
-@define-color accent_color #4cc2ff;
+@define-color accent_bg_color #549fce;
+@define-color accent_color #549fce;
 @define-color accent_fg_color #0c0c0c;
 
+/* ---- Win12 window frame: rounded top corners, square bottom, 1px rim ---- */
 window.csd {
-    border-radius: 12px;
+    border-radius: 12px 12px 0 0;
+    border: 1px solid #3b3b3b;
+    background-color: #202020;
+    outline: none;
+}
+window.csd:backdrop {
+    border-color: #303030;
+}
+window.csd.maximized,
+window.csd.fullscreen,
+window.csd.tiled,
+window.csd.tiled-top,
+window.csd.tiled-left,
+window.csd.tiled-right,
+window.csd.tiled-bottom {
+    border-radius: 0;
+    border: none;
 }
 
-headerbar button.close:hover {
+/* ---- Win12 titlebar: 36px, flat #202020, no separator ---- */
+headerbar,
+toolbarview > .top-bar headerbar,
+window > headerbar.titlebar,
+window > .titlebar headerbar {
+    min-height: 36px;
+    padding: 0;
+    margin: 0;
+    background-color: #202020;
+    background-image: none;
+    color: #f3f3f3;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+headerbar:backdrop,
+toolbarview > .top-bar headerbar:backdrop {
+    background-color: #181818;
+    color: #9e9e9e;
+    transition: none;
+}
+headerbar:backdrop > windowhandle {
+    filter: none;
+    transition: none;
+}
+headerbar > windowhandle {
+    margin: 0;
+    padding: 0;
+}
+headerbar > windowhandle > box,
+toolbarview > .top-bar headerbar > windowhandle > box {
+    min-height: 36px;
+    margin: 0;
+    padding: 0;
+    border-spacing: 0;
+}
+headerbar > windowhandle > box > box.start,
+headerbar > windowhandle > box > box.end {
+    margin: 0;
+    padding: 0;
+    border-spacing: 0;
+}
+headerbar label.title,
+headerbar .title {
+    font-weight: 600;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+/* ---- Win12 titlebar buttons: 46x36, flush, square, full-height hover ---- */
+windowcontrols {
+    margin: 0;
+    padding: 0;
+    border-spacing: 0;
+    min-height: 36px;
+}
+windowcontrols > button {
+    min-width: 46px;
+    min-height: 36px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    background-image: none;
+    box-shadow: none;
+    color: #f3f3f3;
+    -gtk-icon-size: 16px;
+}
+windowcontrols > button > image {
+    min-width: 16px;
+    min-height: 16px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    background-image: none;
+    box-shadow: none;
+    opacity: 1;
+    transition: none;
+    -gtk-icon-size: 16px;
+}
+windowcontrols > button:hover {
+    background-color: rgba(255, 255, 255, 0.10);
+    color: #f3f3f3;
+}
+windowcontrols > button:active {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+windowcontrols > button.close:hover {
     background-color: #c42b1c;
+    color: #ffffff;
+}
+windowcontrols > button.close:active {
+    background-color: #b12618;
+    color: #ffffff;
+}
+windowcontrols.end > button.close {
+    border-top-right-radius: 12px;
+    border-top-left-radius: 0;
+}
+windowcontrols.start > button.close {
+    border-top-left-radius: 12px;
+    border-top-right-radius: 0;
+}
+window.maximized windowcontrols > button.close,
+window.fullscreen windowcontrols > button.close,
+window.tiled windowcontrols > button.close,
+window.tiled-top windowcontrols > button.close,
+window.tiled-left windowcontrols > button.close,
+window.tiled-right windowcontrols > button.close,
+window.tiled-bottom windowcontrols > button.close {
+    border-radius: 0;
+}
+headerbar:backdrop windowcontrols > button {
+    color: #9e9e9e;
+    opacity: 1;
+}
+headerbar:backdrop windowcontrols > button:hover {
+    color: #f3f3f3;
+}
+headerbar:backdrop windowcontrols > button.close:hover,
+headerbar:backdrop windowcontrols > button.close:active {
     color: #ffffff;
 }

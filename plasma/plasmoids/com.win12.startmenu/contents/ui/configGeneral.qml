@@ -49,7 +49,7 @@ KCM.SimpleKCM {
             const code = (data && data["exit code"] !== undefined) ? Number(data["exit code"]) : 0;
             disconnectSource(sourceName);
             configRoot.syncFeedbackText = (code === 0)
-                ? i18n("Synced theme, Kvantum, GTK, and Start icon to your current KDE accent color.")
+                ? i18n("Synced theme, Kvantum, and GTK to your current KDE accent color.")
                 : i18nc("%1 is a file path", "Could not find %1. Re-run ./scripts/install.sh first.", "~/.local/share/win12-theme/sync-colors.py");
         }
     }

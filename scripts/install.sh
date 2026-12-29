@@ -22,7 +22,6 @@ QDBUS_BIN=""
 SAVED_LAUNCHERS_JSON=""
 SAVED_START_PINS_JSON=""
 SAVED_GLASS_MODE=""
-SAVED_SEARCH_MODE=""
 
 usage() {
     cat <<EOF
@@ -272,14 +271,16 @@ install_theme_packages() {
     cp -a "$ROOT_DIR/scripts/sync-colors.py" "$SUPPORT_DIR/sync-colors.py"
     chmod +x "$SUPPORT_DIR/sync-colors.py"
     cp -a "$ROOT_DIR/kvantum/Win12Dark/Win12Dark.svg" "$SUPPORT_DIR/templates/Win12Dark.svg"
-    cp -a "$ROOT_DIR/gtk/gtk.css" "$SUPPORT_DIR/templates/gtk.css"
+    rm -f "$SUPPORT_DIR/templates/gtk.css"
+    cp -a "$ROOT_DIR/gtk/gtk-3.0.css" "$SUPPORT_DIR/templates/gtk-3.0.css"
+    cp -a "$ROOT_DIR/gtk/gtk-4.0.css" "$SUPPORT_DIR/templates/gtk-4.0.css"
 
     printf '[General]\ntheme=Win12Dark\n' > "$CONF_DIR/Kvantum/kvantum.kvconfig"
 
     if [[ "$INSTALL_GTK" == true ]]; then
         mkdir -p "$CONF_DIR/gtk-3.0" "$CONF_DIR/gtk-4.0"
-        cp -a "$ROOT_DIR/gtk/gtk.css" "$CONF_DIR/gtk-3.0/gtk.css"
-        cp -a "$ROOT_DIR/gtk/gtk.css" "$CONF_DIR/gtk-4.0/gtk.css"
+        cp -a "$ROOT_DIR/gtk/gtk-3.0.css" "$CONF_DIR/gtk-3.0/gtk.css"
+        cp -a "$ROOT_DIR/gtk/gtk-4.0.css" "$CONF_DIR/gtk-4.0/gtk.css"
     fi
 }
 
@@ -408,7 +409,7 @@ for line in text.splitlines():
         k, v = line.split("=", 1)
         sections[cur][k.strip()] = v.strip()
 
-launchers, start_pins, glass_mode, search_mode = "", "", "", ""
+launchers, start_pins, glass_mode = "", "", ""
 for hdr, vals in sections.items():
     plugin = vals.get("plugin", "")
     gen = sections.get(hdr + "[Configuration][General]", {})
@@ -423,14 +424,10 @@ for hdr, vals in sections.items():
                 start_pins = json.dumps(pins)
         if not glass_mode and "glassTransparency" in gen:
             glass_mode = "true" if gen["glassTransparency"].lower() == "true" else "false"
-    elif plugin == "com.win12.searchpill" and not search_mode:
-        if gen.get("displayMode", "").isdigit():
-            search_mode = gen["displayMode"]
 
 print(f"SAVED_LAUNCHERS_JSON={shlex.quote(launchers)}")
 print(f"SAVED_START_PINS_JSON={shlex.quote(start_pins)}")
 print(f"SAVED_GLASS_MODE={shlex.quote(glass_mode)}")
-print(f"SAVED_SEARCH_MODE={shlex.quote(search_mode)}")
 PY
 )" || true
     if [[ -n "$env_block" ]]; then
@@ -460,6 +457,11 @@ apply_kde_config() {
     [[ "$has_noto" == true ]] && kwriteconfig6 --file kdeglobals --group WM --key activeFont "Noto Sans,11,-1,5,500,0,0,0,0,0"
     kwriteconfig6 --file konsolerc --group MainWindow --key MenuBar Disabled
     kwriteconfig6 --file plasmanotifyrc --group Notifications --key PopupPosition CloseToWidget
+
+    # Bazaar forces Adwaita icons by default, bypassing Win12's GTK symbolic window controls.
+    if command -v gsettings >/dev/null 2>&1 && gsettings list-schemas 2>/dev/null | grep -qx "io.github.kolunmi.Bazaar"; then
+        gsettings set io.github.kolunmi.Bazaar force-adwaita-icons false >/dev/null 2>&1 || true
+    fi
 
     [[ "$INSTALL_DOLPHIN" == true ]] || return 0
     kwriteconfig6 --file dolphinrc --group MainWindow --key MenuBar Disabled
@@ -503,7 +505,7 @@ apply_panel_layout() {
     [[ "$USE_MINIMAL" == true ]] && panel_template="com.win12.layout.minimal"
     plasma_eval_js "panels().forEach(p => p.remove()); loadTemplate(\"$panel_template\");"
 
-    [[ -n "$SAVED_LAUNCHERS_JSON$SAVED_START_PINS_JSON$SAVED_GLASS_MODE$SAVED_SEARCH_MODE" ]] || return 0
+    [[ -n "$SAVED_LAUNCHERS_JSON$SAVED_START_PINS_JSON$SAVED_GLASS_MODE" ]] || return 0
     local js="panels().forEach(function(p) { p.widgets().forEach(function(w) {"
     if [[ -n "$SAVED_LAUNCHERS_JSON" ]]; then
         js+=" if (w.type === 'org.kde.plasma.icontasks' || w.type === 'org.kde.plasma.taskmanager') { w.currentConfigGroup = ['General']; w.writeConfig('launchers', $SAVED_LAUNCHERS_JSON); }"
@@ -513,9 +515,6 @@ apply_panel_layout() {
         [[ -n "$SAVED_START_PINS_JSON" ]] && js+=" w.writeConfig('pinnedApps', $SAVED_START_PINS_JSON); w.writeConfig('pinsInitialized', true);"
         [[ -n "$SAVED_GLASS_MODE" ]] && js+=" w.writeConfig('glassTransparency', $SAVED_GLASS_MODE);"
         js+=" }"
-    fi
-    if [[ -n "$SAVED_SEARCH_MODE" ]]; then
-        js+=" if (w.type === 'com.win12.searchpill') { w.currentConfigGroup = ['General']; w.writeConfig('displayMode', $SAVED_SEARCH_MODE); }"
     fi
     js+=" }); });"
     plasma_eval_js "$js"
