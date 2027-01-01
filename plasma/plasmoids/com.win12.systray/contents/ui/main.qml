@@ -31,7 +31,6 @@ PlasmoidItem {
 
     property int menuReqSeq: 0
     property var pendingMenuReq: null
-    property var activeMenuObjects: []
 
     SystemTray.StatusNotifierModel {
         id: sniModel
@@ -159,20 +158,12 @@ PlasmoidItem {
         helperRunner.connectSource(cmd);
     }
 
-    function clearMenuObjects() {
-        trayMenu.clearMenuItems();
-        for (let i = 0; i < activeMenuObjects.length; ++i) {
-            if (activeMenuObjects[i]) {
-                activeMenuObjects[i].destroy();
-            }
-        }
-        activeMenuObjects = [];
-    }
-
     function showBuiltMenu(req, stdout) {
         if (!req || !req.anchorItem) return;
 
-        clearMenuObjects();
+        // clearMenuItems() deletes the C++ QMenuItem children owned by trayMenu;
+        // never call .destroy() on previously added items afterwards.
+        trayMenu.clearMenuItems();
 
         let parsed = null;
         if (stdout.length > 0) {
@@ -193,7 +184,6 @@ PlasmoidItem {
                 const sep = menuItemComponent.createObject(trayMenu, {
                     separator: true
                 });
-                activeMenuObjects.push(sep);
                 trayMenu.addMenuItem(sep);
             } else {
                 const mi = menuItemComponent.createObject(trayMenu, {
@@ -208,7 +198,6 @@ PlasmoidItem {
                     root.expanded = false;
                     root.runHelper(["event", service, menuPath, String(capturedId)]);
                 });
-                activeMenuObjects.push(mi);
                 trayMenu.addMenuItem(mi);
             }
         }
@@ -217,7 +206,6 @@ PlasmoidItem {
             const div = menuItemComponent.createObject(trayMenu, {
                 separator: true
             });
-            activeMenuObjects.push(div);
             trayMenu.addMenuItem(div);
         }
 
@@ -233,7 +221,6 @@ PlasmoidItem {
                 root.expanded = false;
             }
         });
-        activeMenuObjects.push(togglePin);
         trayMenu.addMenuItem(togglePin);
 
         trayMenu.visualParent = req.anchorItem;
@@ -328,7 +315,7 @@ PlasmoidItem {
             Layout.preferredHeight: 32
             Layout.alignment: Qt.AlignVCenter
             mainText: root.expanded ? i18n("Hide hidden icons") : i18n("Show hidden icons")
-            subText: root.hiddenCount > 0 ? i18np("%1 hidden app", "%1 hidden apps", root.hiddenCount) : ""
+            subText: ""
             active: true
 
             readonly property color hoverFill: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.09)

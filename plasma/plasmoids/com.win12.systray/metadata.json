@@ -7,11 +7,11 @@
             }
         ],
         "Category": "System Information",
-        "Description": "Windows 11-style app tray with compact icon-grid overflow and right-click pin/hide controls.",
+        "Description": "Show hidden app icons.",
         "Icon": "arrow-up",
         "Id": "com.win12.systray",
         "License": "GPL-3.0-or-later",
-        "Name": "Win11 System Tray",
+        "Name": "System Tray",
         "Version": "1.0.0"
     },
     "X-Plasma-API-Minimum-Version": "6.0"

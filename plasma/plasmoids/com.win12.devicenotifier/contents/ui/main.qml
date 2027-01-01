@@ -176,10 +176,10 @@ PlasmoidItem {
         Layout.preferredHeight: 32
         Layout.alignment: Qt.AlignVCenter
 
-        mainText: i18n("USB & Removable Devices")
+        mainText: i18n("Disks & Devices")
         subText: root.devices.length > 0
-                 ? i18np("%1 removable device connected", "%1 removable devices connected", root.devices.length)
-                 : i18n("No removable devices connected")
+                 ? i18np("%1 connected", "%1 connected", root.devices.length)
+                 : i18n("No removable drives")
         active: true
 
         Rectangle {
@@ -256,7 +256,7 @@ PlasmoidItem {
                 PC3.Label {
                     Layout.fillWidth: true
                     Layout.leftMargin: 4
-                    text: i18n("USB & Removable Devices")
+                    text: i18n("Disks & Devices")
                     font.pixelSize: 13
                     font.weight: Font.DemiBold
                 }

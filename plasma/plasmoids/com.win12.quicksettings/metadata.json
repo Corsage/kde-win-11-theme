@@ -7,11 +7,11 @@
             }
         ],
         "Category": "System Information",
-        "Description": "Windows 11-style Quick Settings pill and flyout for Network, Bluetooth, Do Not Disturb, and Volume.",
+        "Description": "Network, Bluetooth, brightness, and volume.",
         "Icon": "preferences-system-network",
         "Id": "com.win12.quicksettings",
         "License": "GPL-3.0-or-later",
-        "Name": "Win11 Quick Settings",
+        "Name": "Quick Settings",
         "Version": "1.0.0"
     },
     "X-Plasma-API-Minimum-Version": "6.0"

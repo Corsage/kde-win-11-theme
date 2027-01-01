@@ -16,10 +16,12 @@ PlasmoidItem {
     switchHeight: Kirigami.Units.gridUnit * 20
     Plasmoid.backgroundHints: PlasmaCore.Types.DefaultBackground | PlasmaCore.Types.ConfigurableBackground
 
-    readonly property bool dndActive: {
+    readonly property bool dndFromSettings: {
         const until = notifSettings.notificationsInhibitedUntil;
         return until !== undefined && until !== null && !isNaN(until.getTime()) && until.getTime() > Date.now();
     }
+    property bool dndActive: dndFromSettings
+    onDndFromSettingsChanged: dndActive = dndFromSettings
 
     readonly property int unreadCount: historyModel.unreadNotificationsCount || 0
 
@@ -71,6 +73,7 @@ PlasmoidItem {
     }
 
     function setDnd(enabled) {
+        root.dndActive = enabled;
         if (enabled) {
             const d = new Date();
             d.setFullYear(d.getFullYear() + 1);
@@ -274,10 +277,12 @@ PlasmoidItem {
         Layout.preferredHeight: 32
         Layout.alignment: Qt.AlignVCenter
 
-        mainText: root.dndActive ? i18n("Notifications (Do Not Disturb)") : i18n("Notifications")
-        subText: historyModel.count > 0
-                 ? i18np("%1 notification", "%1 notifications", historyModel.count)
-                 : i18n("No new notifications")
+        mainText: i18n("Notifications")
+        subText: root.dndActive
+                 ? i18n("Do Not Disturb")
+                 : (historyModel.count > 0
+                    ? i18np("%1 notification", "%1 notifications", historyModel.count)
+                    : i18n("No new notifications"))
         active: true
 
         Rectangle {

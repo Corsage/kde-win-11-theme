@@ -7,11 +7,11 @@
             }
         ],
         "Category": "System Information",
-        "Description": "Compact Windows 11-style notification center with instant Do Not Disturb toggle and glass toast popups.",
+        "Description": "View notifications and toggle Do Not Disturb.",
         "Icon": "notifications-symbolic",
         "Id": "com.win12.notifications",
         "License": "GPL-3.0-or-later",
-        "Name": "Win11 Notifications",
+        "Name": "Notifications",
         "Version": "1.0.0"
     },
     "X-Plasma-API-Minimum-Version": "6.0",

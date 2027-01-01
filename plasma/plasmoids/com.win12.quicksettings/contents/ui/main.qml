@@ -79,7 +79,7 @@ PlasmoidItem {
     // Crisp monochrome symbolic icon for taskbar pill
     readonly property string pillNetworkIcon: {
         if (airplaneModeActive) return "transport-mode-flight";
-        if (isWiredConnected) return "network-wired-symbolic";
+        if (isWiredConnected) return "network-wired-activated-symbolic";
         if (isWifiConnected) return "network-wireless-connected-100-symbolic";
         if (hasWireless && wifiEnabled) return "network-wireless-symbolic";
         return "network-wireless-disconnected-symbolic";
@@ -109,10 +109,12 @@ PlasmoidItem {
 
     readonly property bool nightLightActive: root.nightLightEnabled && !BrightnessPlugin.NightLightInhibitor.inhibited
 
-    readonly property bool dndActive: {
+    readonly property bool dndFromSettings: {
         const until = notifSettings.notificationsInhibitedUntil;
         return until !== undefined && until !== null && !isNaN(until.getTime()) && until.getTime() > Date.now();
     }
+    property bool dndActive: dndFromSettings
+    onDndFromSettingsChanged: dndActive = dndFromSettings
 
     readonly property string powerProfileLabel: {
         if (currentPowerProfile === "performance") return i18n("Performance");
@@ -310,7 +312,9 @@ PlasmoidItem {
     }
 
     function toggleDnd() {
-        if (root.dndActive) {
+        const next = !root.dndActive;
+        root.dndActive = next;
+        if (!next) {
             notifSettings.notificationsInhibitedUntil = new Date(NaN);
         } else {
             const d = new Date();
@@ -483,7 +487,7 @@ PlasmoidItem {
                     sublabel: root.wifiTileSubtitle
                     iconName: root.hasWireless
                               ? (root.wifiEnabled ? "network-wireless-symbolic" : "network-wireless-disconnected-symbolic")
-                              : "network-wired-symbolic"
+                              : "network-wired-activated-symbolic"
                     active: root.hasWireless ? root.wifiEnabled : root.networkingEnabled
                     hasSubpage: true
                     onToggled: root.toggleWifi()
@@ -896,7 +900,7 @@ PlasmoidItem {
                                 height: 18
                                 Layout.preferredWidth: 18
                                 Layout.preferredHeight: 18
-                                source: isWifi ? "network-wireless-symbolic" : "network-wired-symbolic"
+                                source: isWifi ? "network-wireless-symbolic" : "network-wired-activated-symbolic"
                                 isMask: true
                                 color: isConnected ? Kirigami.Theme.textColor : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.72)
                             }

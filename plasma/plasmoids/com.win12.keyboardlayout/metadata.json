@@ -7,11 +7,11 @@
             }
         ],
         "Category": "System Information",
-        "Description": "Compact Windows 11-style keyboard layout indicator and switcher.",
+        "Description": "Switch between keyboard layouts.",
         "Icon": "input-keyboard",
         "Id": "com.win12.keyboardlayout",
         "License": "GPL-3.0-or-later",
-        "Name": "Win11 Keyboard Layout",
+        "Name": "Keyboard Layout",
         "Version": "1.0.0"
     },
     "X-Plasma-API-Minimum-Version": "6.0"
