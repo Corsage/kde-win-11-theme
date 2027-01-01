@@ -77,6 +77,34 @@ systemctl --user restart plasma-plasmashell.service
 
 ---
 
+## Performance & Footprint
+
+Designed to stay light and responsive while keeping all hover, slide, and scale animations intact (measured on Bazzite / Plasma 6.8 Wayland at `3840×2160` @ `1.5×`):
+
+| Metric | Result | How |
+| :--- | :--- | :--- |
+| **Shell startup** | **~125 ms** (`plasma-plasmashell.service`) | Heavy models (`RootModel`, `RunnerModel`, Network/Bluetooth/Audio subpage lists, notification toasts) load lazily on demand instead of at login. |
+| **Idle RAM (`plasmashell` RSS)** | **~380 MB** fresh (~450–480 MB warm) | ~25% lower idle footprint by unloading subpage models, KRunner, and LayerShell toast surfaces when closed. |
+| **Background polling** | **0 polling forks/min** | Event-driven `hotplug` USB watcher, native in-process `DBus.SessionBus` calls (no `qdbus` forks), and minute-aligned clock ticks while collapsed. |
+| **Window shadow VRAM** | **0 FBOs** when maximized/tiled | Aurorae QML `MultiEffect` drop shadow loads only for floating windows. |
+
+---
+
+## Development & Tests
+
+Zero external dependencies (Python 3 stdlib `unittest` only). Run the full verification suite from the repo root in ~0.25 s:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+What the 20 tests cover:
+- **Themes & SVGs** ([`tests/test_assets_and_themes.py`](tests/test_assets_and_themes.py)): XML/viewBox validity, Plasma 6 9-slice element IDs (`tasks`, `busywidget`, `bar_meter_*`, `glowbar`), no Breeze-blue `ColorScheme-Highlight` regressions, and `Win12-Adaptive` ↔ `Win12-Adaptive-Glass` parity.
+- **QML & Metadata** ([`tests/test_qml_and_metadata.py`](tests/test_qml_and_metadata.py)): `metadata.json` / KConfigXT `main.xml` schemas, QML delimiter balance, crash/visual regression guards, and lazy-loading/efficiency invariants.
+- **Helpers & Scripts** ([`tests/test_helpers_and_scripts.py`](tests/test_helpers_and_scripts.py)): unit tests for `sni_helper.py` and `sync-colors.py`, `bash -n` checks, `install.sh`/`uninstall.sh` key symmetry, and layout template validation.
+
+---
+
 ## Credits & License
 
 Customized fork of [Crayolable/petl-plasma6](https://github.com/Crayolable/petl-plasma6), developed with AI assistance.  
