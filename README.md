@@ -32,6 +32,9 @@ A clean, neutral frosted-dark Windows 11-inspired theme and taskbar widget suite
   - **Notifications (`com.win12.notifications`):** Separate bell icon, instant 1-click Do Not Disturb switch, and bottom-right frosted toast popups.
   - **Disks & Devices (`com.win12.devicenotifier`):** Removable drive mount, open, and safe eject flyout.
   - **Keyboard Layout (`com.win12.keyboardlayout`):** Compact layout indicator and switcher.
+- **Lock Screen & Login Screen (`kscreenlocker`, `plasmalogin` & SDDM):**
+  - User-space **Win11 Frosted Dark Lock Screen** (two-stage clock curtain → blurred wallpaper sign-in with circular avatar, pure frosted-glass password input, frosted media pill, and bottom-right utility/power menu — installed automatically, reversible via `uninstall.sh`).
+  - Optional system login screen sync (`scripts/install-login.sh`) auto-detecting **Plasma Login Manager** (Plasma 6.6+/6.8, e.g. Bazzite/Fedora) and **SDDM** (standalone Qt6 theme under `sddm/themes/win12-dark/`).
 - **Two Taskbar Layouts:** Full-width centered taskbar (default) or floating single-island taskbar (`--minimal`).
 
 ---
@@ -57,7 +60,13 @@ chmod +x scripts/install.sh scripts/uninstall.sh scripts/sync-colors.py
 ./scripts/install.sh --apply --minimal
 ```
 
-**Options:** `--accent "#RRGGBB"` (custom accent color) · `--no-gtk` (skip GTK3/4 CSS) · `--no-dolphin` (skip Dolphin tweaks)
+**Options:** `--accent "#RRGGBB"` (custom accent color) · `--no-gtk` (skip GTK3/4 CSS) · `--no-dolphin` (skip Dolphin tweaks) · `--no-lockscreen` (keep stock lock screen)
+
+**Optional: apply to the system Login Screen (`plasmalogin` or `SDDM`, requires `sudo`):**
+```bash
+sudo ./scripts/install-login.sh              # auto-detects plasmalogin vs SDDM
+sudo ./scripts/install-login.sh --uninstall  # revert to stock login screen
+```
 
 **Re-sync accent color after changing it in System Settings:**
 ```bash
@@ -98,7 +107,7 @@ Zero external dependencies (Python 3 stdlib `unittest` only). Run the full verif
 python3 -m unittest discover -s tests -v
 ```
 
-What the 20 tests cover:
+What the 22 tests cover:
 - **Themes & SVGs** ([`tests/test_assets_and_themes.py`](tests/test_assets_and_themes.py)): XML/viewBox validity, Plasma 6 9-slice element IDs (`tasks`, `busywidget`, `bar_meter_*`, `glowbar`), no Breeze-blue `ColorScheme-Highlight` regressions, and `Win12-Adaptive` ↔ `Win12-Adaptive-Glass` parity.
 - **QML & Metadata** ([`tests/test_qml_and_metadata.py`](tests/test_qml_and_metadata.py)): `metadata.json` / KConfigXT `main.xml` schemas, QML delimiter balance, crash/visual regression guards, and lazy-loading/efficiency invariants.
 - **Helpers & Scripts** ([`tests/test_helpers_and_scripts.py`](tests/test_helpers_and_scripts.py)): unit tests for `sni_helper.py` and `sync-colors.py`, `bash -n` checks, `install.sh`/`uninstall.sh` key symmetry, and layout template validation.

@@ -16,6 +16,7 @@ APPLY_THEME=false
 USE_MINIMAL=false
 INSTALL_GTK=true
 INSTALL_DOLPHIN=true
+INSTALL_LOCKSCREEN=true
 CUSTOM_ACCENT=""
 
 QDBUS_BIN=""
@@ -25,11 +26,12 @@ SAVED_GLASS_MODE=""
 
 usage() {
     cat <<EOF
-Usage: $0 [--apply] [--minimal] [--no-gtk] [--no-dolphin] [--accent #RRGGBB]
+Usage: $0 [--apply] [--minimal] [--no-gtk] [--no-dolphin] [--no-lockscreen] [--accent #RRGGBB]
   --apply            Apply Midnight Glass Dark Global Theme, KWin settings, and taskbar layout
   --minimal          Use the centered floating single-island taskbar
   --no-gtk           Skip optional GTK3/GTK4 user CSS overrides
   --no-dolphin       Skip optional Dolphin layout & QSS overrides
+  --no-lockscreen    Skip user-space Win11 Frosted Dark lock screen override
   --accent #RRGGBB   Derive accent palette from a hex color (default: current KDE accent)
 EOF
 }
@@ -41,6 +43,7 @@ parse_args() {
             --minimal) USE_MINIMAL=true ;;
             --no-gtk) INSTALL_GTK=false ;;
             --no-dolphin) INSTALL_DOLPHIN=false ;;
+            --no-lockscreen) INSTALL_LOCKSCREEN=false ;;
             --accent)
                 shift
                 CUSTOM_ACCENT="${1:-}"
@@ -282,6 +285,38 @@ install_theme_packages() {
         cp -a "$ROOT_DIR/gtk/gtk-3.0.css" "$CONF_DIR/gtk-3.0/gtk.css"
         cp -a "$ROOT_DIR/gtk/gtk-4.0.css" "$CONF_DIR/gtk-4.0/gtk.css"
     fi
+
+    install_lockscreen_override
+}
+
+install_lockscreen_override() {
+    [[ "$INSTALL_LOCKSCREEN" == true ]] || return 0
+    local src_lock="$ROOT_DIR/plasma/shells/org.kde.plasma.desktop/contents/lockscreen"
+    [[ -d "$src_lock" ]] || return 0
+
+    local sys_shell="" xdir
+    local -a xdg_dirs=()
+    IFS=':' read -r -a xdg_dirs <<< "${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+    for xdir in "${xdg_dirs[@]}" /usr/share /run/current-system/sw/share; do
+        if [[ -n "$xdir" && -f "$xdir/plasma/shells/org.kde.plasma.desktop/metadata.json" ]]; then
+            sys_shell="$xdir/plasma/shells/org.kde.plasma.desktop"
+            break
+        fi
+    done
+    if [[ -z "$sys_shell" ]]; then
+        echo "Note: system Plasma desktop shell not found; skipping user-space lock screen override."
+        return 0
+    fi
+
+    local dst_shell="$DATA_DIR/plasma/shells/org.kde.plasma.desktop"
+    rm -rf "$dst_shell"
+    mkdir -p "$DATA_DIR/plasma/shells"
+    # Copy (do not symlink) the system shell: KF6 KPackage rejects symlinks outside the package root.
+    cp -aL "$sys_shell" "$dst_shell"
+    chmod -R u+w "$dst_shell"
+    rm -rf "$dst_shell/contents/lockscreen"
+    cp -a "$src_lock" "$dst_shell/contents/lockscreen"
+    touch "$dst_shell/.win12-lockscreen-overlay"
 }
 
 install_dolphin_overrides() {

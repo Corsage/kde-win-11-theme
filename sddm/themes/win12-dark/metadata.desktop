@@ -1,0 +1,16 @@
+[SddmGreeterTheme]
+Name=Win12 Frosted Dark
+Description=Neutral frosted-dark Windows 11-inspired login theme for KDE Plasma 6
+Author=Win12 Theme Suite
+Copyright=(c) 2026 Win12 Theme Suite
+License=GPL-3.0-or-later
+Type=sddm-theme
+Version=1.0
+Website=https://github.com/Corsage/kde-win-11-theme
+Screenshot=
+MainScript=Main.qml
+ConfigFile=theme.conf
+TranslationsDirectory=translations
+Theme-Id=win12-dark
+Theme-API=2.0
+QtVersion=6

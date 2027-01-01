@@ -105,8 +105,9 @@ class TestQmlAndMetadata(unittest.TestCase):
         qml_files = sorted(
             list((REPO_ROOT / "plasma").rglob("*.qml"))
             + list((REPO_ROOT / "kwin").rglob("*.qml"))
+            + list((REPO_ROOT / "sddm").rglob("*.qml"))
         )
-        self.assertGreater(len(qml_files), 15)
+        self.assertGreater(len(qml_files), 20)
         pairs = {"}": "{", ")": "(", "]": "["}
         for qpath in qml_files:
             cleaned = strip_qml_strings_and_comments(qpath.read_text(encoding="utf-8"))
@@ -194,6 +195,33 @@ class TestQmlAndMetadata(unittest.TestCase):
         # KWin decoration: drop shadow lazily loaded only when floating
         deco_qml = (REPO_ROOT / "kwin" / "decorations" / "kwin4_decoration_qml_win12dark" / "contents" / "ui" / "main.qml").read_text(encoding="utf-8")
         self.assertIn("active: !root.isSquared", deco_qml)
+
+    def test_lockscreen_and_sddm_contracts(self) -> None:
+        lock_dir = REPO_ROOT / "plasma" / "shells" / "org.kde.plasma.desktop" / "contents" / "lockscreen"
+        for required in ("LockScreen.qml", "LockScreenUi.qml", "LockOsd.qml", "MediaControls.qml", "NoPasswordUnlock.qml", "PasswordSync.qml", "qmldir", "config.xml", "config.qml"):
+            self.assertTrue((lock_dir / required).is_file(), f"Missing lockscreen file: {required}")
+
+        lock_root = (lock_dir / "LockScreen.qml").read_text(encoding="utf-8")
+        for sym in ("property bool viewVisible", "property string notification", "signal clearPassword", "signal notificationRepeated"):
+            self.assertIn(sym, lock_root, f"Missing kscreenlocker contract symbol '{sym}' in LockScreen.qml")
+
+        lock_ui = (lock_dir / "LockScreenUi.qml").read_text(encoding="utf-8")
+        self.assertIn("id: blurLoader", lock_ui)
+        self.assertNotIn("Qt5Compat.GraphicalEffects", lock_ui)
+        self.assertNotIn("Kirigami.Theme.highlightColor", lock_ui)
+        self.assertTrue(ET.parse(lock_dir / "config.xml").getroot().tag.endswith("kcfg"))
+
+        sddm_dir = REPO_ROOT / "sddm" / "themes" / "win12-dark"
+        meta = (sddm_dir / "metadata.desktop").read_text(encoding="utf-8")
+        self.assertIn("MainScript=Main.qml", meta)
+        self.assertIn("ConfigFile=theme.conf", meta)
+        self.assertIn("QtVersion=6", meta)
+        self.assertTrue((sddm_dir / "theme.conf").is_file())
+
+        sddm_main = (sddm_dir / "Main.qml").read_text(encoding="utf-8")
+        self.assertIn("function scheduleNextMinute()", sddm_main)
+        self.assertIn("MultiEffect", sddm_main)
+        self.assertNotIn("Kirigami.Theme.highlightColor", sddm_main)
 
 
 if __name__ == "__main__":

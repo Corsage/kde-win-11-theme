@@ -131,6 +131,28 @@ class TestSvgAndThemeIntegrity(unittest.TestCase):
                 f"{path} should render only a slim arc without circular track rings",
             )
 
+    def test_lineedit_and_button_overlay_margins_are_zero(self) -> None:
+        # PlasmaComponents3 expands lineedit hover/focus/focusframe and button hover/focus/toolbutton-focus
+        # outward by -margins.*, so non-zero hints create double overlapping frames.
+        checks = {
+            "lineedit.svg": ("hover", "focus", "focusframe"),
+            "button.svg": ("hover", "focus", "toolbutton-focus"),
+        }
+        for wdir in (ADAPTIVE_WIDGETS, GLASS_WIDGETS):
+            for fname, prefixes in checks.items():
+                root = ET.parse(wdir / fname).getroot()
+                by_id = {el.attrib["id"]: el for el in root.iter() if "id" in el.attrib}
+                for pref in prefixes:
+                    for side, attr in (("top", "height"), ("bottom", "height"), ("left", "width"), ("right", "width")):
+                        rid = f"{pref}-hint-{side}-margin"
+                        self.assertIn(rid, by_id, f"Missing {rid} in {wdir / fname}")
+                        val = float(by_id[rid].attrib[attr])
+                        self.assertLessEqual(
+                            val,
+                            0.1,
+                            f"{rid} {attr}={val} in {wdir / fname} will cause overlapping frames",
+                        )
+
     def test_bar_meters_and_glowbar_have_required_elements(self) -> None:
         for wdir in (ADAPTIVE_WIDGETS, GLASS_WIDGETS):
             for name in ("bar_meter_horizontal.svg", "bar_meter_vertical.svg"):

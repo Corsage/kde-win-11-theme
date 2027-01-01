@@ -399,6 +399,10 @@ remove_theme_files() {
         "$CONF_DIR/win12-dolphin.qss" \
         "$CONF_DIR/Kvantum/Win12Dark"
 
+    if [[ -f "$DATA_DIR/plasma/shells/org.kde.plasma.desktop/.win12-lockscreen-overlay" ]]; then
+        rm -rf "$DATA_DIR/plasma/shells/org.kde.plasma.desktop"
+    fi
+
     # Dolphin overrides are removed only when they are the ones install.sh wrote. Copies that
     # existed before the install come back from the snapshot afterwards.
     local f
@@ -425,7 +429,7 @@ remove_empty_dirs() {
         "$CONF_DIR/Kvantum" "$CONF_DIR/gtk-3.0" "$CONF_DIR/gtk-4.0" "$CONF_DIR/kdedefaults" \
         "$DATA_DIR/kxmlgui5/dolphin" "$DATA_DIR/kxmlgui5" "$DATA_DIR/dbus-1/services" "$DATA_DIR/dbus-1" \
         "$DATA_DIR/plasma/plasmoids" "$DATA_DIR/plasma/layout-templates" "$DATA_DIR/plasma/look-and-feel" \
-        "$DATA_DIR/plasma/desktoptheme" "$DATA_DIR/kwin/decorations" "$DATA_DIR/kwin/scripts" "$DATA_DIR/kwin" \
+        "$DATA_DIR/plasma/shells" "$DATA_DIR/plasma/desktoptheme" "$DATA_DIR/kwin/decorations" "$DATA_DIR/kwin/scripts" "$DATA_DIR/kwin" \
         "$DATA_DIR/plasma" "$DATA_DIR/aurorae/themes" "$DATA_DIR/aurorae" "$DATA_DIR/wallpapers" \
         "$DATA_DIR/color-schemes" "$DATA_DIR/icons"; do
         if [[ -d "$d" ]]; then

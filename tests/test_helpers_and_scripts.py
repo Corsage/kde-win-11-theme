@@ -172,9 +172,17 @@ class TestScriptsAndLayouts(unittest.TestCase):
     def test_install_and_uninstall_kwin_key_symmetry(self) -> None:
         install_txt = (REPO_ROOT / "scripts" / "install.sh").read_text(encoding="utf-8")
         uninstall_txt = (REPO_ROOT / "scripts" / "uninstall.sh").read_text(encoding="utf-8")
-        for key in ("screenedgeEnabled", "BlurStrength", "NoiseStrength", "win12-island-morphEnabled"):
+        for key in ("screenedgeEnabled", "BlurStrength", "NoiseStrength", "win12-island-morphEnabled", ".win12-lockscreen-overlay"):
             self.assertIn(key, install_txt, f"{key} missing from install.sh")
             self.assertIn(key, uninstall_txt, f"{key} missing from uninstall.sh")
+
+        # KF6 KPackage rejects symlinks pointing outside the package root (breaks Logout.qml etc.)
+        self.assertIn('cp -aL "$sys_shell" "$dst_shell"', install_txt)
+        self.assertNotIn('ln -s "$sys_shell/', install_txt)
+
+        login_sh = (REPO_ROOT / "scripts" / "install-login.sh").read_text(encoding="utf-8")
+        for marker in ("install_plasmalogin", "uninstall_plasmalogin", "install_sddm", "uninstall_sddm"):
+            self.assertIn(marker, login_sh, f"{marker} missing from install-login.sh")
 
     def test_layout_templates_reference_existing_plasmoids_and_use_array_launchers(self) -> None:
         in_repo = {p.name for p in (REPO_ROOT / "plasma" / "plasmoids").iterdir() if p.is_dir()}
