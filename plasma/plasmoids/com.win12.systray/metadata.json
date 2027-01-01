@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Midnight Glass Theme Project"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Windows 11-style app tray with compact icon-grid overflow and right-click pin/hide controls.",
+        "Icon": "arrow-up",
+        "Id": "com.win12.systray",
+        "License": "GPL-3.0-or-later",
+        "Name": "Win11 System Tray",
+        "Version": "1.0.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
