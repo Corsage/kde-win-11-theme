@@ -290,9 +290,10 @@ reset_app_configs_to_defaults() {
     kwriteconfig6 --file konsolerc --group MainWindow --key MenuBar --delete
     kwriteconfig6 --file plasmanotifyrc --group Notifications --key PopupPosition --delete
 
-    # KWin blur strengths, the legacy script switch, and the Win12 titlebar font
+    # KWin blur strengths, screen-edge glow, legacy script switch, and Win12 titlebar font
     kwriteconfig6 --file kwinrc --group Effect-blur --key BlurStrength --delete
     kwriteconfig6 --file kwinrc --group Effect-blur --key NoiseStrength --delete
+    kwriteconfig6 --file kwinrc --group Plugins --key screenedgeEnabled --delete
     kwriteconfig6 --file kwinrc --group Plugins --key win12-island-morphEnabled --delete
     if [[ "$(kreadconfig6 --file kdeglobals --group WM --key activeFont 2>/dev/null || true)" == "Noto Sans,11,-1,5,500,0,0,0,0,0" ]]; then
         kwriteconfig6 --file kdeglobals --group WM --key activeFont --delete

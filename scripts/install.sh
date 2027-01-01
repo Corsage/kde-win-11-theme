@@ -445,6 +445,7 @@ apply_kde_config() {
 
     kwriteconfig6 --file kwinrc --group Plugins --key blurEnabled true
     kwriteconfig6 --file kwinrc --group Plugins --key contrastEnabled true
+    kwriteconfig6 --file kwinrc --group Plugins --key screenedgeEnabled false
     kwriteconfig6 --file kwinrc --group Plugins --key win12-island-morphEnabled false
     if [[ "$SAVED_GLASS_MODE" == "true" ]]; then
         kwriteconfig6 --file kwinrc --group Effect-blur --key BlurStrength 6
@@ -541,6 +542,7 @@ reload_desktop() {
     kwin_dbus_call /KWin org.kde.KWin.reconfigure
     kwin_dbus_call /Effects org.kde.kwin.Effects.reconfigureEffect blur
     kwin_dbus_call /Effects org.kde.kwin.Effects.reconfigureEffect contrast
+    kwin_dbus_call /Effects org.kde.kwin.Effects.unloadEffect screenedge
     kwin_dbus_call /Scripting org.kde.kwin.Scripting.unloadScript win12-island-morph
 
     if command -v systemctl >/dev/null 2>&1 && systemctl --user show-environment >/dev/null 2>&1; then
