@@ -82,6 +82,8 @@ PC3.Menu {
     PC3.MenuItem {
         visible: !menuRoot.fromPinnedGrid && menuRoot.targetPinId.length > 0 && !menuRoot.startRoot.isPinned(menuRoot.targetPinId)
         height: visible ? implicitHeight : 0
+        topPadding: 3
+        bottomPadding: 3
         text: i18n("Pin to Start")
         icon.name: "pin"
         onTriggered: menuRoot.startRoot.pinApp(menuRoot.targetPinId)
@@ -90,6 +92,8 @@ PC3.Menu {
     PC3.MenuItem {
         visible: menuRoot.fromPinnedGrid || (menuRoot.targetPinId.length > 0 && menuRoot.startRoot.isPinned(menuRoot.targetPinId))
         height: visible ? implicitHeight : 0
+        topPadding: 3
+        bottomPadding: 3
         text: i18n("Unpin from Start")
         icon.name: "window-unpin"
         onTriggered: menuRoot.startRoot.unpinApp(menuRoot.targetPinId, menuRoot.fromPinnedGrid ? menuRoot.targetRow : -1)
@@ -98,6 +102,8 @@ PC3.Menu {
     PC3.MenuItem {
         visible: menuRoot.targetTaskbarLauncher.length === 0 && menuRoot.targetTaskbarAction !== null && menuRoot.targetTaskbarModel !== null
         height: visible ? implicitHeight : 0
+        topPadding: 3
+        bottomPadding: 3
         text: i18n("Pin to Taskbar")
         icon.name: "window-pin"
         onTriggered: {
@@ -117,6 +123,8 @@ PC3.Menu {
     PC3.MenuItem {
         visible: menuRoot.targetTaskbarLauncher.length > 0
         height: visible ? implicitHeight : 0
+        topPadding: 3
+        bottomPadding: 3
         text: i18n("Unpin from Taskbar")
         icon.name: "window-unpin"
         onTriggered: menuRoot.startRoot.unpinFromTaskbar(menuRoot.targetTaskbarLauncher)
@@ -125,6 +133,8 @@ PC3.Menu {
     PC3.MenuItem {
         visible: menuRoot.fromPinnedGrid && menuRoot.targetRow > 0
         height: visible ? implicitHeight : 0
+        topPadding: 3
+        bottomPadding: 3
         text: i18n("Move Left")
         icon.name: "go-previous"
         onTriggered: menuRoot.startRoot.movePin(menuRoot.targetPinId, -1, menuRoot.targetRow)
@@ -133,6 +143,8 @@ PC3.Menu {
     PC3.MenuItem {
         visible: menuRoot.fromPinnedGrid && menuRoot.targetRow >= 0 && menuRoot.targetRow < menuRoot.pinnedCount - 1
         height: visible ? implicitHeight : 0
+        topPadding: 3
+        bottomPadding: 3
         text: i18n("Move Right")
         icon.name: "go-next"
         onTriggered: menuRoot.startRoot.movePin(menuRoot.targetPinId, 1, menuRoot.targetRow)

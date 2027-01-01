@@ -1,5 +1,7 @@
 import QtQuick
+import QtQuick.Layouts
 import org.kde.plasma.core as PlasmaCore
+import org.kde.plasma.components as PC3
 import org.kde.kirigami as Kirigami
 
 PlasmaCore.ToolTipArea {
@@ -26,9 +28,49 @@ PlasmaCore.ToolTipArea {
     readonly property color hoverBorder: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.18)
     readonly property color hoverBorderClear: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.0)
 
-    mainText: toolTipTitle.length > 0 ? toolTipTitle : (displayTitle.length > 0 ? displayTitle : itemId)
-    subText: toolTipSubTitle
-    active: true
+    readonly property string tipMain: toolTipTitle.length > 0 ? toolTipTitle : (displayTitle.length > 0 ? displayTitle : itemId)
+    readonly property string tipSub: (toolTipSubTitle.length > 0 && toolTipSubTitle !== tipMain) ? toolTipSubTitle : ""
+
+    mainText: tipMain
+    subText: tipSub
+    active: tipMain.length > 0
+    mainItem: tipLoader.item
+
+    Loader {
+        id: tipLoader
+        visible: false
+        sourceComponent: Item {
+            implicitWidth: tipCol.implicitWidth + 4
+            implicitHeight: tipCol.implicitHeight
+
+            ColumnLayout {
+                id: tipCol
+                anchors.centerIn: parent
+                spacing: 1
+
+                PC3.Label {
+                    Layout.maximumWidth: 220
+                    text: tile.tipMain
+                    font.pixelSize: 11
+                    font.weight: Font.Normal
+                    textFormat: Text.PlainText
+                    elide: Text.ElideRight
+                    visible: text.length > 0
+                }
+
+                PC3.Label {
+                    Layout.maximumWidth: 220
+                    text: tile.tipSub
+                    font.pixelSize: 10
+                    opacity: 0.72
+                    wrapMode: Text.Wrap
+                    maximumLineCount: 3
+                    elide: Text.ElideRight
+                    visible: text.length > 0
+                }
+            }
+        }
+    }
 
     Rectangle {
         anchors.fill: parent
