@@ -2,8 +2,6 @@
 
 A clean, neutral frosted-dark Windows 11-inspired theme and taskbar widget suite for **KDE Plasma 6 (Wayland)** and **Bazzite**.
 
-**Goal:** Deliver a cohesive Windows 11 desktop experience on Plasma 6 — neutral frosted surfaces with zero Breeze blue clutter, a consistent `18px` right-side taskbar suite, compact flyouts and context menus — built **100% in user-space** (pure QML, SVGs, Kvantum, and Python stdlib) with no compiled C++ plugins, no `/usr` writes, and full survival across immutable OS updates.
-
 ![Desktop & Start Menu](screenshots/desktop-startmenu.png)
 
 ## Preview
