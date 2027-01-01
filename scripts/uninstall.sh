@@ -384,6 +384,7 @@ remove_theme_files() {
         "$DATA_DIR/plasma/plasmoids/com.win12.devicenotifier" \
         "$DATA_DIR/plasma/plasmoids/com.win12.keyboardlayout" \
         "$DATA_DIR/plasma/plasmoids/com.win12.quicksettings" \
+        "$DATA_DIR/plasma/plasmoids/com.win12.clock" \
         "$DATA_DIR/plasma/plasmoids/com.win12.notifications" \
         "$DATA_DIR/plasma/plasmoids/com.win12.dropzone" \
         "$DATA_DIR/plasma/plasmoids/com.win12.island.clock" \

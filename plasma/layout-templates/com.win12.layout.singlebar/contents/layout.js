@@ -112,17 +112,7 @@ trayClockSpacer.currentConfigGroup = ["General"];
 trayClockSpacer.writeConfig("expanding", false);
 trayClockSpacer.writeConfig("length", 6);
 
-var clock = panel.addWidget("org.kde.plasma.digitalclock");
-clock.currentConfigGroup = ["Appearance"];
-clock.writeConfig("autoFontAndSize", false);
-clock.writeConfig("fontFamily", "Noto Sans");
-clock.writeConfig("fontWeight", 400);
-clock.writeConfig("fontStyleName", "Regular");
-clock.writeConfig("fontSize", 10);
-clock.writeConfig("showDate", true);
-clock.writeConfig("dateDisplayFormat", "BelowTime");
-clock.writeConfig("dateFormat", "custom");
-clock.writeConfig("customDateFormat", "ddd, MMMM d");
+panel.addWidget("com.win12.clock");
 
 panel.addWidget("com.win12.notifications");
 panel.addWidget("com.win12.showdesktop");

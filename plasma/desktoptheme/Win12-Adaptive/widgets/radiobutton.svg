@@ -21,11 +21,11 @@
   </g>
   <g id="focus" transform="translate(72,0)">
     <rect width="20" height="20" fill="none"/>
-    <circle cx="10" cy="10" r="8" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="1.5" class="ColorScheme-Highlight"/>
+    <circle cx="10" cy="10" r="8" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="1.5" class="ColorScheme-Text"/>
   </g>
   <g id="checked" transform="translate(96,0)">
     <rect width="20" height="20" fill="none"/>
-    <circle cx="10" cy="10" r="8" fill="currentColor" class="ColorScheme-Highlight"/>
+    <circle cx="10" cy="10" r="8" fill="currentColor" fill-opacity="0.86" class="ColorScheme-Text"/>
   </g>
   <g id="symbol" transform="translate(120,0)">
     <rect width="20" height="20" fill="none"/>

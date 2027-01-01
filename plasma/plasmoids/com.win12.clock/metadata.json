@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Midnight Glass Theme Project"
+            }
+        ],
+        "Category": "Date and Time",
+        "Description": "Show the current time, date, and calendar.",
+        "Icon": "clock",
+        "Id": "com.win12.clock",
+        "License": "GPL-3.0-or-later",
+        "Name": "Date & Time",
+        "Version": "1.0.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

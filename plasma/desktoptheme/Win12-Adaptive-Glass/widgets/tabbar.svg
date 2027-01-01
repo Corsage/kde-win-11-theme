@@ -11,7 +11,7 @@
 
   <g id="north-active-tab-center" transform="translate(14,14)"><rect width="16" height="16" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/></g>
   <g id="north-active-tab-top" transform="translate(14,10)"><rect width="16" height="4" fill="none"/><rect x="0" y="0" width="16" height="4" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/></g>
-  <g id="north-active-tab-bottom" transform="translate(14,30)"><rect width="16" height="4" fill="none"/><rect x="0" y="0" width="16" height="4" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/><rect x="0" y="2" width="16" height="2" fill="currentColor" class="ColorScheme-Highlight"/></g>
+  <g id="north-active-tab-bottom" transform="translate(14,30)"><rect width="16" height="4" fill="none"/><rect x="0" y="0" width="16" height="4" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/><rect x="0" y="2" width="16" height="2" fill="currentColor" fill-opacity="0.85" class="ColorScheme-Text"/></g>
   <g id="north-active-tab-left" transform="translate(10,14)"><rect width="4" height="16" fill="none"/><rect x="0" y="0" width="4" height="16" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/></g>
   <g id="north-active-tab-right" transform="translate(30,14)"><rect width="4" height="16" fill="none"/><rect x="0" y="0" width="4" height="16" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/></g>
   <g id="north-active-tab-topleft" transform="translate(10,10)"><rect width="4" height="4" fill="none"/><path d="M 4,0 A 4,4 0 0 0 0,4 L 4,4 Z" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/></g>
@@ -24,7 +24,7 @@
   <rect id="north-active-tab-hint-right-margin" x="26" y="21" width="8" height="2" fill="#ff00ff" fill-opacity="0"/>
 
   <g id="south-active-tab-center" transform="translate(54,14)"><rect width="16" height="16" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/></g>
-  <g id="south-active-tab-top" transform="translate(54,10)"><rect width="16" height="4" fill="none"/><rect x="0" y="0" width="16" height="4" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/><rect x="0" y="0" width="16" height="2" fill="currentColor" class="ColorScheme-Highlight"/></g>
+  <g id="south-active-tab-top" transform="translate(54,10)"><rect width="16" height="4" fill="none"/><rect x="0" y="0" width="16" height="4" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/><rect x="0" y="0" width="16" height="2" fill="currentColor" fill-opacity="0.85" class="ColorScheme-Text"/></g>
   <g id="south-active-tab-bottom" transform="translate(54,30)"><rect width="16" height="4" fill="none"/><rect x="0" y="0" width="16" height="4" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/></g>
   <g id="south-active-tab-left" transform="translate(50,14)"><rect width="4" height="16" fill="none"/><rect x="0" y="0" width="4" height="16" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/></g>
   <g id="south-active-tab-right" transform="translate(70,14)"><rect width="4" height="16" fill="none"/><rect x="0" y="0" width="4" height="16" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/></g>
@@ -40,7 +40,7 @@
   <g id="east-active-tab-center" transform="translate(94,14)"><rect width="16" height="16" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/></g>
   <g id="east-active-tab-top" transform="translate(94,10)"><rect width="16" height="4" fill="none"/><rect x="0" y="0" width="16" height="4" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/></g>
   <g id="east-active-tab-bottom" transform="translate(94,30)"><rect width="16" height="4" fill="none"/><rect x="0" y="0" width="16" height="4" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/></g>
-  <g id="east-active-tab-left" transform="translate(90,14)"><rect width="4" height="16" fill="none"/><rect x="0" y="0" width="4" height="16" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/><rect x="0" y="0" width="2" height="16" fill="currentColor" class="ColorScheme-Highlight"/></g>
+  <g id="east-active-tab-left" transform="translate(90,14)"><rect width="4" height="16" fill="none"/><rect x="0" y="0" width="4" height="16" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/><rect x="0" y="0" width="2" height="16" fill="currentColor" fill-opacity="0.85" class="ColorScheme-Text"/></g>
   <g id="east-active-tab-right" transform="translate(110,14)"><rect width="4" height="16" fill="none"/><rect x="0" y="0" width="4" height="16" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/></g>
   <g id="east-active-tab-topleft" transform="translate(90,10)"><rect width="4" height="4" fill="none"/><path d="M 4,0 A 4,4 0 0 0 0,4 L 4,4 Z" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/></g>
   <g id="east-active-tab-topright" transform="translate(110,10)"><rect width="4" height="4" fill="none"/><path d="M 0,0 L 0,4 L 4,4 A 4,4 0 0 0 0,0 Z" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/></g>
@@ -55,7 +55,7 @@
   <g id="west-active-tab-top" transform="translate(134,10)"><rect width="16" height="4" fill="none"/><rect x="0" y="0" width="16" height="4" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/></g>
   <g id="west-active-tab-bottom" transform="translate(134,30)"><rect width="16" height="4" fill="none"/><rect x="0" y="0" width="16" height="4" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/></g>
   <g id="west-active-tab-left" transform="translate(130,14)"><rect width="4" height="16" fill="none"/><rect x="0" y="0" width="4" height="16" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/></g>
-  <g id="west-active-tab-right" transform="translate(150,14)"><rect width="4" height="16" fill="none"/><rect x="0" y="0" width="4" height="16" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/><rect x="2" y="0" width="2" height="16" fill="currentColor" class="ColorScheme-Highlight"/></g>
+  <g id="west-active-tab-right" transform="translate(150,14)"><rect width="4" height="16" fill="none"/><rect x="0" y="0" width="4" height="16" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/><rect x="2" y="0" width="2" height="16" fill="currentColor" fill-opacity="0.85" class="ColorScheme-Text"/></g>
   <g id="west-active-tab-topleft" transform="translate(130,10)"><rect width="4" height="4" fill="none"/><path d="M 4,0 A 4,4 0 0 0 0,4 L 4,4 Z" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/></g>
   <g id="west-active-tab-topright" transform="translate(150,10)"><rect width="4" height="4" fill="none"/><path d="M 0,0 L 0,4 L 4,4 A 4,4 0 0 0 0,0 Z" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/></g>
   <g id="west-active-tab-bottomleft" transform="translate(130,30)"><rect width="4" height="4" fill="none"/><path d="M 0,0 A 4,4 0 0 0 4,4 L 4,0 Z" fill="currentColor" fill-opacity="0.06" class="ColorScheme-Text"/></g>
