@@ -10,6 +10,7 @@ import org.kde.kirigami as Kirigami
 import org.kde.coreaddons as KCoreAddons
 import org.kde.plasma.private.kicker as Kicker
 import org.kde.plasma.private.sessions as Sessions
+import org.kde.plasma.workspace.dbus as DBus
 
 PlasmoidItem {
     id: root
@@ -22,6 +23,14 @@ PlasmoidItem {
     property int activeView: 0
     property string searchQuery: ""
     property Item panelRootItem: null
+    property bool allAppsLoaded: false
+
+    onActiveViewChanged: {
+        if (activeView === 1 && !allAppsLoaded) {
+            allAppsLoaded = true;
+            rootModel.refresh();
+        }
+    }
 
     // Search-only mode: opened from the taskbar search button. The menu starts
     // as just the search box and grows to the full results view once the user types.
@@ -55,7 +64,7 @@ PlasmoidItem {
 
     Kicker.RootModel {
         id: rootModel
-        autoPopulate: true
+        autoPopulate: false
         appNameFormat: 0
         flat: true
         sorted: true
@@ -90,74 +99,105 @@ PlasmoidItem {
         if (m) m.favorites = Qt.binding(() => Plasmoid.configuration.pinnedApps);
         return m;
     }
-    readonly property QtObject pinProbeModel: createFavoritesModel(root)
+    property QtObject _pinProbeModel: null
 
     Kicker.RecentUsageModel {
         id: recommendedModel
         ordering: Kicker.RecentUsageModel.Recent
     }
 
-    Kicker.RunnerModel {
-        id: runnerModel
-        appletInterface: root
-        mergeResults: true
-        query: root.searchQuery
-    }
-
-    // Lazily index All apps rows only while the start menu is open.
-    // Never bind model.actionList here: reading it during plasmashell startup
-    // segfaults in Plasma::Applet::containment() before the containment exists.
-    Instantiator {
-        id: allAppsActions
-        active: root.expanded && rootModel.count > 0
-        model: active ? rootModel.modelForRow(0) : null
-        delegate: QtObject {
-            readonly property int row: index
-            readonly property string pinId: root.resolvePinId(model.favoriteId, model.url)
-            readonly property string normId: root.normalizeDesktopId(pinId)
-            function getActionList() {
-                return model.actionList;
-            }
-        }
-    }
-
-    Plasma5Support.DataSource {
-        id: themeRunner
-        engine: "executable"
-        connectedSources: []
-        onNewData: function(sourceName) { disconnectSource(sourceName); }
-    }
-
-    Plasma5Support.DataSource {
-        id: browserQueryRunner
-        engine: "executable"
-        connectedSources: []
-        onNewData: function(sourceName, data) {
-            const out = (data && data["stdout"]) ? String(data["stdout"]) : "";
-            disconnectSource(sourceName);
-            root.seedVerifiedDefaultPins(out);
+    // Lazily instantiate KRunner only while the Start menu is open so KRunner
+    // plugins consume zero memory during idle desktop usage.
+    Loader {
+        id: runnerLoader
+        active: root.expanded
+        sourceComponent: Kicker.RunnerModel {
+            appletInterface: root
+            mergeResults: true
+            query: root.searchQuery
         }
     }
 
     property var taskbarLaunchers: []
     property string preferredFileManagerId: ""
     property string preferredBrowserId: ""
+    property bool preferredAppsQueried: false
     property int taskbarOpSeq: 0
-    property var taskbarQuerySeq: ({})
-    property var taskbarUnpinSeq: ({})
+    property int cmdSeq: 0
 
+    // Single consolidated executable DataSource for infrequent shell helpers
     Plasma5Support.DataSource {
-        id: taskbarQueryRunner
+        id: cmdRunner
         engine: "executable"
         connectedSources: []
         onNewData: function(sourceName, data) {
             const out = (data && data["stdout"]) ? String(data["stdout"]) : "";
-            const seq = root.taskbarQuerySeq[sourceName];
-            delete root.taskbarQuerySeq[sourceName];
             disconnectSource(sourceName);
-            if (seq !== undefined && seq !== root.taskbarOpSeq) return;
-            const lines = out.split("\n");
-            const raw = lines.length > 0 ? lines[0].trim() : "";
+            if (sourceName.indexOf("#browser=") !== -1) {
+                root.seedVerifiedDefaultPins(out);
+            } else if (sourceName.indexOf("#preferred=") !== -1) {
+                const lines = out.split("\n");
+                if (lines.length > 0 && lines[0].trim().length > 0) {
+                    root.preferredFileManagerId = root.normalizeDesktopId(lines[0]);
+                }
+                if (lines.length > 1 && lines[1].trim().length > 0) {
+                    root.preferredBrowserId = root.normalizeDesktopId(lines[1]);
+                }
+            } else if (sourceName.indexOf("#theme=") !== -1) {
+                DBus.SessionBus.asyncCall({
+                    service: "org.kde.KWin",
+                    path: "/Effects",
+                    iface: "org.kde.kwin.Effects",
+                    member: "reconfigureEffect",
+                    arguments: ["blur"],
+                    signature: "(s)"
+                });
+                DBus.SessionBus.asyncCall({
+                    service: "org.kde.KWin",
+                    path: "/Effects",
+                    iface: "org.kde.kwin.Effects",
+                    member: "reconfigureEffect",
+                    arguments: ["contrast"],
+                    signature: "(s)"
+                });
+            }
+        }
+    }
+
+    function runCmd(cmd, tag) {
+        cmdRunner.connectSource(cmd + " #" + tag + "=" + (++root.cmdSeq));
+    }
+
+    function evalPlasmaScript(js, onResult) {
+        const pending = DBus.SessionBus.asyncCall({
+            service: "org.kde.plasmashell",
+            path: "/PlasmaShell",
+            iface: "org.kde.PlasmaShell",
+            member: "evaluateScript",
+            arguments: [js],
+            signature: "(s)"
+        });
+        if (!pending || !onResult) return;
+        pending.finished.connect(function() {
+            if (!pending.isError) {
+                onResult(String(pending.value || ""));
+            }
+        });
+    }
+
+    Timer {
+        id: taskbarRefreshTimer
+        interval: 250
+        repeat: false
+        onTriggered: root.refreshTaskbarLaunchers()
+    }
+
+    function refreshTaskbarLaunchers() {
+        const seq = root.taskbarOpSeq;
+        const js = "var ps=panels();for(var i=0;i<ps.length;i++){var ws=ps[i].widgets();for(var j=0;j<ws.length;j++){var w=ws[j];if(w.type==='org.kde.plasma.icontasks'||w.type==='org.kde.plasma.taskmanager'||w.type==='org.kde.plasma.expandingiconstaskmanager'){w.currentConfigGroup=['General'];var cur=w.readConfig('launchers',[]);var arr=(typeof cur==='string')?cur.split(','):cur;var out=[];for(var k=0;k<arr.length;k++){var s=String(arr[k]).trim();if(s.length>0)out.push(s);}print(JSON.stringify(out));break;}}}";
+        evalPlasmaScript(js, function(out) {
+            if (seq !== root.taskbarOpSeq) return;
+            const raw = out.split("\n")[0].trim();
             if (raw.startsWith("[")) {
                 try {
                     const arr = JSON.parse(raw);
@@ -173,54 +213,15 @@ PlasmoidItem {
                     console.warn("win12 startmenu: failed to parse launchers:", e);
                 }
             }
-            if (lines.length > 1 && lines[1].trim().length > 0) {
-                root.preferredFileManagerId = root.normalizeDesktopId(lines[1]);
-            }
-            if (lines.length > 2 && lines[2].trim().length > 0) {
-                root.preferredBrowserId = root.normalizeDesktopId(lines[2]);
-            }
+        });
+        if (!root.preferredAppsQueried) {
+            root.preferredAppsQueried = true;
+            runCmd(
+                "xdg-mime query default inode/directory 2>/dev/null | head -n1 || echo ''; "
+                + "(xdg-settings get default-web-browser 2>/dev/null || xdg-mime query default x-scheme-handler/https 2>/dev/null) | head -n1 || echo ''",
+                "preferred"
+            );
         }
-    }
-
-    Plasma5Support.DataSource {
-        id: taskbarUnpinRunner
-        engine: "executable"
-        connectedSources: []
-        onNewData: function(sourceName) {
-            const seq = root.taskbarUnpinSeq[sourceName];
-            delete root.taskbarUnpinSeq[sourceName];
-            disconnectSource(sourceName);
-            if (seq === undefined || seq === root.taskbarOpSeq) {
-                root.refreshTaskbarLaunchers();
-            }
-        }
-    }
-
-    Timer {
-        id: taskbarRefreshTimer
-        interval: 250
-        repeat: false
-        onTriggered: root.refreshTaskbarLaunchers()
-    }
-
-    function shQuote(str) {
-        return "'" + String(str).replace(/'/g, "'\\''") + "'";
-    }
-
-    function refreshTaskbarLaunchers() {
-        const js = "var ps=panels();for(var i=0;i<ps.length;i++){var ws=ps[i].widgets();for(var j=0;j<ws.length;j++){var w=ws[j];if(w.type==='org.kde.plasma.icontasks'||w.type==='org.kde.plasma.taskmanager'||w.type==='org.kde.plasma.expandingiconstaskmanager'){w.currentConfigGroup=['General'];var cur=w.readConfig('launchers',[]);var arr=(typeof cur==='string')?cur.split(','):cur;var out=[];for(var k=0;k<arr.length;k++){var s=String(arr[k]).trim();if(s.length>0)out.push(s);}print(JSON.stringify(out));break;}}}";
-        const fetchPreferred = (root.preferredFileManagerId.length === 0 || root.preferredBrowserId.length === 0);
-        const cmd = "QB=$(command -v qdbus-qt6 || command -v qdbus6 || true); "
-                  + "if [ -n \"$QB\" ]; then "
-                  + "  \"$QB\" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript " + root.shQuote(js) + " 2>/dev/null | head -n1; "
-                  + "else echo ''; fi"
-                  + (fetchPreferred
-                     ? "; xdg-mime query default inode/directory 2>/dev/null | head -n1 || echo ''; "
-                       + "(xdg-settings get default-web-browser 2>/dev/null || xdg-mime query default x-scheme-handler/https 2>/dev/null) | head -n1 || echo ''"
-                     : "")
-                  + " # " + Date.now() + "_" + root.taskbarOpSeq;
-        root.taskbarQuerySeq[cmd] = root.taskbarOpSeq;
-        taskbarQueryRunner.connectSource(cmd);
     }
 
     function findPinnedTaskbarLauncher(pinId) {
@@ -263,12 +264,11 @@ PlasmoidItem {
                  + "w.writeConfig('launchers',next);"
                  + "if(w.reloadConfig)w.reloadConfig();"
                  + "}}}";
-        const cmd = "QB=$(command -v qdbus-qt6 || command -v qdbus6 || true); "
-                  + "if [ -n \"$QB\" ]; then "
-                  + "  \"$QB\" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript " + root.shQuote(js) + " >/dev/null 2>&1; "
-                  + "fi # " + Date.now() + "_" + seq;
-        root.taskbarUnpinSeq[cmd] = seq;
-        taskbarUnpinRunner.connectSource(cmd);
+        evalPlasmaScript(js, function() {
+            if (seq === root.taskbarOpSeq) {
+                root.refreshTaskbarLaunchers();
+            }
+        });
     }
 
     // Write Pin via the same QStringList evaluateScript path as Unpin so KConfigGroup
@@ -300,12 +300,11 @@ PlasmoidItem {
                  + "if(c===t||baseId(c)===norm||(c==='preferred://filemanager'&&prefFM.length>0&&prefFM===norm)||(c==='preferred://browser'&&prefBR.length>0&&prefBR===norm))exists=true;}}"
                  + "if(!exists){next.push(t);w.writeConfig('launchers',next);if(w.reloadConfig)w.reloadConfig();}"
                  + "}}}";
-        const cmd = "QB=$(command -v qdbus-qt6 || command -v qdbus6 || true); "
-                  + "if [ -n \"$QB\" ]; then "
-                  + "  \"$QB\" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript " + root.shQuote(js) + " >/dev/null 2>&1; "
-                  + "fi # " + Date.now() + "_" + seq;
-        root.taskbarUnpinSeq[cmd] = seq;
-        taskbarUnpinRunner.connectSource(cmd);
+        evalPlasmaScript(js, function() {
+            if (seq === root.taskbarOpSeq) {
+                root.refreshTaskbarLaunchers();
+            }
+        });
     }
 
     function scheduleTaskbarRefresh() {
@@ -338,23 +337,27 @@ PlasmoidItem {
         const noise = enabled ? "1" : "6";
         const cmd = "kwriteconfig6 --file kwinrc --group Effect-blur --key BlurStrength " + blur
                   + " && kwriteconfig6 --file kwinrc --group Effect-blur --key NoiseStrength " + noise
-                  + " && plasma-apply-desktoptheme " + theme
-                  + " && (dbus-send --session --type=method_call --dest=org.kde.KWin /Effects org.kde.kwin.Effects.reconfigureEffect string:blur 2>/dev/null"
-                  + " || qdbus-qt6 org.kde.KWin /Effects org.kde.kwin.Effects.reconfigureEffect blur 2>/dev/null"
-                  + " || qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.reconfigureEffect blur 2>/dev/null || true)"
-                  + " && (dbus-send --session --type=method_call --dest=org.kde.KWin /Effects org.kde.kwin.Effects.reconfigureEffect string:contrast 2>/dev/null"
-                  + " || qdbus-qt6 org.kde.KWin /Effects org.kde.kwin.Effects.reconfigureEffect contrast 2>/dev/null"
-                  + " || qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.reconfigureEffect contrast 2>/dev/null || true)";
-        themeRunner.connectSource(cmd);
+                  + " && plasma-apply-desktoptheme " + theme;
+        runCmd(cmd, "theme");
+    }
+
+    function releasePinProbe() {
+        if (root._pinProbeModel) {
+            root._pinProbeModel.destroy();
+            root._pinProbeModel = null;
+        }
     }
 
     function pinExists(pinId) {
         if (!pinId) return false;
         const clean = String(pinId).trim();
         if (clean.length === 0) return false;
-        if (!pinProbeModel) return true;
-        pinProbeModel.favorites = [clean];
-        return pinProbeModel.count > 0;
+        if (!root._pinProbeModel) {
+            root._pinProbeModel = createFavoritesModel(root);
+        }
+        if (!root._pinProbeModel) return true;
+        root._pinProbeModel.favorites = [clean];
+        return root._pinProbeModel.count > 0;
     }
 
     function seedVerifiedDefaultPins(detectedBrowserRaw) {
@@ -388,6 +391,7 @@ PlasmoidItem {
         addVerified("org.kde.dolphin.desktop");
         addVerified("org.kde.konsole.desktop");
         addVerified("io.github.kolunmi.Bazaar.desktop");
+        releasePinProbe();
 
         Plasmoid.configuration.pinnedApps = verified;
         Plasmoid.configuration.pinsInitialized = true;
@@ -405,6 +409,7 @@ PlasmoidItem {
                 changed = true;
             }
         }
+        releasePinProbe();
         if (changed) {
             Plasmoid.configuration.pinnedApps = cleaned;
         }
@@ -416,10 +421,11 @@ PlasmoidItem {
                 root.sanitizePinnedApps();
                 Plasmoid.configuration.pinsInitialized = true;
             } else {
-                browserQueryRunner.connectSource(
+                runCmd(
                     "xdg-settings get default-web-browser 2>/dev/null "
                     + "|| xdg-mime query default x-scheme-handler/https 2>/dev/null "
-                    + "|| xdg-mime query default text/html 2>/dev/null || true"
+                    + "|| xdg-mime query default text/html 2>/dev/null || true",
+                    "browser"
                 );
             }
         } else {
@@ -455,7 +461,9 @@ PlasmoidItem {
         if (!pinId) return;
         const norm = root.normalizeDesktopId(pinId);
         const candidate = (norm.length > 0 && root.pinExists(norm)) ? norm : String(pinId).trim();
-        if (!root.pinExists(candidate)) return;
+        const existsOnDisk = root.pinExists(candidate);
+        releasePinProbe();
+        if (!existsOnDisk) return;
         const list = Array.from(Plasmoid.configuration.pinnedApps);
         const exists = list.some(function(item) {
             return item === candidate || (norm.length > 0 && root.normalizeDesktopId(item) === norm);
@@ -536,24 +544,6 @@ PlasmoidItem {
         const direct = root.findTaskbarAction(actionList);
         if (direct && srcModel) {
             return { model: srcModel, row: rowIdx, action: direct };
-        }
-        const allAppsModel = rootModel.count > 0 ? rootModel.modelForRow(0) : null;
-        const normPin = root.normalizeDesktopId(pinId);
-        if (normPin.length > 0 && allAppsModel && allAppsActions.active) {
-            for (let i = 0; i < allAppsActions.count; i++) {
-                const entry = allAppsActions.objectAt(i);
-                if (entry && (entry.pinId === pinId || entry.normId === normPin)) {
-                    try {
-                        const act = root.findTaskbarAction(entry.getActionList());
-                        if (act) {
-                            return { model: allAppsModel, row: entry.row, action: act };
-                        }
-                    } catch (e) {
-                        console.warn("win12 startmenu: failed to read actionList:", e);
-                    }
-                    break;
-                }
-            }
         }
         return null;
     }
@@ -1094,11 +1084,11 @@ PlasmoidItem {
                                     Behavior on opacity { NumberAnimation { duration: 100 } }
                                     Behavior on scale { NumberAnimation { duration: 100 } }
                                     color: isDropTarget
-                                           ? Qt.rgba(Kirigami.Theme.highlightColor.r, Kirigami.Theme.highlightColor.g, Kirigami.Theme.highlightColor.b, 0.22)
+                                           ? Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.16)
                                            : (isHovered ? fullRoot.itemHoverFill : fullRoot.itemHoverFillClear)
                                     border.width: 1
                                     border.color: isDropTarget
-                                                  ? Qt.rgba(Kirigami.Theme.highlightColor.r, Kirigami.Theme.highlightColor.g, Kirigami.Theme.highlightColor.b, 0.70)
+                                                  ? Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.42)
                                                   : (isHovered ? fullRoot.itemHoverBorder : fullRoot.itemHoverBorderClear)
                                     Behavior on color { ColorAnimation { duration: 110; easing.type: Easing.OutCubic } }
                                     Behavior on border.color { ColorAnimation { duration: 110; easing.type: Easing.OutCubic } }
@@ -1384,7 +1374,7 @@ PlasmoidItem {
                                 highlightFollowsCurrentItem: false
                                 property real lastPointerX: -1
                                 property real lastPointerY: -1
-                                model: runnerModel.count > 0 ? runnerModel.modelForRow(0) : null
+                                model: (runnerLoader.item && runnerLoader.item.count > 0) ? runnerLoader.item.modelForRow(0) : null
 
                                 onModelChanged: {
                                     currentIndex = count > 0 ? 0 : -1;

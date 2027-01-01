@@ -14,6 +14,8 @@ Item {
     property real bleedBottom: 9
     signal closeRequested()
 
+    property int launchSeq: 0
+
     // There is no "systemsettings://" URL handler, so launch the app directly.
     Plasma5Support.DataSource {
         id: settingsLauncher
@@ -61,7 +63,7 @@ Item {
                     width: 32
                     height: 32
                     radius: 16
-                    color: Qt.rgba(Kirigami.Theme.highlightColor.r, Kirigami.Theme.highlightColor.g, Kirigami.Theme.highlightColor.b, 0.25)
+                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.14)
                     clip: true
 
                     Image {
@@ -95,7 +97,7 @@ Item {
                 PC3.ToolTip.text: i18n("Settings")
                 onClicked: {
                     footerRoot.closeRequested();
-                    settingsLauncher.connectSource("systemsettings >/dev/null 2>&1 &");
+                    settingsLauncher.connectSource("systemsettings >/dev/null 2>&1 & #cfg=" + (++footerRoot.launchSeq));
                 }
             }
 
@@ -108,29 +110,60 @@ Item {
                 PC3.Menu {
                     id: powerMenu
                     y: -powerMenu.height
+                    readonly property int menuPadding: 4
+                    margins: menuPadding
+                    topPadding: menuPadding
+                    bottomPadding: menuPadding
+                    leftPadding: menuPadding
+                    rightPadding: menuPadding
+                    implicitHeight: (contentItem ? contentItem.implicitHeight : 0) + topPadding + bottomPadding
+
+                    background: Rectangle {
+                        readonly property var margins: ({
+                            top: powerMenu.menuPadding,
+                            bottom: powerMenu.menuPadding,
+                            left: powerMenu.menuPadding,
+                            right: powerMenu.menuPadding
+                        })
+                        implicitWidth: Kirigami.Units.gridUnit * 8 + powerMenu.leftPadding + powerMenu.rightPadding
+                        implicitHeight: 0
+                        radius: 8
+                        color: Qt.rgba(
+                            Math.min(1, Kirigami.Theme.backgroundColor.r + 0.08),
+                            Math.min(1, Kirigami.Theme.backgroundColor.g + 0.08),
+                            Math.min(1, Kirigami.Theme.backgroundColor.b + 0.08),
+                            0.90)
+                        border.width: 1
+                        border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.14)
+                    }
 
                     PC3.MenuItem {
+                        topPadding: 3; bottomPadding: 3
                         text: i18n("Lock")
                         icon.name: "system-lock-screen"
                         onTriggered: { footerRoot.closeRequested(); footerRoot.sessionManagement.lock(); }
                     }
                     PC3.MenuItem {
+                        topPadding: 3; bottomPadding: 3
                         text: i18n("Sleep")
                         icon.name: "system-suspend"
                         onTriggered: { footerRoot.closeRequested(); footerRoot.sessionManagement.suspend(); }
                     }
                     PC3.MenuItem {
+                        topPadding: 3; bottomPadding: 3
                         text: i18n("Sign Out")
                         icon.name: "system-log-out"
                         onTriggered: { footerRoot.closeRequested(); footerRoot.sessionManagement.requestLogout(); }
                     }
                     PC3.MenuSeparator {}
                     PC3.MenuItem {
+                        topPadding: 3; bottomPadding: 3
                         text: i18n("Restart")
                         icon.name: "system-reboot"
                         onTriggered: { footerRoot.closeRequested(); footerRoot.sessionManagement.requestReboot(); }
                     }
                     PC3.MenuItem {
+                        topPadding: 3; bottomPadding: 3
                         text: i18n("Shut Down")
                         icon.name: "system-shutdown"
                         onTriggered: { footerRoot.closeRequested(); footerRoot.sessionManagement.requestShutdown(); }

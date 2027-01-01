@@ -69,24 +69,24 @@ menubar_height=28
 toolbar_height=38
 
 [GeneralColors]
-window.color=#0d1733
-base.color=#0f1936
-alt.base.color=#121e3e
-button.color=#162447
-light.color=#263864
-mid.light.color=#1e2e54
-dark.color=#091024
-mid.color=#132042
-highlight.color=#4cc2ff
-inactive.highlight.color=#2a3a52
-tooltip.base.color=#161923
+window.color=#202020
+base.color=#191919
+alt.base.color=#191919
+button.color=#2a2a2a
+light.color=#3e3e3e
+mid.light.color=#323232
+dark.color=#101010
+mid.color=#282828
+highlight.color=#549fce
+inactive.highlight.color=#383838
+tooltip.base.color=#242424
 text.color=#f3f4f6
 window.text.color=#f3f4f6
 button.text.color=#f3f4f6
 disabled.text.color=#6b7280
 tooltip.text.color=#f3f4f6
 highlight.text.color=#ffffff
-link.color=#4cc2ff
+link.color=#549fce
 link.visited.color=#a78bfa
 progress.indicator.text.color=#f3f4f6
 

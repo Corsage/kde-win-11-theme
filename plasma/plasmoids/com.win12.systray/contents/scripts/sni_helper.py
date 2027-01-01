@@ -10,11 +10,25 @@ import sys
 import time
 import dbus
 
+DBUS_TIMEOUT = 2.0
+PROPS_WANTED = [
+    "label",
+    "enabled",
+    "visible",
+    "type",
+    "icon-name",
+    "toggle-type",
+    "toggle-state",
+    "children-display",
+]
+
 
 def split_source(source: str):
     if "/" not in source:
         raise ValueError(f"Invalid SNI source: {source}")
     service, rest = source.split("/", 1)
+    if not service or not rest:
+        raise ValueError(f"Invalid SNI source: {source}")
     return service, "/" + rest
 
 
@@ -37,16 +51,6 @@ def clean_label(raw: str) -> str:
 
 
 def flatten_children(menu_iface, children, prefix="", depth=0):
-    props_wanted = [
-        "label",
-        "enabled",
-        "visible",
-        "type",
-        "icon-name",
-        "toggle-type",
-        "toggle-state",
-        "children-display",
-    ]
     result = []
     for child in children:
         cid = int(child[0])
@@ -73,12 +77,15 @@ def flatten_children(menu_iface, children, prefix="", depth=0):
         if is_submenu and depth < 2:
             if not ckids:
                 try:
-                    menu_iface.AboutToShow(dbus.Int32(cid))
+                    menu_iface.AboutToShow(dbus.Int32(cid), timeout=DBUS_TIMEOUT)
                 except Exception:
                     pass
                 try:
                     _, sub_layout = menu_iface.GetLayout(
-                        dbus.Int32(cid), dbus.Int32(2), props_wanted
+                        dbus.Int32(cid),
+                        dbus.Int32(2),
+                        PROPS_WANTED,
+                        timeout=DBUS_TIMEOUT,
                     )
                     ckids = list(sub_layout[2])
                 except Exception:
@@ -137,7 +144,11 @@ def cmd_menu(source: str):
     obj = bus.get_object(service, path)
     props_iface = dbus.Interface(obj, "org.freedesktop.DBus.Properties")
     try:
-        menu_path = str(props_iface.Get("org.kde.StatusNotifierItem", "Menu"))
+        menu_path = str(
+            props_iface.Get(
+                "org.kde.StatusNotifierItem", "Menu", timeout=DBUS_TIMEOUT
+            )
+        )
     except Exception:
         menu_path = ""
 
@@ -152,21 +163,13 @@ def cmd_menu(source: str):
     menu_obj = bus.get_object(service, menu_path)
     menu_iface = dbus.Interface(menu_obj, "com.canonical.dbusmenu")
     try:
-        menu_iface.AboutToShow(dbus.Int32(0))
+        menu_iface.AboutToShow(dbus.Int32(0), timeout=DBUS_TIMEOUT)
     except Exception:
         pass
 
-    props_wanted = [
-        "label",
-        "enabled",
-        "visible",
-        "type",
-        "icon-name",
-        "toggle-type",
-        "toggle-state",
-        "children-display",
-    ]
-    _, layout = menu_iface.GetLayout(dbus.Int32(0), dbus.Int32(3), props_wanted)
+    _, layout = menu_iface.GetLayout(
+        dbus.Int32(0), dbus.Int32(3), PROPS_WANTED, timeout=DBUS_TIMEOUT
+    )
     items = flatten_children(menu_iface, list(layout[2]))
     print(
         json.dumps(
@@ -189,6 +192,7 @@ def cmd_event(service: str, menu_path: str, item_id: str):
         dbus.String("clicked"),
         dbus.String(""),
         dbus.UInt32(int(time.time())),
+        timeout=DBUS_TIMEOUT,
     )
     print(json.dumps({"ok": True}))
 
@@ -199,9 +203,13 @@ def cmd_activate(source: str, x: str, y: str, secondary: bool = False):
     obj = bus.get_object(service, path)
     iface = dbus.Interface(obj, "org.kde.StatusNotifierItem")
     if secondary:
-        iface.SecondaryActivate(dbus.Int32(int(x)), dbus.Int32(int(y)))
+        iface.SecondaryActivate(
+            dbus.Int32(int(x)), dbus.Int32(int(y)), timeout=DBUS_TIMEOUT
+        )
     else:
-        iface.Activate(dbus.Int32(int(x)), dbus.Int32(int(y)))
+        iface.Activate(
+            dbus.Int32(int(x)), dbus.Int32(int(y)), timeout=DBUS_TIMEOUT
+        )
     print(json.dumps({"ok": True}))
 
 
@@ -210,7 +218,9 @@ def cmd_scroll(source: str, delta: str, orientation: str):
     service, path = split_source(source)
     obj = bus.get_object(service, path)
     iface = dbus.Interface(obj, "org.kde.StatusNotifierItem")
-    iface.Scroll(dbus.Int32(int(delta)), dbus.String(orientation))
+    iface.Scroll(
+        dbus.Int32(int(delta)), dbus.String(orientation), timeout=DBUS_TIMEOUT
+    )
     print(json.dumps({"ok": True}))
 
 

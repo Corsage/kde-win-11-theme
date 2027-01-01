@@ -19,6 +19,8 @@ PlasmoidItem {
         id: kbLayout
     }
 
+    property int cmdSeq: 0
+
     Plasma5Support.DataSource {
         id: cmdRunner
         engine: "executable"
@@ -234,7 +236,7 @@ PlasmoidItem {
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
                         root.expanded = false;
-                        cmdRunner.connectSource("systemsettings kcm_keyboard");
+                        cmdRunner.connectSource("systemsettings kcm_keyboard #kcm=" + (++root.cmdSeq));
                     }
                 }
             }

@@ -58,36 +58,43 @@ Decoration {
     }
 
     // Soft Elevation Drop Shadow (floating windows only)
-    // Sized to full root (including padding) so MultiEffect never clips or seams at frame edges
-    Item {
-        id: shadowSource
+    // Loaded lazily only while floating so maximized/tiled windows allocate zero FBO shadow VRAM.
+    Loader {
         anchors.fill: parent
-        visible: false
+        active: !root.isSquared
+        sourceComponent: Item {
+            anchors.fill: parent
 
-        Rectangle {
-            x: root.padding.left + 1
-            y: root.padding.top + 1
-            width: Math.max(0, root.width - root.padding.left - root.padding.right - 2)
-            height: Math.max(0, root.height - root.padding.top - root.padding.bottom - 2)
-            topLeftRadius: root.cornerRadius
-            topRightRadius: root.cornerRadius
-            bottomLeftRadius: 0
-            bottomRightRadius: 0
-            color: root.chromeColor
+            Item {
+                id: shadowSource
+                anchors.fill: parent
+                visible: false
+
+                Rectangle {
+                    x: root.padding.left + 1
+                    y: root.padding.top + 1
+                    width: Math.max(0, root.width - root.padding.left - root.padding.right - 2)
+                    height: Math.max(0, root.height - root.padding.top - root.padding.bottom - 2)
+                    topLeftRadius: root.cornerRadius
+                    topRightRadius: root.cornerRadius
+                    bottomLeftRadius: 0
+                    bottomRightRadius: 0
+                    color: root.chromeColor
+                }
+            }
+
+            MultiEffect {
+                anchors.fill: shadowSource
+                source: shadowSource
+                autoPaddingEnabled: false
+                shadowEnabled: true
+                shadowColor: decoration.client.active ? Qt.rgba(0, 0, 0, 0.44) : Qt.rgba(0, 0, 0, 0.24)
+                blurMax: 24
+                shadowBlur: 0.72
+                shadowVerticalOffset: 4
+                shadowHorizontalOffset: 0
+            }
         }
-    }
-
-    MultiEffect {
-        anchors.fill: shadowSource
-        source: shadowSource
-        visible: !root.isSquared
-        autoPaddingEnabled: false
-        shadowEnabled: true
-        shadowColor: decoration.client.active ? Qt.rgba(0, 0, 0, 0.44) : Qt.rgba(0, 0, 0, 0.24)
-        blurMax: 24
-        shadowBlur: 0.72
-        shadowVerticalOffset: 4
-        shadowHorizontalOffset: 0
     }
 
     // Outer 1px Specular Frame + Rounded Top / Square Bottom Chrome

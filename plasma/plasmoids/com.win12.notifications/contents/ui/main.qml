@@ -109,156 +109,162 @@ PlasmoidItem {
 
     // =========================================================================
     // Floating Win11 Glass Desktop Toast Popups (bottom-right via LayerShell)
+    // Lazily instantiated only while active toasts exist so zero LayerShell
+    // dialog surface is allocated at idle.
     // =========================================================================
-    PlasmaCore.Dialog {
-        id: toastWindow
-        visible: popupModel.count > 0 && !root.expanded
-        type: PlasmaCore.Dialog.Notification
-        location: PlasmaCore.Types.Floating
-        backgroundHints: PlasmaCore.Types.NoBackground
-        flags: Qt.WindowStaysOnTopHint | Qt.FramelessWindowHint | Qt.WindowDoesNotAcceptFocus
+    Loader {
+        id: toastWindowLoader
+        active: popupModel.count > 0 && !root.expanded
+        sourceComponent: PlasmaCore.Dialog {
+            id: toastWindow
+            visible: true
+            type: PlasmaCore.Dialog.Notification
+            location: PlasmaCore.Types.Floating
+            backgroundHints: PlasmaCore.Types.NoBackground
+            flags: Qt.WindowStaysOnTopHint | Qt.FramelessWindowHint | Qt.WindowDoesNotAcceptFocus
 
-        LayerShell.Window.anchors: LayerShell.Window.AnchorBottom | LayerShell.Window.AnchorRight
-        LayerShell.Window.layer: LayerShell.Window.LayerOverlay
-        LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityNone
-        LayerShell.Window.exclusionZone: 0
-        LayerShell.Window.margins.bottom: 60
-        LayerShell.Window.margins.right: 14
+            LayerShell.Window.anchors: LayerShell.Window.AnchorBottom | LayerShell.Window.AnchorRight
+            LayerShell.Window.layer: LayerShell.Window.LayerOverlay
+            LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityNone
+            LayerShell.Window.exclusionZone: 0
+            LayerShell.Window.margins.bottom: 60
+            LayerShell.Window.margins.right: 14
 
-        mainItem: ColumnLayout {
-            width: 340
-            spacing: 8
+            mainItem: ColumnLayout {
+                width: 340
+                spacing: 8
 
-            Repeater {
-                model: popupModel
+                Repeater {
+                    model: popupModel
 
-                delegate: Rectangle {
-                    id: toastCard
-                    Layout.fillWidth: true
-                    implicitHeight: toastCol.implicitHeight + 22
-                    radius: 10
-                    color: Qt.rgba(
-                        Math.min(1, Kirigami.Theme.backgroundColor.r + 0.06),
-                        Math.min(1, Kirigami.Theme.backgroundColor.g + 0.06),
-                        Math.min(1, Kirigami.Theme.backgroundColor.b + 0.06),
-                        0.92
-                    )
-                    border.width: 1
-                    border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.16)
+                    delegate: Rectangle {
+                        id: toastCard
+                        Layout.fillWidth: true
+                        implicitHeight: toastCol.implicitHeight + 22
+                        radius: 10
+                        color: Qt.rgba(
+                            Math.min(1, Kirigami.Theme.backgroundColor.r + 0.06),
+                            Math.min(1, Kirigami.Theme.backgroundColor.g + 0.06),
+                            Math.min(1, Kirigami.Theme.backgroundColor.b + 0.06),
+                            0.92
+                        )
+                        border.width: 1
+                        border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.16)
 
-                    Timer {
-                        id: toastExpireTimer
-                        interval: (model.timeout && model.timeout > 0) ? model.timeout : 5000
-                        running: !toastMouse.containsMouse && model.type !== NotificationManager.Notifications.JobType
-                        repeat: false
-                        onTriggered: {
-                            const idx = popupModel.index(index, 0);
-                            popupModel.expire(idx);
-                        }
-                    }
-
-                    MouseArea {
-                        id: toastMouse
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        onClicked: {
-                            const idx = popupModel.index(index, 0);
-                            if (model.hasDefaultAction) {
-                                popupModel.invokeDefaultAction(idx);
-                            } else {
+                        Timer {
+                            id: toastExpireTimer
+                            interval: (model.timeout && model.timeout > 0) ? model.timeout : 5000
+                            running: !toastMouse.containsMouse && model.type !== NotificationManager.Notifications.JobType
+                            repeat: false
+                            onTriggered: {
+                                const idx = popupModel.index(index, 0);
                                 popupModel.expire(idx);
                             }
                         }
-                    }
 
-                    ColumnLayout {
-                        id: toastCol
-                        anchors.left: parent.left
-                        anchors.right: parent.right
-                        anchors.top: parent.top
-                        anchors.margins: 11
-                        spacing: 4
-
-                        RowLayout {
-                            Layout.fillWidth: true
-                            spacing: 8
-
-                            Kirigami.Icon {
-                                width: 16
-                                height: 16
-                                Layout.preferredWidth: 16
-                                Layout.preferredHeight: 16
-                                source: model.applicationIconName || model.iconName || "notifications-symbolic"
-                            }
-
-                            PC3.Label {
-                                Layout.fillWidth: true
-                                text: model.applicationName || i18n("Notification")
-                                font.pixelSize: 11
-                                opacity: 0.72
-                                elide: Text.ElideRight
-                            }
-
-                            Item {
-                                Layout.preferredWidth: 22
-                                Layout.preferredHeight: 22
-
-                                Rectangle {
-                                    anchors.fill: parent
-                                    radius: 4
-                                    color: toastCloseMouse.containsMouse ? root.hoverFill : root.hoverFillClear
+                        MouseArea {
+                            id: toastMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            onClicked: {
+                                const idx = popupModel.index(index, 0);
+                                if (model.hasDefaultAction) {
+                                    popupModel.invokeDefaultAction(idx);
+                                } else {
+                                    popupModel.expire(idx);
                                 }
+                            }
+                        }
+
+                        ColumnLayout {
+                            id: toastCol
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.top: parent.top
+                            anchors.margins: 11
+                            spacing: 4
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 8
 
                                 Kirigami.Icon {
-                                    anchors.centerIn: parent
-                                    width: 12
-                                    height: 12
-                                    source: "window-close-symbolic"
-                                    isMask: true
-                                    color: Kirigami.Theme.textColor
-                                    opacity: 0.75
+                                    width: 16
+                                    height: 16
+                                    Layout.preferredWidth: 16
+                                    Layout.preferredHeight: 16
+                                    source: model.applicationIconName || model.iconName || "notifications-symbolic"
                                 }
 
-                                MouseArea {
-                                    id: toastCloseMouse
-                                    anchors.fill: parent
-                                    hoverEnabled: true
-                                    onClicked: {
-                                        const idx = popupModel.index(index, 0);
-                                        popupModel.close(idx);
+                                PC3.Label {
+                                    Layout.fillWidth: true
+                                    text: model.applicationName || i18n("Notification")
+                                    font.pixelSize: 11
+                                    opacity: 0.72
+                                    elide: Text.ElideRight
+                                }
+
+                                Item {
+                                    Layout.preferredWidth: 22
+                                    Layout.preferredHeight: 22
+
+                                    Rectangle {
+                                        anchors.fill: parent
+                                        radius: 4
+                                        color: toastCloseMouse.containsMouse ? root.hoverFill : root.hoverFillClear
+                                    }
+
+                                    Kirigami.Icon {
+                                        anchors.centerIn: parent
+                                        width: 12
+                                        height: 12
+                                        source: "window-close-symbolic"
+                                        isMask: true
+                                        color: Kirigami.Theme.textColor
+                                        opacity: 0.75
+                                    }
+
+                                    MouseArea {
+                                        id: toastCloseMouse
+                                        anchors.fill: parent
+                                        hoverEnabled: true
+                                        onClicked: {
+                                            const idx = popupModel.index(index, 0);
+                                            popupModel.close(idx);
+                                        }
                                     }
                                 }
                             }
-                        }
 
-                        PC3.Label {
-                            visible: text.length > 0
-                            Layout.fillWidth: true
-                            text: model.summary || ""
-                            font.pixelSize: 12
-                            font.weight: Font.DemiBold
-                            elide: Text.ElideRight
-                            maximumLineCount: 2
-                            wrapMode: Text.Wrap
-                        }
+                            PC3.Label {
+                                visible: text.length > 0
+                                Layout.fillWidth: true
+                                text: model.summary || ""
+                                font.pixelSize: 12
+                                font.weight: Font.DemiBold
+                                elide: Text.ElideRight
+                                maximumLineCount: 2
+                                wrapMode: Text.Wrap
+                            }
 
-                        PC3.Label {
-                            visible: text.length > 0
-                            Layout.fillWidth: true
-                            text: model.body || ""
-                            font.pixelSize: 11
-                            opacity: 0.82
-                            elide: Text.ElideRight
-                            maximumLineCount: 3
-                            wrapMode: Text.Wrap
-                        }
+                            PC3.Label {
+                                visible: text.length > 0
+                                Layout.fillWidth: true
+                                text: model.body || ""
+                                font.pixelSize: 11
+                                opacity: 0.82
+                                elide: Text.ElideRight
+                                maximumLineCount: 3
+                                wrapMode: Text.Wrap
+                            }
 
-                        PC3.ProgressBar {
-                            visible: model.type === NotificationManager.Notifications.JobType
-                            Layout.fillWidth: true
-                            from: 0
-                            to: 100
-                            value: model.percentage || 0
+                            PC3.ProgressBar {
+                                visible: model.type === NotificationManager.Notifications.JobType
+                                Layout.fillWidth: true
+                                from: 0
+                                to: 100
+                                value: model.percentage || 0
+                            }
                         }
                     }
                 }

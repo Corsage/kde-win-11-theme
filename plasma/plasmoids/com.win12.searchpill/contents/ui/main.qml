@@ -41,11 +41,16 @@ PlasmoidItem {
         }
     }
 
-    Kicker.RunnerModel {
-        id: runnerModel
-        appletInterface: root
-        mergeResults: true
-        query: root.searchQuery
+    // Lazily instantiate KRunner only if this standalone popup is actually opened.
+    // Normally openSearch() delegates to com.win12.startmenu, avoiding a duplicate KRunner instance.
+    Loader {
+        id: runnerLoader
+        active: root.expanded
+        sourceComponent: Kicker.RunnerModel {
+            appletInterface: root
+            mergeResults: true
+            query: root.searchQuery
+        }
     }
 
     compactRepresentation: MouseArea {
@@ -155,7 +160,7 @@ PlasmoidItem {
                     id: resultsList
                     clip: true
                     spacing: 4
-                    model: runnerModel.count > 0 ? runnerModel.modelForRow(0) : null
+                    model: (runnerLoader.item && runnerLoader.item.count > 0) ? runnerLoader.item.modelForRow(0) : null
                     delegate: MouseArea {
                         width: resultsList.width - 10
                         height: 40

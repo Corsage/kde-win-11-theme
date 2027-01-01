@@ -1,0 +1,524 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="290" viewBox="0 0 330 290">
+  <defs>
+    <style id="current-color-scheme" type="text/css">
+      .ColorScheme-Text { color: #f2f6ff; }
+    </style>
+  </defs>
+
+  <rect id="hint-stretch-borders" x="0" y="0" width="2" height="2" fill="#00ff00" fill-opacity="0"/>
+
+  <!-- south-focus -->
+  <rect id="south-focus-center" x="34" y="22" width="16" height="16" fill="currentColor" fill-opacity="0.10" class="ColorScheme-Text"/>
+  <g id="south-focus-top">
+    <rect x="34" y="10" width="16" height="12" fill="#000" fill-opacity="0"/>
+    <rect x="34" y="14" width="16" height="8" fill="currentColor" fill-opacity="0.10" class="ColorScheme-Text"/>
+    <rect x="34" y="14" width="16" height="1" fill="currentColor" fill-opacity="0.18" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-focus-left">
+    <rect x="10" y="22" width="24" height="16" fill="#000" fill-opacity="0"/>
+    <rect x="14" y="22" width="20" height="16" fill="currentColor" fill-opacity="0.10" class="ColorScheme-Text"/>
+    <rect x="14" y="22" width="1" height="16" fill="currentColor" fill-opacity="0.18" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-focus-right">
+    <rect x="50" y="22" width="24" height="16" fill="#000" fill-opacity="0"/>
+    <rect x="50" y="22" width="20" height="16" fill="currentColor" fill-opacity="0.10" class="ColorScheme-Text"/>
+    <rect x="69" y="22" width="1" height="16" fill="currentColor" fill-opacity="0.18" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-focus-topleft">
+    <rect x="10" y="10" width="24" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 20,14 A 6,6 0 0 0 14,20 L 14,22 L 34,22 L 34,14 Z" fill="currentColor" fill-opacity="0.10" class="ColorScheme-Text"/>
+    <path d="M 20,14 A 6,6 0 0 0 14,20 L 14,22 L 15,22 L 15,20 A 5,5 0 0 1 20,15 L 34,15 L 34,14 Z" fill="currentColor" fill-opacity="0.18" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-focus-topright">
+    <rect x="50" y="10" width="24" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 50,14 L 64,14 A 6,6 0 0 1 70,20 L 70,22 L 50,22 Z" fill="currentColor" fill-opacity="0.10" class="ColorScheme-Text"/>
+    <path d="M 50,14 L 64,14 A 6,6 0 0 1 70,20 L 70,22 L 69,22 L 69,20 A 5,5 0 0 0 64,15 L 50,15 Z" fill="currentColor" fill-opacity="0.18" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-focus-bottomleft">
+    <rect x="10" y="38" width="24" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 14,38 L 14,40 A 6,6 0 0 0 20,46 L 34,46 L 34,38 Z" fill="currentColor" fill-opacity="0.10" class="ColorScheme-Text"/>
+    <path d="M 14,38 L 14,40 A 6,6 0 0 0 20,46 L 34,46 L 34,45 L 20,45 A 5,5 0 0 1 15,40 L 15,38 Z" fill="currentColor" fill-opacity="0.18" class="ColorScheme-Text"/>
+    <path d="M 34,43 A 1.5,1.5 0 0 0 34,46 Z" fill="currentColor" fill-opacity="0.92" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-focus-bottomright">
+    <rect x="50" y="38" width="24" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 50,38 L 70,38 L 70,40 A 6,6 0 0 1 64,46 L 50,46 Z" fill="currentColor" fill-opacity="0.10" class="ColorScheme-Text"/>
+    <path d="M 70,38 L 70,40 A 6,6 0 0 1 64,46 L 50,46 L 50,45 L 64,45 A 5,5 0 0 0 69,40 L 69,38 Z" fill="currentColor" fill-opacity="0.18" class="ColorScheme-Text"/>
+    <path d="M 50,43 A 1.5,1.5 0 0 1 50,46 Z" fill="currentColor" fill-opacity="0.92" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-focus-bottom">
+    <rect x="34" y="38" width="16" height="12" fill="#000" fill-opacity="0"/>
+    <rect x="34" y="38" width="16" height="8" fill="currentColor" fill-opacity="0.10" class="ColorScheme-Text"/>
+    <rect x="34" y="45" width="16" height="1" fill="currentColor" fill-opacity="0.18" class="ColorScheme-Text"/>
+    <rect x="34" y="43" width="16" height="3" fill="currentColor" fill-opacity="0.92" class="ColorScheme-Text"/>
+  </g>
+
+  <!-- south-focus-hover -->
+  <rect id="south-focus-hover-center" x="114" y="22" width="16" height="16" fill="currentColor" fill-opacity="0.15" class="ColorScheme-Text"/>
+  <g id="south-focus-hover-top">
+    <rect x="114" y="10" width="16" height="12" fill="#000" fill-opacity="0"/>
+    <rect x="114" y="14" width="16" height="8" fill="currentColor" fill-opacity="0.15" class="ColorScheme-Text"/>
+    <rect x="114" y="14" width="16" height="1" fill="currentColor" fill-opacity="0.26" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-focus-hover-left">
+    <rect x="90" y="22" width="24" height="16" fill="#000" fill-opacity="0"/>
+    <rect x="94" y="22" width="20" height="16" fill="currentColor" fill-opacity="0.15" class="ColorScheme-Text"/>
+    <rect x="94" y="22" width="1" height="16" fill="currentColor" fill-opacity="0.26" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-focus-hover-right">
+    <rect x="130" y="22" width="24" height="16" fill="#000" fill-opacity="0"/>
+    <rect x="130" y="22" width="20" height="16" fill="currentColor" fill-opacity="0.15" class="ColorScheme-Text"/>
+    <rect x="149" y="22" width="1" height="16" fill="currentColor" fill-opacity="0.26" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-focus-hover-topleft">
+    <rect x="90" y="10" width="24" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 100,14 A 6,6 0 0 0 94,20 L 94,22 L 114,22 L 114,14 Z" fill="currentColor" fill-opacity="0.15" class="ColorScheme-Text"/>
+    <path d="M 100,14 A 6,6 0 0 0 94,20 L 94,22 L 95,22 L 95,20 A 5,5 0 0 1 100,15 L 114,15 L 114,14 Z" fill="currentColor" fill-opacity="0.26" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-focus-hover-topright">
+    <rect x="130" y="10" width="24" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 130,14 L 144,14 A 6,6 0 0 1 150,20 L 150,22 L 130,22 Z" fill="currentColor" fill-opacity="0.15" class="ColorScheme-Text"/>
+    <path d="M 130,14 L 144,14 A 6,6 0 0 1 150,20 L 150,22 L 149,22 L 149,20 A 5,5 0 0 0 144,15 L 130,15 Z" fill="currentColor" fill-opacity="0.26" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-focus-hover-bottomleft">
+    <rect x="90" y="38" width="24" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 94,38 L 94,40 A 6,6 0 0 0 100,46 L 114,46 L 114,38 Z" fill="currentColor" fill-opacity="0.15" class="ColorScheme-Text"/>
+    <path d="M 94,38 L 94,40 A 6,6 0 0 0 100,46 L 114,46 L 114,45 L 100,45 A 5,5 0 0 1 95,40 L 95,38 Z" fill="currentColor" fill-opacity="0.26" class="ColorScheme-Text"/>
+    <path d="M 114,43 A 1.5,1.5 0 0 0 114,46 Z" fill="currentColor" fill-opacity="1.00" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-focus-hover-bottomright">
+    <rect x="130" y="38" width="24" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 130,38 L 150,38 L 150,40 A 6,6 0 0 1 144,46 L 130,46 Z" fill="currentColor" fill-opacity="0.15" class="ColorScheme-Text"/>
+    <path d="M 150,38 L 150,40 A 6,6 0 0 1 144,46 L 130,46 L 130,45 L 144,45 A 5,5 0 0 0 149,40 L 149,38 Z" fill="currentColor" fill-opacity="0.26" class="ColorScheme-Text"/>
+    <path d="M 130,43 A 1.5,1.5 0 0 1 130,46 Z" fill="currentColor" fill-opacity="1.00" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-focus-hover-bottom">
+    <rect x="114" y="38" width="16" height="12" fill="#000" fill-opacity="0"/>
+    <rect x="114" y="38" width="16" height="8" fill="currentColor" fill-opacity="0.15" class="ColorScheme-Text"/>
+    <rect x="114" y="45" width="16" height="1" fill="currentColor" fill-opacity="0.26" class="ColorScheme-Text"/>
+    <rect x="114" y="43" width="16" height="3" fill="currentColor" fill-opacity="1.00" class="ColorScheme-Text"/>
+  </g>
+
+  <!-- south-normal -->
+  <rect id="south-normal-center" x="199" y="22" width="6" height="16" fill="#000" fill-opacity="0"/>
+  <g id="south-normal-top">
+    <rect x="199" y="10" width="6" height="12" fill="#000" fill-opacity="0"/>
+  </g>
+  <g id="south-normal-left">
+    <rect x="170" y="22" width="29" height="16" fill="#000" fill-opacity="0"/>
+  </g>
+  <g id="south-normal-right">
+    <rect x="205" y="22" width="29" height="16" fill="#000" fill-opacity="0"/>
+  </g>
+  <g id="south-normal-topleft">
+    <rect x="170" y="10" width="29" height="12" fill="#000" fill-opacity="0"/>
+  </g>
+  <g id="south-normal-topright">
+    <rect x="205" y="10" width="29" height="12" fill="#000" fill-opacity="0"/>
+  </g>
+  <g id="south-normal-bottomleft">
+    <rect x="170" y="38" width="29" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 199,43 A 1.5,1.5 0 0 0 199,46 Z" fill="currentColor" fill-opacity="0.55" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-normal-bottomright">
+    <rect x="205" y="38" width="29" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 205,43 A 1.5,1.5 0 0 1 205,46 Z" fill="currentColor" fill-opacity="0.55" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-normal-bottom">
+    <rect x="199" y="38" width="6" height="12" fill="#000" fill-opacity="0"/>
+    <rect x="199" y="43" width="6" height="3" fill="currentColor" fill-opacity="0.55" class="ColorScheme-Text"/>
+  </g>
+
+  <!-- south-normal-hover -->
+  <rect id="south-normal-hover-center" x="276" y="22" width="12" height="16" fill="currentColor" fill-opacity="0.09" class="ColorScheme-Text"/>
+  <g id="south-normal-hover-top">
+    <rect x="276" y="10" width="12" height="12" fill="#000" fill-opacity="0"/>
+    <rect x="276" y="14" width="12" height="8" fill="currentColor" fill-opacity="0.09" class="ColorScheme-Text"/>
+    <rect x="276" y="14" width="12" height="1" fill="currentColor" fill-opacity="0.18" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-normal-hover-left">
+    <rect x="250" y="22" width="26" height="16" fill="#000" fill-opacity="0"/>
+    <rect x="254" y="22" width="22" height="16" fill="currentColor" fill-opacity="0.09" class="ColorScheme-Text"/>
+    <rect x="254" y="22" width="1" height="16" fill="currentColor" fill-opacity="0.18" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-normal-hover-right">
+    <rect x="288" y="22" width="26" height="16" fill="#000" fill-opacity="0"/>
+    <rect x="288" y="22" width="22" height="16" fill="currentColor" fill-opacity="0.09" class="ColorScheme-Text"/>
+    <rect x="309" y="22" width="1" height="16" fill="currentColor" fill-opacity="0.18" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-normal-hover-topleft">
+    <rect x="250" y="10" width="26" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 260,14 A 6,6 0 0 0 254,20 L 254,22 L 276,22 L 276,14 Z" fill="currentColor" fill-opacity="0.09" class="ColorScheme-Text"/>
+    <path d="M 260,14 A 6,6 0 0 0 254,20 L 254,22 L 255,22 L 255,20 A 5,5 0 0 1 260,15 L 276,15 L 276,14 Z" fill="currentColor" fill-opacity="0.18" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-normal-hover-topright">
+    <rect x="288" y="10" width="26" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 288,14 L 304,14 A 6,6 0 0 1 310,20 L 310,22 L 288,22 Z" fill="currentColor" fill-opacity="0.09" class="ColorScheme-Text"/>
+    <path d="M 288,14 L 304,14 A 6,6 0 0 1 310,20 L 310,22 L 309,22 L 309,20 A 5,5 0 0 0 304,15 L 288,15 Z" fill="currentColor" fill-opacity="0.18" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-normal-hover-bottomleft">
+    <rect x="250" y="38" width="26" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 254,38 L 254,40 A 6,6 0 0 0 260,46 L 276,46 L 276,38 Z" fill="currentColor" fill-opacity="0.09" class="ColorScheme-Text"/>
+    <path d="M 254,38 L 254,40 A 6,6 0 0 0 260,46 L 276,46 L 276,45 L 260,45 A 5,5 0 0 1 255,40 L 255,38 Z" fill="currentColor" fill-opacity="0.18" class="ColorScheme-Text"/>
+    <path d="M 276,43 A 1.5,1.5 0 0 0 276,46 Z" fill="currentColor" fill-opacity="0.85" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-normal-hover-bottomright">
+    <rect x="288" y="38" width="26" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 288,38 L 310,38 L 310,40 A 6,6 0 0 1 304,46 L 288,46 Z" fill="currentColor" fill-opacity="0.09" class="ColorScheme-Text"/>
+    <path d="M 310,38 L 310,40 A 6,6 0 0 1 304,46 L 288,46 L 288,45 L 304,45 A 5,5 0 0 0 309,40 L 309,38 Z" fill="currentColor" fill-opacity="0.18" class="ColorScheme-Text"/>
+    <path d="M 288,43 A 1.5,1.5 0 0 1 288,46 Z" fill="currentColor" fill-opacity="0.85" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-normal-hover-bottom">
+    <rect x="276" y="38" width="12" height="12" fill="#000" fill-opacity="0"/>
+    <rect x="276" y="38" width="12" height="8" fill="currentColor" fill-opacity="0.09" class="ColorScheme-Text"/>
+    <rect x="276" y="45" width="12" height="1" fill="currentColor" fill-opacity="0.18" class="ColorScheme-Text"/>
+    <rect x="276" y="43" width="12" height="3" fill="currentColor" fill-opacity="0.85" class="ColorScheme-Text"/>
+  </g>
+
+  <!-- south-minimized -->
+  <rect id="south-minimized-center" x="39" y="74" width="6" height="16" fill="#000" fill-opacity="0"/>
+  <g id="south-minimized-top">
+    <rect x="39" y="62" width="6" height="12" fill="#000" fill-opacity="0"/>
+  </g>
+  <g id="south-minimized-left">
+    <rect x="10" y="74" width="29" height="16" fill="#000" fill-opacity="0"/>
+  </g>
+  <g id="south-minimized-right">
+    <rect x="45" y="74" width="29" height="16" fill="#000" fill-opacity="0"/>
+  </g>
+  <g id="south-minimized-topleft">
+    <rect x="10" y="62" width="29" height="12" fill="#000" fill-opacity="0"/>
+  </g>
+  <g id="south-minimized-topright">
+    <rect x="45" y="62" width="29" height="12" fill="#000" fill-opacity="0"/>
+  </g>
+  <g id="south-minimized-bottomleft">
+    <rect x="10" y="90" width="29" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 39,95 A 1.5,1.5 0 0 0 39,98 Z" fill="currentColor" fill-opacity="0.34" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-minimized-bottomright">
+    <rect x="45" y="90" width="29" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 45,95 A 1.5,1.5 0 0 1 45,98 Z" fill="currentColor" fill-opacity="0.34" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-minimized-bottom">
+    <rect x="39" y="90" width="6" height="12" fill="#000" fill-opacity="0"/>
+    <rect x="39" y="95" width="6" height="3" fill="currentColor" fill-opacity="0.34" class="ColorScheme-Text"/>
+  </g>
+
+  <!-- south-minimized-hover -->
+  <rect id="south-minimized-hover-center" x="116" y="74" width="12" height="16" fill="currentColor" fill-opacity="0.08" class="ColorScheme-Text"/>
+  <g id="south-minimized-hover-top">
+    <rect x="116" y="62" width="12" height="12" fill="#000" fill-opacity="0"/>
+    <rect x="116" y="66" width="12" height="8" fill="currentColor" fill-opacity="0.08" class="ColorScheme-Text"/>
+    <rect x="116" y="66" width="12" height="1" fill="currentColor" fill-opacity="0.16" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-minimized-hover-left">
+    <rect x="90" y="74" width="26" height="16" fill="#000" fill-opacity="0"/>
+    <rect x="94" y="74" width="22" height="16" fill="currentColor" fill-opacity="0.08" class="ColorScheme-Text"/>
+    <rect x="94" y="74" width="1" height="16" fill="currentColor" fill-opacity="0.16" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-minimized-hover-right">
+    <rect x="128" y="74" width="26" height="16" fill="#000" fill-opacity="0"/>
+    <rect x="128" y="74" width="22" height="16" fill="currentColor" fill-opacity="0.08" class="ColorScheme-Text"/>
+    <rect x="149" y="74" width="1" height="16" fill="currentColor" fill-opacity="0.16" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-minimized-hover-topleft">
+    <rect x="90" y="62" width="26" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 100,66 A 6,6 0 0 0 94,72 L 94,74 L 116,74 L 116,66 Z" fill="currentColor" fill-opacity="0.08" class="ColorScheme-Text"/>
+    <path d="M 100,66 A 6,6 0 0 0 94,72 L 94,74 L 95,74 L 95,72 A 5,5 0 0 1 100,67 L 116,67 L 116,66 Z" fill="currentColor" fill-opacity="0.16" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-minimized-hover-topright">
+    <rect x="128" y="62" width="26" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 128,66 L 144,66 A 6,6 0 0 1 150,72 L 150,74 L 128,74 Z" fill="currentColor" fill-opacity="0.08" class="ColorScheme-Text"/>
+    <path d="M 128,66 L 144,66 A 6,6 0 0 1 150,72 L 150,74 L 149,74 L 149,72 A 5,5 0 0 0 144,67 L 128,67 Z" fill="currentColor" fill-opacity="0.16" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-minimized-hover-bottomleft">
+    <rect x="90" y="90" width="26" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 94,90 L 94,92 A 6,6 0 0 0 100,98 L 116,98 L 116,90 Z" fill="currentColor" fill-opacity="0.08" class="ColorScheme-Text"/>
+    <path d="M 94,90 L 94,92 A 6,6 0 0 0 100,98 L 116,98 L 116,97 L 100,97 A 5,5 0 0 1 95,92 L 95,90 Z" fill="currentColor" fill-opacity="0.16" class="ColorScheme-Text"/>
+    <path d="M 116,95 A 1.5,1.5 0 0 0 116,98 Z" fill="currentColor" fill-opacity="0.72" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-minimized-hover-bottomright">
+    <rect x="128" y="90" width="26" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 128,90 L 150,90 L 150,92 A 6,6 0 0 1 144,98 L 128,98 Z" fill="currentColor" fill-opacity="0.08" class="ColorScheme-Text"/>
+    <path d="M 150,90 L 150,92 A 6,6 0 0 1 144,98 L 128,98 L 128,97 L 144,97 A 5,5 0 0 0 149,92 L 149,90 Z" fill="currentColor" fill-opacity="0.16" class="ColorScheme-Text"/>
+    <path d="M 128,95 A 1.5,1.5 0 0 1 128,98 Z" fill="currentColor" fill-opacity="0.72" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-minimized-hover-bottom">
+    <rect x="116" y="90" width="12" height="12" fill="#000" fill-opacity="0"/>
+    <rect x="116" y="90" width="12" height="8" fill="currentColor" fill-opacity="0.08" class="ColorScheme-Text"/>
+    <rect x="116" y="97" width="12" height="1" fill="currentColor" fill-opacity="0.16" class="ColorScheme-Text"/>
+    <rect x="116" y="95" width="12" height="3" fill="currentColor" fill-opacity="0.72" class="ColorScheme-Text"/>
+  </g>
+
+  <!-- south-launcher-hover -->
+  <rect id="south-launcher-hover-center" x="184" y="74" width="24" height="16" fill="currentColor" fill-opacity="0.08" class="ColorScheme-Text"/>
+  <g id="south-launcher-hover-top">
+    <rect x="184" y="62" width="24" height="12" fill="#000" fill-opacity="0"/>
+    <rect x="184" y="66" width="24" height="8" fill="currentColor" fill-opacity="0.08" class="ColorScheme-Text"/>
+    <rect x="184" y="66" width="24" height="1" fill="currentColor" fill-opacity="0.16" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-launcher-hover-left">
+    <rect x="170" y="74" width="14" height="16" fill="#000" fill-opacity="0"/>
+    <rect x="174" y="74" width="10" height="16" fill="currentColor" fill-opacity="0.08" class="ColorScheme-Text"/>
+    <rect x="174" y="74" width="1" height="16" fill="currentColor" fill-opacity="0.16" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-launcher-hover-right">
+    <rect x="208" y="74" width="14" height="16" fill="#000" fill-opacity="0"/>
+    <rect x="208" y="74" width="10" height="16" fill="currentColor" fill-opacity="0.08" class="ColorScheme-Text"/>
+    <rect x="217" y="74" width="1" height="16" fill="currentColor" fill-opacity="0.16" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-launcher-hover-topleft">
+    <rect x="170" y="62" width="14" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 180,66 A 6,6 0 0 0 174,72 L 174,74 L 184,74 L 184,66 Z" fill="currentColor" fill-opacity="0.08" class="ColorScheme-Text"/>
+    <path d="M 180,66 A 6,6 0 0 0 174,72 L 174,74 L 175,74 L 175,72 A 5,5 0 0 1 180,67 L 184,67 L 184,66 Z" fill="currentColor" fill-opacity="0.16" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-launcher-hover-topright">
+    <rect x="208" y="62" width="14" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 208,66 L 212,66 A 6,6 0 0 1 218,72 L 218,74 L 208,74 Z" fill="currentColor" fill-opacity="0.08" class="ColorScheme-Text"/>
+    <path d="M 208,66 L 212,66 A 6,6 0 0 1 218,72 L 218,74 L 217,74 L 217,72 A 5,5 0 0 0 212,67 L 208,67 Z" fill="currentColor" fill-opacity="0.16" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-launcher-hover-bottomleft">
+    <rect x="170" y="90" width="14" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 174,90 L 174,92 A 6,6 0 0 0 180,98 L 184,98 L 184,90 Z" fill="currentColor" fill-opacity="0.08" class="ColorScheme-Text"/>
+    <path d="M 174,90 L 174,92 A 6,6 0 0 0 180,98 L 184,98 L 184,97 L 180,97 A 5,5 0 0 1 175,92 L 175,90 Z" fill="currentColor" fill-opacity="0.16" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-launcher-hover-bottomright">
+    <rect x="208" y="90" width="14" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 208,90 L 218,90 L 218,92 A 6,6 0 0 1 212,98 L 208,98 Z" fill="currentColor" fill-opacity="0.08" class="ColorScheme-Text"/>
+    <path d="M 218,90 L 218,92 A 6,6 0 0 1 212,98 L 208,98 L 208,97 L 212,97 A 5,5 0 0 0 217,92 L 217,90 Z" fill="currentColor" fill-opacity="0.16" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-launcher-hover-bottom">
+    <rect x="184" y="90" width="24" height="12" fill="#000" fill-opacity="0"/>
+    <rect x="184" y="90" width="24" height="8" fill="currentColor" fill-opacity="0.08" class="ColorScheme-Text"/>
+    <rect x="184" y="97" width="24" height="1" fill="currentColor" fill-opacity="0.16" class="ColorScheme-Text"/>
+  </g>
+
+  <!-- south-hover -->
+  <rect id="south-hover-center" x="264" y="74" width="24" height="16" fill="currentColor" fill-opacity="0.09" class="ColorScheme-Text"/>
+  <g id="south-hover-top">
+    <rect x="264" y="62" width="24" height="12" fill="#000" fill-opacity="0"/>
+    <rect x="264" y="66" width="24" height="8" fill="currentColor" fill-opacity="0.09" class="ColorScheme-Text"/>
+    <rect x="264" y="66" width="24" height="1" fill="currentColor" fill-opacity="0.18" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-hover-left">
+    <rect x="250" y="74" width="14" height="16" fill="#000" fill-opacity="0"/>
+    <rect x="254" y="74" width="10" height="16" fill="currentColor" fill-opacity="0.09" class="ColorScheme-Text"/>
+    <rect x="254" y="74" width="1" height="16" fill="currentColor" fill-opacity="0.18" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-hover-right">
+    <rect x="288" y="74" width="14" height="16" fill="#000" fill-opacity="0"/>
+    <rect x="288" y="74" width="10" height="16" fill="currentColor" fill-opacity="0.09" class="ColorScheme-Text"/>
+    <rect x="297" y="74" width="1" height="16" fill="currentColor" fill-opacity="0.18" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-hover-topleft">
+    <rect x="250" y="62" width="14" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 260,66 A 6,6 0 0 0 254,72 L 254,74 L 264,74 L 264,66 Z" fill="currentColor" fill-opacity="0.09" class="ColorScheme-Text"/>
+    <path d="M 260,66 A 6,6 0 0 0 254,72 L 254,74 L 255,74 L 255,72 A 5,5 0 0 1 260,67 L 264,67 L 264,66 Z" fill="currentColor" fill-opacity="0.18" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-hover-topright">
+    <rect x="288" y="62" width="14" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 288,66 L 292,66 A 6,6 0 0 1 298,72 L 298,74 L 288,74 Z" fill="currentColor" fill-opacity="0.09" class="ColorScheme-Text"/>
+    <path d="M 288,66 L 292,66 A 6,6 0 0 1 298,72 L 298,74 L 297,74 L 297,72 A 5,5 0 0 0 292,67 L 288,67 Z" fill="currentColor" fill-opacity="0.18" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-hover-bottomleft">
+    <rect x="250" y="90" width="14" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 254,90 L 254,92 A 6,6 0 0 0 260,98 L 264,98 L 264,90 Z" fill="currentColor" fill-opacity="0.09" class="ColorScheme-Text"/>
+    <path d="M 254,90 L 254,92 A 6,6 0 0 0 260,98 L 264,98 L 264,97 L 260,97 A 5,5 0 0 1 255,92 L 255,90 Z" fill="currentColor" fill-opacity="0.18" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-hover-bottomright">
+    <rect x="288" y="90" width="14" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 288,90 L 298,90 L 298,92 A 6,6 0 0 1 292,98 L 288,98 Z" fill="currentColor" fill-opacity="0.09" class="ColorScheme-Text"/>
+    <path d="M 298,90 L 298,92 A 6,6 0 0 1 292,98 L 288,98 L 288,97 L 292,97 A 5,5 0 0 0 297,92 L 297,90 Z" fill="currentColor" fill-opacity="0.18" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-hover-bottom">
+    <rect x="264" y="90" width="24" height="12" fill="#000" fill-opacity="0"/>
+    <rect x="264" y="90" width="24" height="8" fill="currentColor" fill-opacity="0.09" class="ColorScheme-Text"/>
+    <rect x="264" y="97" width="24" height="1" fill="currentColor" fill-opacity="0.18" class="ColorScheme-Text"/>
+  </g>
+
+  <!-- south-attention -->
+  <rect id="south-attention-center" x="34" y="126" width="16" height="16" fill="#f59e0b" fill-opacity="0.14"/>
+  <g id="south-attention-top">
+    <rect x="34" y="114" width="16" height="12" fill="#000" fill-opacity="0"/>
+    <rect x="34" y="118" width="16" height="8" fill="#f59e0b" fill-opacity="0.14"/>
+    <rect x="34" y="118" width="16" height="1" fill="#fbbf24" fill-opacity="0.34"/>
+  </g>
+  <g id="south-attention-left">
+    <rect x="10" y="126" width="24" height="16" fill="#000" fill-opacity="0"/>
+    <rect x="14" y="126" width="20" height="16" fill="#f59e0b" fill-opacity="0.14"/>
+    <rect x="14" y="126" width="1" height="16" fill="#fbbf24" fill-opacity="0.34"/>
+  </g>
+  <g id="south-attention-right">
+    <rect x="50" y="126" width="24" height="16" fill="#000" fill-opacity="0"/>
+    <rect x="50" y="126" width="20" height="16" fill="#f59e0b" fill-opacity="0.14"/>
+    <rect x="69" y="126" width="1" height="16" fill="#fbbf24" fill-opacity="0.34"/>
+  </g>
+  <g id="south-attention-topleft">
+    <rect x="10" y="114" width="24" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 20,118 A 6,6 0 0 0 14,124 L 14,126 L 34,126 L 34,118 Z" fill="#f59e0b" fill-opacity="0.14"/>
+    <path d="M 20,118 A 6,6 0 0 0 14,124 L 14,126 L 15,126 L 15,124 A 5,5 0 0 1 20,119 L 34,119 L 34,118 Z" fill="#fbbf24" fill-opacity="0.34"/>
+  </g>
+  <g id="south-attention-topright">
+    <rect x="50" y="114" width="24" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 50,118 L 64,118 A 6,6 0 0 1 70,124 L 70,126 L 50,126 Z" fill="#f59e0b" fill-opacity="0.14"/>
+    <path d="M 50,118 L 64,118 A 6,6 0 0 1 70,124 L 70,126 L 69,126 L 69,124 A 5,5 0 0 0 64,119 L 50,119 Z" fill="#fbbf24" fill-opacity="0.34"/>
+  </g>
+  <g id="south-attention-bottomleft">
+    <rect x="10" y="142" width="24" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 14,142 L 14,144 A 6,6 0 0 0 20,150 L 34,150 L 34,142 Z" fill="#f59e0b" fill-opacity="0.14"/>
+    <path d="M 14,142 L 14,144 A 6,6 0 0 0 20,150 L 34,150 L 34,149 L 20,149 A 5,5 0 0 1 15,144 L 15,142 Z" fill="#fbbf24" fill-opacity="0.34"/>
+    <path d="M 34,147 A 1.5,1.5 0 0 0 34,150 Z" fill="#fbbf24" fill-opacity="0.95"/>
+  </g>
+  <g id="south-attention-bottomright">
+    <rect x="50" y="142" width="24" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 50,142 L 70,142 L 70,144 A 6,6 0 0 1 64,150 L 50,150 Z" fill="#f59e0b" fill-opacity="0.14"/>
+    <path d="M 70,142 L 70,144 A 6,6 0 0 1 64,150 L 50,150 L 50,149 L 64,149 A 5,5 0 0 0 69,144 L 69,142 Z" fill="#fbbf24" fill-opacity="0.34"/>
+    <path d="M 50,147 A 1.5,1.5 0 0 1 50,150 Z" fill="#fbbf24" fill-opacity="0.95"/>
+  </g>
+  <g id="south-attention-bottom">
+    <rect x="34" y="142" width="16" height="12" fill="#000" fill-opacity="0"/>
+    <rect x="34" y="142" width="16" height="8" fill="#f59e0b" fill-opacity="0.14"/>
+    <rect x="34" y="149" width="16" height="1" fill="#fbbf24" fill-opacity="0.34"/>
+    <rect x="34" y="147" width="16" height="3" fill="#fbbf24" fill-opacity="0.95"/>
+  </g>
+
+  <!-- south-attention-hover -->
+  <rect id="south-attention-hover-center" x="114" y="126" width="16" height="16" fill="#f59e0b" fill-opacity="0.22"/>
+  <g id="south-attention-hover-top">
+    <rect x="114" y="114" width="16" height="12" fill="#000" fill-opacity="0"/>
+    <rect x="114" y="118" width="16" height="8" fill="#f59e0b" fill-opacity="0.22"/>
+    <rect x="114" y="118" width="16" height="1" fill="#fbbf24" fill-opacity="0.46"/>
+  </g>
+  <g id="south-attention-hover-left">
+    <rect x="90" y="126" width="24" height="16" fill="#000" fill-opacity="0"/>
+    <rect x="94" y="126" width="20" height="16" fill="#f59e0b" fill-opacity="0.22"/>
+    <rect x="94" y="126" width="1" height="16" fill="#fbbf24" fill-opacity="0.46"/>
+  </g>
+  <g id="south-attention-hover-right">
+    <rect x="130" y="126" width="24" height="16" fill="#000" fill-opacity="0"/>
+    <rect x="130" y="126" width="20" height="16" fill="#f59e0b" fill-opacity="0.22"/>
+    <rect x="149" y="126" width="1" height="16" fill="#fbbf24" fill-opacity="0.46"/>
+  </g>
+  <g id="south-attention-hover-topleft">
+    <rect x="90" y="114" width="24" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 100,118 A 6,6 0 0 0 94,124 L 94,126 L 114,126 L 114,118 Z" fill="#f59e0b" fill-opacity="0.22"/>
+    <path d="M 100,118 A 6,6 0 0 0 94,124 L 94,126 L 95,126 L 95,124 A 5,5 0 0 1 100,119 L 114,119 L 114,118 Z" fill="#fbbf24" fill-opacity="0.46"/>
+  </g>
+  <g id="south-attention-hover-topright">
+    <rect x="130" y="114" width="24" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 130,118 L 144,118 A 6,6 0 0 1 150,124 L 150,126 L 130,126 Z" fill="#f59e0b" fill-opacity="0.22"/>
+    <path d="M 130,118 L 144,118 A 6,6 0 0 1 150,124 L 150,126 L 149,126 L 149,124 A 5,5 0 0 0 144,119 L 130,119 Z" fill="#fbbf24" fill-opacity="0.46"/>
+  </g>
+  <g id="south-attention-hover-bottomleft">
+    <rect x="90" y="142" width="24" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 94,142 L 94,144 A 6,6 0 0 0 100,150 L 114,150 L 114,142 Z" fill="#f59e0b" fill-opacity="0.22"/>
+    <path d="M 94,142 L 94,144 A 6,6 0 0 0 100,150 L 114,150 L 114,149 L 100,149 A 5,5 0 0 1 95,144 L 95,142 Z" fill="#fbbf24" fill-opacity="0.46"/>
+    <path d="M 114,147 A 1.5,1.5 0 0 0 114,150 Z" fill="#fde68a" fill-opacity="1.00"/>
+  </g>
+  <g id="south-attention-hover-bottomright">
+    <rect x="130" y="142" width="24" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 130,142 L 150,142 L 150,144 A 6,6 0 0 1 144,150 L 130,150 Z" fill="#f59e0b" fill-opacity="0.22"/>
+    <path d="M 150,142 L 150,144 A 6,6 0 0 1 144,150 L 130,150 L 130,149 L 144,149 A 5,5 0 0 0 149,144 L 149,142 Z" fill="#fbbf24" fill-opacity="0.46"/>
+    <path d="M 130,147 A 1.5,1.5 0 0 1 130,150 Z" fill="#fde68a" fill-opacity="1.00"/>
+  </g>
+  <g id="south-attention-hover-bottom">
+    <rect x="114" y="142" width="16" height="12" fill="#000" fill-opacity="0"/>
+    <rect x="114" y="142" width="16" height="8" fill="#f59e0b" fill-opacity="0.22"/>
+    <rect x="114" y="149" width="16" height="1" fill="#fbbf24" fill-opacity="0.46"/>
+    <rect x="114" y="147" width="16" height="3" fill="#fde68a" fill-opacity="1.00"/>
+  </g>
+
+  <!-- south-progress -->
+  <rect id="south-progress-center" x="184" y="126" width="24" height="16" fill="currentColor" fill-opacity="0.14" class="ColorScheme-Text"/>
+  <g id="south-progress-top">
+    <rect x="184" y="114" width="24" height="12" fill="#000" fill-opacity="0"/>
+    <rect x="184" y="118" width="24" height="8" fill="currentColor" fill-opacity="0.14" class="ColorScheme-Text"/>
+    <rect x="184" y="118" width="24" height="1" fill="currentColor" fill-opacity="0.22" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-progress-left">
+    <rect x="170" y="126" width="14" height="16" fill="#000" fill-opacity="0"/>
+    <rect x="174" y="126" width="10" height="16" fill="currentColor" fill-opacity="0.14" class="ColorScheme-Text"/>
+    <rect x="174" y="126" width="1" height="16" fill="currentColor" fill-opacity="0.22" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-progress-right">
+    <rect x="208" y="126" width="14" height="16" fill="#000" fill-opacity="0"/>
+    <rect x="208" y="126" width="10" height="16" fill="currentColor" fill-opacity="0.14" class="ColorScheme-Text"/>
+    <rect x="217" y="126" width="1" height="16" fill="currentColor" fill-opacity="0.22" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-progress-topleft">
+    <rect x="170" y="114" width="14" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 180,118 A 6,6 0 0 0 174,124 L 174,126 L 184,126 L 184,118 Z" fill="currentColor" fill-opacity="0.14" class="ColorScheme-Text"/>
+    <path d="M 180,118 A 6,6 0 0 0 174,124 L 174,126 L 175,126 L 175,124 A 5,5 0 0 1 180,119 L 184,119 L 184,118 Z" fill="currentColor" fill-opacity="0.22" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-progress-topright">
+    <rect x="208" y="114" width="14" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 208,118 L 212,118 A 6,6 0 0 1 218,124 L 218,126 L 208,126 Z" fill="currentColor" fill-opacity="0.14" class="ColorScheme-Text"/>
+    <path d="M 208,118 L 212,118 A 6,6 0 0 1 218,124 L 218,126 L 217,126 L 217,124 A 5,5 0 0 0 212,119 L 208,119 Z" fill="currentColor" fill-opacity="0.22" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-progress-bottomleft">
+    <rect x="170" y="142" width="14" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 174,142 L 174,144 A 6,6 0 0 0 180,150 L 184,150 L 184,142 Z" fill="currentColor" fill-opacity="0.14" class="ColorScheme-Text"/>
+    <path d="M 174,142 L 174,144 A 6,6 0 0 0 180,150 L 184,150 L 184,149 L 180,149 A 5,5 0 0 1 175,144 L 175,142 Z" fill="currentColor" fill-opacity="0.22" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-progress-bottomright">
+    <rect x="208" y="142" width="14" height="12" fill="#000" fill-opacity="0"/>
+    <path d="M 208,142 L 218,142 L 218,144 A 6,6 0 0 1 212,150 L 208,150 Z" fill="currentColor" fill-opacity="0.14" class="ColorScheme-Text"/>
+    <path d="M 218,142 L 218,144 A 6,6 0 0 1 212,150 L 208,150 L 208,149 L 212,149 A 5,5 0 0 0 217,144 L 217,142 Z" fill="currentColor" fill-opacity="0.22" class="ColorScheme-Text"/>
+  </g>
+  <g id="south-progress-bottom">
+    <rect x="184" y="142" width="24" height="12" fill="#000" fill-opacity="0"/>
+    <rect x="184" y="142" width="24" height="8" fill="currentColor" fill-opacity="0.14" class="ColorScheme-Text"/>
+    <rect x="184" y="149" width="24" height="1" fill="currentColor" fill-opacity="0.22" class="ColorScheme-Text"/>
+  </g>
+
+  <!-- Consistent inner icon margins across all states -->
+  <rect id="hint-top-margin" x="10" y="166" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="hint-bottom-margin" x="18" y="166" width="4" height="6" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="hint-left-margin" x="26" y="166" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="hint-right-margin" x="34" y="166" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-focus-hint-top-margin" x="10" y="176" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-focus-hint-bottom-margin" x="18" y="176" width="4" height="6" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-focus-hint-left-margin" x="26" y="176" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-focus-hint-right-margin" x="34" y="176" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-focus-hover-hint-top-margin" x="10" y="186" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-focus-hover-hint-bottom-margin" x="18" y="186" width="4" height="6" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-focus-hover-hint-left-margin" x="26" y="186" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-focus-hover-hint-right-margin" x="34" y="186" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-normal-hint-top-margin" x="10" y="196" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-normal-hint-bottom-margin" x="18" y="196" width="4" height="6" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-normal-hint-left-margin" x="26" y="196" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-normal-hint-right-margin" x="34" y="196" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-normal-hover-hint-top-margin" x="10" y="206" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-normal-hover-hint-bottom-margin" x="18" y="206" width="4" height="6" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-normal-hover-hint-left-margin" x="26" y="206" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-normal-hover-hint-right-margin" x="34" y="206" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-minimized-hint-top-margin" x="10" y="216" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-minimized-hint-bottom-margin" x="18" y="216" width="4" height="6" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-minimized-hint-left-margin" x="26" y="216" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-minimized-hint-right-margin" x="34" y="216" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-minimized-hover-hint-top-margin" x="10" y="226" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-minimized-hover-hint-bottom-margin" x="18" y="226" width="4" height="6" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-minimized-hover-hint-left-margin" x="26" y="226" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-minimized-hover-hint-right-margin" x="34" y="226" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-launcher-hover-hint-top-margin" x="10" y="236" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-launcher-hover-hint-bottom-margin" x="18" y="236" width="4" height="6" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-launcher-hover-hint-left-margin" x="26" y="236" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-launcher-hover-hint-right-margin" x="34" y="236" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-hover-hint-top-margin" x="10" y="246" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-hover-hint-bottom-margin" x="18" y="246" width="4" height="6" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-hover-hint-left-margin" x="26" y="246" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-hover-hint-right-margin" x="34" y="246" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-attention-hint-top-margin" x="10" y="256" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-attention-hint-bottom-margin" x="18" y="256" width="4" height="6" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-attention-hint-left-margin" x="26" y="256" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-attention-hint-right-margin" x="34" y="256" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-attention-hover-hint-top-margin" x="10" y="266" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-attention-hover-hint-bottom-margin" x="18" y="266" width="4" height="6" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-attention-hover-hint-left-margin" x="26" y="266" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-attention-hover-hint-right-margin" x="34" y="266" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-progress-hint-top-margin" x="10" y="276" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-progress-hint-bottom-margin" x="18" y="276" width="4" height="6" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-progress-hint-left-margin" x="26" y="276" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="south-progress-hint-right-margin" x="34" y="276" width="4" height="4" fill="#ff00ff" fill-opacity="0"/>
+</svg>

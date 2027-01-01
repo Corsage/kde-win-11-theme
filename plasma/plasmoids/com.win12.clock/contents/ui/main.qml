@@ -53,17 +53,40 @@ PlasmoidItem {
     ]
 
     property var dayCells: []
+    property bool pillHovered: false
+    property int cmdSeq: 0
+    readonly property bool needsSecondTick: root.showSeconds || root.expanded || root.pillHovered
+
+    function scheduleNextTick() {
+        const d = new Date();
+        const ms = root.needsSecondTick
+            ? Math.max(50, 1000 - d.getMilliseconds() + 20)
+            : Math.max(250, (60 - d.getSeconds()) * 1000 - d.getMilliseconds() + 50);
+        clockTimer.interval = ms;
+        clockTimer.restart();
+    }
+
+    onNeedsSecondTickChanged: {
+        const prevDay = root.now.getDate();
+        root.now = new Date();
+        if (root.expanded && root.now.getDate() !== prevDay) {
+            root.rebuildDayCells();
+        }
+        scheduleNextTick();
+    }
 
     Timer {
+        id: clockTimer
         interval: 1000
-        running: true
-        repeat: true
+        running: false
+        repeat: false
         onTriggered: {
             const prevDay = root.now.getDate();
             root.now = new Date();
-            if (root.now.getDate() !== prevDay) {
+            if (root.expanded && root.now.getDate() !== prevDay) {
                 root.rebuildDayCells();
             }
+            root.scheduleNextTick();
         }
     }
 
@@ -82,7 +105,7 @@ PlasmoidItem {
         }
     }
 
-    Component.onCompleted: rebuildDayCells()
+    Component.onCompleted: scheduleNextTick()
 
     function formatTaskbarTime(dt) {
         if (root.use24Hour) {
@@ -230,6 +253,7 @@ PlasmoidItem {
             id: clockMouse
             anchors.fill: parent
             hoverEnabled: true
+            onContainsMouseChanged: root.pillHovered = containsMouse
             onClicked: root.expanded = !root.expanded
         }
     }
@@ -568,56 +592,60 @@ PlasmoidItem {
             }
 
             // =================================================================
-            // MONTHS VIEW (viewMode === 1)
+            // MONTHS VIEW (viewMode === 1, lazily instantiated)
             // =================================================================
-            GridLayout {
+            Loader {
                 visible: root.viewMode === 1
+                active: root.viewMode === 1
                 Layout.fillWidth: true
                 Layout.preferredHeight: 228
-                columns: 4
-                columnSpacing: 6
-                rowSpacing: 8
 
-                Repeater {
-                    model: 12
+                sourceComponent: GridLayout {
+                    columns: 4
+                    columnSpacing: 6
+                    rowSpacing: 8
 
-                    delegate: Item {
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
+                    Repeater {
+                        model: 12
 
-                        readonly property bool isCurMonth: root.viewYear === root.now.getFullYear() && index === root.now.getMonth()
+                        delegate: Item {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
 
-                        Rectangle {
-                            anchors.centerIn: parent
-                            width: Math.min(parent.width, 62)
-                            height: 44
-                            radius: 8
-                            color: {
-                                if (isCurMonth) return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, monthMouse.containsMouse ? 0.96 : 0.88);
-                                return monthMouse.containsMouse ? root.hoverFill : root.hoverFillClear;
+                            readonly property bool isCurMonth: root.viewYear === root.now.getFullYear() && index === root.now.getMonth()
+
+                            Rectangle {
+                                anchors.centerIn: parent
+                                width: Math.min(parent.width, 62)
+                                height: 44
+                                radius: 8
+                                color: {
+                                    if (isCurMonth) return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, monthMouse.containsMouse ? 0.96 : 0.88);
+                                    return monthMouse.containsMouse ? root.hoverFill : root.hoverFillClear;
+                                }
+                                border.width: 1
+                                border.color: isCurMonth ? "transparent" : (monthMouse.containsMouse ? root.hoverBorder : root.hoverBorderClear)
+                                Behavior on color { ColorAnimation { duration: 100; easing.type: Easing.OutCubic } }
+                                Behavior on border.color { ColorAnimation { duration: 100; easing.type: Easing.OutCubic } }
                             }
-                            border.width: 1
-                            border.color: isCurMonth ? "transparent" : (monthMouse.containsMouse ? root.hoverBorder : root.hoverBorderClear)
-                            Behavior on color { ColorAnimation { duration: 100; easing.type: Easing.OutCubic } }
-                            Behavior on border.color { ColorAnimation { duration: 100; easing.type: Easing.OutCubic } }
-                        }
 
-                        PC3.Label {
-                            anchors.centerIn: parent
-                            text: root.shortMonthNames[index]
-                            font.pixelSize: 12
-                            font.weight: isCurMonth ? Font.DemiBold : Font.Normal
-                            color: isCurMonth ? Kirigami.Theme.backgroundColor : Kirigami.Theme.textColor
-                        }
+                            PC3.Label {
+                                anchors.centerIn: parent
+                                text: root.shortMonthNames[index]
+                                font.pixelSize: 12
+                                font.weight: isCurMonth ? Font.DemiBold : Font.Normal
+                                color: isCurMonth ? Kirigami.Theme.backgroundColor : Kirigami.Theme.textColor
+                            }
 
-                        MouseArea {
-                            id: monthMouse
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            onClicked: {
-                                root.viewMonth = index;
-                                root.viewMode = 0;
-                                root.rebuildDayCells();
+                            MouseArea {
+                                id: monthMouse
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                onClicked: {
+                                    root.viewMonth = index;
+                                    root.viewMode = 0;
+                                    root.rebuildDayCells();
+                                }
                             }
                         }
                     }
@@ -625,56 +653,60 @@ PlasmoidItem {
             }
 
             // =================================================================
-            // YEARS VIEW (viewMode === 2)
+            // YEARS VIEW (viewMode === 2, lazily instantiated)
             // =================================================================
-            GridLayout {
+            Loader {
                 visible: root.viewMode === 2
+                active: root.viewMode === 2
                 Layout.fillWidth: true
                 Layout.preferredHeight: 228
-                columns: 4
-                columnSpacing: 6
-                rowSpacing: 8
 
-                Repeater {
-                    model: 12
+                sourceComponent: GridLayout {
+                    columns: 4
+                    columnSpacing: 6
+                    rowSpacing: 8
 
-                    delegate: Item {
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
+                    Repeater {
+                        model: 12
 
-                        readonly property int yr: calendarRoot.decadeStart + index
-                        readonly property bool isCurYear: yr === root.now.getFullYear()
+                        delegate: Item {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
 
-                        Rectangle {
-                            anchors.centerIn: parent
-                            width: Math.min(parent.width, 62)
-                            height: 44
-                            radius: 8
-                            color: {
-                                if (isCurYear) return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, yearMouse.containsMouse ? 0.96 : 0.88);
-                                return yearMouse.containsMouse ? root.hoverFill : root.hoverFillClear;
+                            readonly property int yr: calendarRoot.decadeStart + index
+                            readonly property bool isCurYear: yr === root.now.getFullYear()
+
+                            Rectangle {
+                                anchors.centerIn: parent
+                                width: Math.min(parent.width, 62)
+                                height: 44
+                                radius: 8
+                                color: {
+                                    if (isCurYear) return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, yearMouse.containsMouse ? 0.96 : 0.88);
+                                    return yearMouse.containsMouse ? root.hoverFill : root.hoverFillClear;
+                                }
+                                border.width: 1
+                                border.color: isCurYear ? "transparent" : (yearMouse.containsMouse ? root.hoverBorder : root.hoverBorderClear)
+                                Behavior on color { ColorAnimation { duration: 100; easing.type: Easing.OutCubic } }
+                                Behavior on border.color { ColorAnimation { duration: 100; easing.type: Easing.OutCubic } }
                             }
-                            border.width: 1
-                            border.color: isCurYear ? "transparent" : (yearMouse.containsMouse ? root.hoverBorder : root.hoverBorderClear)
-                            Behavior on color { ColorAnimation { duration: 100; easing.type: Easing.OutCubic } }
-                            Behavior on border.color { ColorAnimation { duration: 100; easing.type: Easing.OutCubic } }
-                        }
 
-                        PC3.Label {
-                            anchors.centerIn: parent
-                            text: String(yr)
-                            font.pixelSize: 12
-                            font.weight: isCurYear ? Font.DemiBold : Font.Normal
-                            color: isCurYear ? Kirigami.Theme.backgroundColor : Kirigami.Theme.textColor
-                        }
+                            PC3.Label {
+                                anchors.centerIn: parent
+                                text: String(yr)
+                                font.pixelSize: 12
+                                font.weight: isCurYear ? Font.DemiBold : Font.Normal
+                                color: isCurYear ? Kirigami.Theme.backgroundColor : Kirigami.Theme.textColor
+                            }
 
-                        MouseArea {
-                            id: yearMouse
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            onClicked: {
-                                root.viewYear = yr;
-                                root.viewMode = 1;
+                            MouseArea {
+                                id: yearMouse
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                onClicked: {
+                                    root.viewYear = yr;
+                                    root.viewMode = 1;
+                                }
                             }
                         }
                     }
@@ -718,7 +750,7 @@ PlasmoidItem {
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
                         root.expanded = false;
-                        cmdRunner.connectSource("systemsettings kcm_clock");
+                        cmdRunner.connectSource("systemsettings kcm_clock #clock=" + (++root.cmdSeq));
                     }
                 }
             }

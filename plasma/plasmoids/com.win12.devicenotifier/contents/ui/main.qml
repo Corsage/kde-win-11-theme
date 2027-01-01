@@ -17,6 +17,7 @@ PlasmoidItem {
     property var devices: []
     property string statusMessage: ""
     property int cmdSeq: 0
+    property bool refreshInFlight: false
 
     readonly property color hoverFill: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.09)
     readonly property color hoverFillClear: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.0)
@@ -30,13 +31,14 @@ PlasmoidItem {
         }
     }
 
-    Component.onCompleted: refreshDevices()
+    Component.onCompleted: Qt.callLater(root.refreshDevices)
 
-    Timer {
-        interval: root.expanded ? 3000 : 8000
-        running: true
-        repeat: true
-        onTriggered: root.refreshDevices()
+    // Event-driven Solid/udev hotplug watcher: zero background polling when idle
+    Plasma5Support.DataSource {
+        id: hotplugSource
+        engine: "hotplug"
+        onSourceAdded: refreshDelay.restart()
+        onSourceRemoved: refreshDelay.restart()
     }
 
     function shellQuote(arg) {
@@ -55,6 +57,7 @@ PlasmoidItem {
             disconnectSource(sourceName);
 
             if (sourceName.indexOf("#lsblk=") !== -1) {
+                root.refreshInFlight = false;
                 root.parseLsblk(stdout);
             } else if (sourceName.indexOf("#action=") !== -1) {
                 if (exitCode !== 0 && stderr.length > 0) {
@@ -69,7 +72,7 @@ PlasmoidItem {
 
     Timer {
         id: refreshDelay
-        interval: 450
+        interval: 350
         repeat: false
         onTriggered: root.refreshDevices()
     }
@@ -79,6 +82,8 @@ PlasmoidItem {
     }
 
     function refreshDevices() {
+        if (root.refreshInFlight) return;
+        root.refreshInFlight = true;
         runCmd("lsblk -J -o NAME,LABEL,SIZE,MOUNTPOINT,RM,TRAN,TYPE,MODEL,PKNAME 2>/dev/null", "lsblk");
     }
 

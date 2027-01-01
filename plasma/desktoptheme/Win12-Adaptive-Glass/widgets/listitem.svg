@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="44" viewBox="0 0 96 44">
+  <style id="current-color-scheme" type="text/css">
+    .ColorScheme-Text { color:#f3f3f3; }
+    .ColorScheme-Background { color:#202020; }
+  </style>
+  <rect id="hint-tile-center" x="0" y="0" width="2" height="2" fill="#4e9a06"/>
+  <rect id="normal-hint-top-margin" x="4" y="0" width="2" height="4" fill="#4e9a06"/>
+  <rect id="normal-hint-bottom-margin" x="8" y="0" width="2" height="4" fill="#4e9a06"/>
+  <rect id="normal-hint-left-margin" x="12" y="0" width="6" height="2" fill="#4e9a06"/>
+  <rect id="normal-hint-right-margin" x="20" y="0" width="6" height="2" fill="#4e9a06"/>
+  <rect id="pressed-hint-top-margin" x="30" y="0" width="2" height="4" fill="#4e9a06"/>
+  <rect id="pressed-hint-bottom-margin" x="34" y="0" width="2" height="4" fill="#4e9a06"/>
+  <rect id="pressed-hint-left-margin" x="38" y="0" width="6" height="2" fill="#4e9a06"/>
+  <rect id="pressed-hint-right-margin" x="46" y="0" width="6" height="2" fill="#4e9a06"/>
+  <g id="separator" transform="translate(56,2)">
+    <rect width="24" height="1" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.10"/>
+  </g>
+  <!-- normal -->
+  <g id="normal-topleft" transform="translate(4,12)">
+    <path d="M 6,0 A 6,6 0 0 0 0,6 H 6 Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.00"/>
+    <path d="M 6,0.5 A 5.5,5.5 0 0 0 0.5,6" fill="none" class="ColorScheme-Text" stroke="currentColor" stroke-opacity="0.00" stroke-width="1"/>
+  </g>
+  <g id="normal-top" transform="translate(10,12)">
+    <rect width="12" height="6" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.00"/>
+    <rect width="12" height="1" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.00"/>
+  </g>
+  <g id="normal-topright" transform="translate(22,12)">
+    <path d="M 0,0 V 6 H 6 A 6,6 0 0 0 0,0 Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.00"/>
+    <path d="M 0,0.5 A 5.5,5.5 0 0 1 5.5,6" fill="none" class="ColorScheme-Text" stroke="currentColor" stroke-opacity="0.00" stroke-width="1"/>
+  </g>
+  <g id="normal-left" transform="translate(4,18)">
+    <rect width="6" height="12" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.00"/>
+    <rect width="1" height="12" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.00"/>
+  </g>
+  <g id="normal-center" transform="translate(10,18)">
+    <rect width="12" height="12" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.00"/>
+  </g>
+  <g id="normal-right" transform="translate(22,18)">
+    <rect width="6" height="12" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.00"/>
+    <rect x="5" width="1" height="12" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.00"/>
+  </g>
+  <g id="normal-bottomleft" transform="translate(4,30)">
+    <path d="M 0,0 A 6,6 0 0 0 6,6 V 0 Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.00"/>
+    <path d="M 0.5,0 A 5.5,5.5 0 0 0 6,5.5" fill="none" class="ColorScheme-Text" stroke="currentColor" stroke-opacity="0.00" stroke-width="1"/>
+  </g>
+  <g id="normal-bottom" transform="translate(10,30)">
+    <rect width="12" height="6" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.00"/>
+    <rect y="5" width="12" height="1" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.00"/>
+  </g>
+  <g id="normal-bottomright" transform="translate(22,30)">
+    <path d="M 0,0 V 6 A 6,6 0 0 0 6,0 Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.00"/>
+    <path d="M 0,5.5 A 5.5,5.5 0 0 0 5.5,0" fill="none" class="ColorScheme-Text" stroke="currentColor" stroke-opacity="0.00" stroke-width="1"/>
+  </g>
+  <!-- pressed -->
+  <g id="pressed-topleft" transform="translate(36,12)">
+    <path d="M 6,0 A 6,6 0 0 0 0,6 H 6 Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.11"/>
+    <path d="M 6,0.5 A 5.5,5.5 0 0 0 0.5,6" fill="none" class="ColorScheme-Text" stroke="currentColor" stroke-opacity="0.20" stroke-width="1"/>
+  </g>
+  <g id="pressed-top" transform="translate(42,12)">
+    <rect width="12" height="6" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.11"/>
+    <rect width="12" height="1" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.20"/>
+  </g>
+  <g id="pressed-topright" transform="translate(54,12)">
+    <path d="M 0,0 V 6 H 6 A 6,6 0 0 0 0,0 Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.11"/>
+    <path d="M 0,0.5 A 5.5,5.5 0 0 1 5.5,6" fill="none" class="ColorScheme-Text" stroke="currentColor" stroke-opacity="0.20" stroke-width="1"/>
+  </g>
+  <g id="pressed-left" transform="translate(36,18)">
+    <rect width="6" height="12" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.11"/>
+    <rect width="1" height="12" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.20"/>
+  </g>
+  <g id="pressed-center" transform="translate(42,18)">
+    <rect width="12" height="12" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.11"/>
+  </g>
+  <g id="pressed-right" transform="translate(54,18)">
+    <rect width="6" height="12" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.11"/>
+    <rect x="5" width="1" height="12" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.20"/>
+  </g>
+  <g id="pressed-bottomleft" transform="translate(36,30)">
+    <path d="M 0,0 A 6,6 0 0 0 6,6 V 0 Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.11"/>
+    <path d="M 0.5,0 A 5.5,5.5 0 0 0 6,5.5" fill="none" class="ColorScheme-Text" stroke="currentColor" stroke-opacity="0.20" stroke-width="1"/>
+  </g>
+  <g id="pressed-bottom" transform="translate(42,30)">
+    <rect width="12" height="6" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.11"/>
+    <rect y="5" width="12" height="1" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.20"/>
+  </g>
+  <g id="pressed-bottomright" transform="translate(54,30)">
+    <path d="M 0,0 V 6 A 6,6 0 0 0 6,0 Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.11"/>
+    <path d="M 0,5.5 A 5.5,5.5 0 0 0 5.5,0" fill="none" class="ColorScheme-Text" stroke="currentColor" stroke-opacity="0.20" stroke-width="1"/>
+  </g>
+  <!-- section -->
+  <g id="section-topleft" transform="translate(68,12)">
+    <path d="M 6,0 A 6,6 0 0 0 0,6 H 6 Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.05"/>
+    <path d="M 6,0.5 A 5.5,5.5 0 0 0 0.5,6" fill="none" class="ColorScheme-Text" stroke="currentColor" stroke-opacity="0.00" stroke-width="1"/>
+  </g>
+  <g id="section-top" transform="translate(74,12)">
+    <rect width="12" height="6" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.05"/>
+    <rect width="12" height="1" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.00"/>
+  </g>
+  <g id="section-topright" transform="translate(86,12)">
+    <path d="M 0,0 V 6 H 6 A 6,6 0 0 0 0,0 Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.05"/>
+    <path d="M 0,0.5 A 5.5,5.5 0 0 1 5.5,6" fill="none" class="ColorScheme-Text" stroke="currentColor" stroke-opacity="0.00" stroke-width="1"/>
+  </g>
+  <g id="section-left" transform="translate(68,18)">
+    <rect width="6" height="12" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.05"/>
+    <rect width="1" height="12" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.00"/>
+  </g>
+  <g id="section-center" transform="translate(74,18)">
+    <rect width="12" height="12" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.05"/>
+  </g>
+  <g id="section-right" transform="translate(86,18)">
+    <rect width="6" height="12" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.05"/>
+    <rect x="5" width="1" height="12" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.00"/>
+  </g>
+  <g id="section-bottomleft" transform="translate(68,30)">
+    <path d="M 0,0 A 6,6 0 0 0 6,6 V 0 Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.05"/>
+    <path d="M 0.5,0 A 5.5,5.5 0 0 0 6,5.5" fill="none" class="ColorScheme-Text" stroke="currentColor" stroke-opacity="0.00" stroke-width="1"/>
+  </g>
+  <g id="section-bottom" transform="translate(74,30)">
+    <rect width="12" height="6" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.05"/>
+    <rect y="5" width="12" height="1" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.00"/>
+  </g>
+  <g id="section-bottomright" transform="translate(86,30)">
+    <path d="M 0,0 V 6 A 6,6 0 0 0 6,0 Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.05"/>
+    <path d="M 0,5.5 A 5.5,5.5 0 0 0 5.5,0" fill="none" class="ColorScheme-Text" stroke="currentColor" stroke-opacity="0.00" stroke-width="1"/>
+  </g>
+</svg>

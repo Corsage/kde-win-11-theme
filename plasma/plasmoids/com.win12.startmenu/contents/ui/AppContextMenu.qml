@@ -53,6 +53,8 @@ PC3.Menu {
         border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.14)
     }
 
+    readonly property bool hasPinDesktopId: targetPinId.length > 0 && targetPinId.endsWith(".desktop")
+
     function openFor(anchorItem, pinId, srcModel, rowIdx, actionList, isFromPinned) {
         targetPinId = pinId;
         targetModel = srcModel;
@@ -71,7 +73,8 @@ PC3.Menu {
         fromPinnedGrid = isFromPinned;
         const pinnedToStart = isFromPinned || (pinId.length > 0 && startRoot.isPinned(pinId));
         const canPinStart = !isFromPinned && pinId.length > 0 && !startRoot.isPinned(pinId);
-        const canPinTaskbar = targetTaskbarLauncher.length === 0 && targetTaskbarAction !== null && targetTaskbarModel !== null;
+        const canPinTaskbar = targetTaskbarLauncher.length === 0
+                              && (hasPinDesktopId || (targetTaskbarAction !== null && targetTaskbarModel !== null));
         const canUnpinTaskbar = targetTaskbarLauncher.length > 0;
         const canMove = isFromPinned && ((rowIdx > 0) || (rowIdx >= 0 && rowIdx < pinnedCount - 1));
         if (pinnedToStart || canPinStart || canPinTaskbar || canUnpinTaskbar || canMove) {
@@ -100,7 +103,8 @@ PC3.Menu {
     }
 
     PC3.MenuItem {
-        visible: menuRoot.targetTaskbarLauncher.length === 0 && menuRoot.targetTaskbarAction !== null && menuRoot.targetTaskbarModel !== null
+        visible: menuRoot.targetTaskbarLauncher.length === 0
+                 && (menuRoot.hasPinDesktopId || (menuRoot.targetTaskbarAction !== null && menuRoot.targetTaskbarModel !== null))
         height: visible ? implicitHeight : 0
         topPadding: 3
         bottomPadding: 3

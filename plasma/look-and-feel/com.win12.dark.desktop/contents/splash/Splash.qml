@@ -2,7 +2,7 @@ import QtQuick
 
 Rectangle {
     id: root
-    color: "#060b18"
+    color: "#141414"
 
     property int stage
 
@@ -22,7 +22,7 @@ Rectangle {
             smooth: true
         }
 
-        // Smooth Indeterminate Ring
+        // Smooth Win11 frosted-white indeterminate ring
         Item {
             anchors.horizontalCenter: parent.horizontalCenter
             width: 34
@@ -31,21 +31,22 @@ Rectangle {
             Canvas {
                 id: ring
                 anchors.fill: parent
+                renderStrategy: Canvas.Cooperative
                 onPaint: {
                     var ctx = getContext("2d");
                     ctx.reset();
-                    ctx.lineWidth = 3;
+                    ctx.lineWidth = 2.5;
                     ctx.lineCap = "round";
-                    ctx.strokeStyle = "#a855f7";
+                    ctx.strokeStyle = "#f3f3f3";
                     ctx.beginPath();
-                    ctx.arc(width / 2, height / 2, 13, 0, Math.PI * 1.35);
+                    ctx.arc(width / 2, height / 2, 13, 0, Math.PI * 1.15);
                     ctx.stroke();
                 }
 
                 RotationAnimator on rotation {
                     from: 0
                     to: 360
-                    duration: 950
+                    duration: 900
                     loops: Animation.Infinite
                     running: true
                 }

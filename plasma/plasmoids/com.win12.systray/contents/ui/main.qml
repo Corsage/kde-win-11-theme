@@ -119,7 +119,7 @@ PlasmoidItem {
         for (let i = 0; i < args.length; ++i) {
             parts.push(shellQuote(args[i]));
         }
-        const cmd = parts.join(" ");
+        const cmd = parts.join(" ") + " #req=" + (++root.menuReqSeq);
         helperRunner.connectSource(cmd);
         return cmd;
     }
