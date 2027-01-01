@@ -381,6 +381,7 @@ remove_theme_files() {
         "$DATA_DIR/plasma/plasmoids/com.win12.taskview" \
         "$DATA_DIR/plasma/plasmoids/com.win12.showdesktop" \
         "$DATA_DIR/plasma/plasmoids/com.win12.systray" \
+        "$DATA_DIR/plasma/plasmoids/com.win12.keyboardlayout" \
         "$DATA_DIR/plasma/plasmoids/com.win12.quicksettings" \
         "$DATA_DIR/plasma/plasmoids/com.win12.dropzone" \
         "$DATA_DIR/plasma/plasmoids/com.win12.island.clock" \

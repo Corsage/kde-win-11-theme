@@ -104,7 +104,7 @@ midSpacer.writeConfig("length", 18);
 // Right: Win11 App Tray + USB Device Notifier + Keyboard Layout + Win11 Quick Settings + Spacer + Clock + Notifications + Show Desktop
 panel.addWidget("com.win12.systray");
 panel.addWidget("org.kde.plasma.devicenotifier");
-panel.addWidget("org.kde.plasma.keyboardlayout");
+panel.addWidget("com.win12.keyboardlayout");
 panel.addWidget("com.win12.quicksettings");
 
 var trayClockSpacer = panel.addWidget("org.kde.plasma.panelspacer");

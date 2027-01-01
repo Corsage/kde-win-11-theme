@@ -10,6 +10,7 @@ import org.kde.bluezqt 1.0 as BluezQt
 import org.kde.plasma.private.volume as PlasmaVolume
 import org.kde.notificationmanager as NotificationManager
 import org.kde.plasma.private.battery as BatteryControl
+import org.kde.plasma.private.brightnesscontrolplugin as BrightnessPlugin
 
 PlasmoidItem {
     id: root
@@ -19,14 +20,25 @@ PlasmoidItem {
     switchHeight: Kirigami.Units.gridUnit * 20
     Plasmoid.backgroundHints: PlasmaCore.Types.DefaultBackground | PlasmaCore.Types.ConfigurableBackground
 
-    // Subpage state: "" (main), "network", "bluetooth", "audio"
+    // Subpage state: "" (main), "network", "bluetooth", "audio", "brightness"
     property string activeSubpage: ""
 
+    // Power Profile & Night Light state synced via DBus
+    property string currentPowerProfile: "balanced"
+    property var powerProfileChoices: ["power-saver", "balanced", "performance"]
+    property bool airplaneModeActive: false
+    property bool nightLightAvailable: true
+    property bool nightLightEnabled: false
+
     onExpandedChanged: {
-        if (!expanded) {
+        if (expanded) {
+            refreshSystemState();
+        } else {
             activeSubpage = "";
         }
     }
+
+    Component.onCompleted: refreshSystemState()
 
     readonly property int normalVolume: 65536
     readonly property var defaultSink: PlasmaVolume.PreferredDevice.sink
@@ -35,7 +47,12 @@ PlasmoidItem {
         return Math.round(defaultSink.volume / normalVolume * 100);
     }
     readonly property bool isMuted: defaultSink ? defaultSink.muted : true
-    readonly property string volumeIconName: PlasmaVolume.AudioIcon.forVolume(volumePercent, isMuted, "audio-volume")
+    readonly property string volumeSymbolicIcon: {
+        if (isMuted || volumePercent <= 0) return "audio-volume-muted-symbolic";
+        if (volumePercent <= 33) return "audio-volume-low-symbolic";
+        if (volumePercent <= 66) return "audio-volume-medium-symbolic";
+        return "audio-volume-high-symbolic";
+    }
 
     readonly property var btAdapter: BluezQt.Manager.usableAdapter
     readonly property bool btAvailable: btAdapter !== null
@@ -43,7 +60,7 @@ PlasmoidItem {
     readonly property int btConnectedCount: BluezQt.Manager.connectedDevices ? BluezQt.Manager.connectedDevices.length : 0
     readonly property string btSubtitle: {
         if (!btAvailable) return i18n("Unavailable");
-        if (!btPowered) return i18n("Bluetooth");
+        if (!btPowered) return i18n("Off");
         if (btConnectedCount === 1) {
             const dev = BluezQt.Manager.connectedDevices[0];
             return (dev && dev.friendlyName) ? dev.friendlyName : i18n("Connected");
@@ -53,12 +70,67 @@ PlasmoidItem {
     }
 
     readonly property bool hasWireless: availableDevices.wirelessDeviceAvailable
-    readonly property bool networkActive: hasWireless ? enabledConnections.wirelessEnabled : enabledConnections.networkingEnabled
-    readonly property string networkIconName: connectionIcon.connectionIcon || "network-wired"
+    readonly property bool wifiEnabled: enabledConnections.wirelessEnabled
+    readonly property bool networkingEnabled: enabledConnections.networkingEnabled
+    readonly property string rawConnIcon: connectionIcon.connectionIcon || ""
+    readonly property bool isWiredConnected: rawConnIcon.indexOf("wired") !== -1 && rawConnIcon.indexOf("unavailable") === -1 && rawConnIcon.indexOf("disconnected") === -1
+    readonly property bool isWifiConnected: rawConnIcon.indexOf("wireless") !== -1 && rawConnIcon.indexOf("disconnected") === -1 && rawConnIcon.indexOf("unavailable") === -1
+
+    // Crisp monochrome symbolic icon for taskbar pill
+    readonly property string pillNetworkIcon: {
+        if (airplaneModeActive) return "transport-mode-flight";
+        if (isWiredConnected) return "network-wired-symbolic";
+        if (isWifiConnected) return "network-wireless-connected-100-symbolic";
+        if (hasWireless && wifiEnabled) return "network-wireless-symbolic";
+        return "network-wireless-disconnected-symbolic";
+    }
+
+    // Active Wi-Fi SSID if connected via Wi-Fi
+    property string activeWifiName: ""
+    function refreshActiveWifiName() {
+        let found = "";
+        for (let i = 0; i < nmActiveTracker.count; ++i) {
+            const item = nmActiveTracker.objectAt(i);
+            if (item && item.isActivated && item.isWireless && item.connName.length > 0) {
+                found = item.connName;
+                break;
+            }
+        }
+        activeWifiName = found;
+    }
+
+    readonly property string wifiTileSubtitle: {
+        if (!hasWireless) return networkingEnabled ? i18n("Network") : i18n("Off");
+        if (!wifiEnabled) return i18n("Off");
+        if (activeWifiName.length > 0) return activeWifiName;
+        if (isWiredConnected) return i18n("Wired");
+        return i18n("Wi-Fi");
+    }
+
+    readonly property bool nightLightActive: root.nightLightEnabled && !BrightnessPlugin.NightLightInhibitor.inhibited
 
     readonly property bool dndActive: {
         const until = notifSettings.notificationsInhibitedUntil;
         return until !== undefined && until !== null && !isNaN(until.getTime()) && until.getTime() > Date.now();
+    }
+
+    readonly property string powerProfileLabel: {
+        if (currentPowerProfile === "performance") return i18n("Performance");
+        if (currentPowerProfile === "power-saver") return i18n("Power Saver");
+        return i18n("Balanced");
+    }
+    readonly property string powerProfileIcon: {
+        if (currentPowerProfile === "performance") return "battery-profile-performance-symbolic";
+        if (currentPowerProfile === "power-saver") return "battery-profile-powersave-symbolic";
+        return "battery-profile-balanced-symbolic";
+    }
+
+    // Primary display brightness (works for both laptop backlights and DDC/CI external monitors)
+    readonly property bool hasBrightness: brightnessControl.isBrightnessAvailable && brightnessDisplayTracker.count > 0
+    readonly property var primaryDisplay: brightnessDisplayTracker.count > 0 ? brightnessDisplayTracker.objectAt(0) : null
+    readonly property int primaryBrightnessPercent: {
+        if (!primaryDisplay || primaryDisplay.maxVal <= 0) return 0;
+        return Math.round(primaryDisplay.val / primaryDisplay.maxVal * 100);
     }
 
     readonly property color hoverFill: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.09)
@@ -66,7 +138,9 @@ PlasmoidItem {
     readonly property color hoverBorder: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.18)
     readonly property color hoverBorderClear: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.0)
 
+    // =========================================================================
     // Backends
+    // =========================================================================
     PlasmaNM.Handler { id: nmHandler }
     PlasmaNM.EnabledConnections { id: enabledConnections }
     PlasmaNM.AvailableDevices { id: availableDevices }
@@ -75,6 +149,19 @@ PlasmoidItem {
     PlasmaNM.AppletProxyModel {
         id: nmProxyModel
         sourceModel: nmSourceModel
+    }
+
+    Instantiator {
+        id: nmActiveTracker
+        model: nmProxyModel
+        delegate: QtObject {
+            readonly property bool isActivated: model.ConnectionState === PlasmaNM.Enums.Activated
+            readonly property bool isWireless: model.Type === PlasmaNM.Enums.Wireless
+            readonly property string connName: String(model.Name || model.Ssid || "")
+            onIsActivatedChanged: root.refreshActiveWifiName()
+        }
+        onObjectAdded: root.refreshActiveWifiName()
+        onObjectRemoved: root.refreshActiveWifiName()
     }
 
     BluezQt.DevicesModel { id: btDevicesModel }
@@ -95,19 +182,112 @@ PlasmoidItem {
         id: batteryModel
     }
 
+    BrightnessPlugin.ScreenBrightnessControl {
+        id: brightnessControl
+    }
+
+    Instantiator {
+        id: brightnessDisplayTracker
+        model: brightnessControl.displays
+        delegate: QtObject {
+            readonly property string displayName: String(model.displayName || "")
+            readonly property string label: String(model.label || model.displayName || i18n("Display"))
+            readonly property int val: Number(model.brightness || 0)
+            readonly property int maxVal: Number(model.maxBrightness || 100)
+        }
+    }
+
+    property int cmdSeq: 0
+
     Plasma5Support.DataSource {
         id: cmdRunner
         engine: "executable"
         connectedSources: []
-        onNewData: function(sourceName) {
+        onNewData: function(sourceName, data) {
+            const stdout = (data && data.stdout) ? String(data.stdout).trim() : "";
             disconnectSource(sourceName);
+            if (sourceName.indexOf("#sysstate-read=") !== -1 && stdout.length > 0) {
+                const lines = stdout.split("\n");
+                if (lines.length >= 1 && lines[0].trim().length > 0) {
+                    root.currentPowerProfile = lines[0].trim();
+                }
+                if (lines.length >= 2 && lines[1].trim().length > 0) {
+                    const choices = lines[1].trim().split(",").filter(c => c.length > 0);
+                    if (choices.length > 0) root.powerProfileChoices = choices;
+                }
+                if (lines.length >= 3 && lines[2].trim().length > 0) {
+                    root.nightLightAvailable = lines[2].trim() === "true";
+                }
+                if (lines.length >= 4 && lines[3].trim().length > 0) {
+                    root.nightLightEnabled = lines[3].trim() === "true";
+                }
+            }
         }
+    }
+
+    function runCmd(cmd, tag) {
+        const suffix = tag ? (" #" + tag + "=" + (++root.cmdSeq)) : (" #cmd=" + (++root.cmdSeq));
+        cmdRunner.connectSource(cmd + suffix);
     }
 
     function openSettings(kcm) {
         root.expanded = false;
         const cmd = (kcm && kcm.length > 0) ? ("systemsettings " + kcm) : "systemsettings";
-        cmdRunner.connectSource(cmd);
+        runCmd(cmd, "settings");
+    }
+
+    function refreshSystemState() {
+        runCmd(
+            "cur=$(qdbus-qt6 org.kde.Solid.PowerManagement /org/kde/Solid/PowerManagement/Actions/PowerProfile org.kde.Solid.PowerManagement.Actions.PowerProfile.currentProfile 2>/dev/null); " +
+            "chs=$(qdbus-qt6 org.kde.Solid.PowerManagement /org/kde/Solid/PowerManagement/Actions/PowerProfile org.kde.Solid.PowerManagement.Actions.PowerProfile.profileChoices 2>/dev/null | paste -sd, -); " +
+            "nl_avail=$(qdbus-qt6 org.kde.KWin /org/kde/KWin/NightLight org.freedesktop.DBus.Properties.Get org.kde.KWin.NightLight available 2>/dev/null); " +
+            "nl_en=$(qdbus-qt6 org.kde.KWin /org/kde/KWin/NightLight org.freedesktop.DBus.Properties.Get org.kde.KWin.NightLight enabled 2>/dev/null); " +
+            "printf '%s\\n%s\\n%s\\n%s\\n' \"$cur\" \"$chs\" \"$nl_avail\" \"$nl_en\"",
+            "sysstate-read"
+        );
+    }
+
+    function cyclePowerProfile() {
+        const choices = (root.powerProfileChoices && root.powerProfileChoices.length > 0)
+                        ? root.powerProfileChoices
+                        : ["power-saver", "balanced", "performance"];
+        const idx = choices.indexOf(root.currentPowerProfile);
+        const next = choices[(idx + 1) % choices.length];
+        root.currentPowerProfile = next;
+        runCmd(
+            "qdbus-qt6 org.kde.Solid.PowerManagement /org/kde/Solid/PowerManagement/Actions/PowerProfile org.kde.Solid.PowerManagement.Actions.PowerProfile.setProfile " + next,
+            "powerprofile-set"
+        );
+    }
+
+    function toggleNightLight() {
+        if (BrightnessPlugin.NightLightInhibitor.inhibited) {
+            BrightnessPlugin.NightLightInhibitor.toggleInhibition();
+            return;
+        }
+        const next = !root.nightLightEnabled;
+        root.nightLightEnabled = next;
+        runCmd(
+            "kwriteconfig6 --file kwinrc --group NightColor --key Active " + (next ? "true" : "false") +
+            " && qdbus-qt6 org.kde.KWin /KWin org.kde.KWin.reconfigure",
+            "nightlight"
+        );
+    }
+
+    function toggleAirplaneMode() {
+        const next = !root.airplaneModeActive;
+        root.airplaneModeActive = next;
+        nmHandler.enableAirplaneMode(next);
+        if (btAdapter) {
+            btAdapter.powered = !next;
+        }
+    }
+
+    function setDisplayBrightnessPercent(displayObj, pct) {
+        if (!displayObj || displayObj.maxVal <= 0) return;
+        const clamped = Math.max(5, Math.min(100, Math.round(pct)));
+        const raw = Math.round(clamped / 100 * displayObj.maxVal);
+        brightnessControl.setBrightness(displayObj.displayName, raw);
     }
 
     function setVolumePercent(pct) {
@@ -145,7 +325,7 @@ PlasmoidItem {
         btAdapter.powered = !btAdapter.powered;
     }
 
-    function toggleNetwork() {
+    function toggleWifi() {
         if (hasWireless) {
             nmHandler.enableWireless(!enabledConnections.wirelessEnabled);
         } else {
@@ -178,16 +358,12 @@ PlasmoidItem {
         mainText: i18n("Quick Settings")
         subText: {
             const parts = [];
+            if (root.isWiredConnected) parts.push(i18n("Ethernet"));
+            else if (root.activeWifiName.length > 0) parts.push(root.activeWifiName);
             parts.push(root.isMuted ? i18n("Muted") : i18n("Volume: %1%", root.volumePercent));
-            if (root.btPowered && root.btConnectedCount > 0) {
-                parts.push(i18n("Bluetooth: %1", root.btSubtitle));
-            }
-            if (root.dndActive) {
-                parts.push(i18n("Do Not Disturb"));
-            }
-            if (batteryModel.hasInternalBatteries) {
-                parts.push(i18n("Battery: %1%", batteryModel.percent));
-            }
+            if (root.hasBrightness) parts.push(i18n("Brightness: %1%", root.primaryBrightnessPercent));
+            if (root.dndActive) parts.push(i18n("Do Not Disturb"));
+            if (batteryModel.hasInternalBatteries) parts.push(i18n("Battery: %1%", batteryModel.percent));
             return parts.join("  •  ");
         }
         active: true
@@ -209,22 +385,22 @@ PlasmoidItem {
             spacing: 8
 
             Kirigami.Icon {
-                width: 16
-                height: 16
-                Layout.preferredWidth: 16
-                Layout.preferredHeight: 16
-                source: root.networkIconName
+                width: 18
+                height: 18
+                Layout.preferredWidth: 18
+                Layout.preferredHeight: 18
+                source: root.pillNetworkIcon
                 isMask: true
                 color: Kirigami.Theme.textColor
                 opacity: pillMouse.containsMouse || root.expanded ? 1.0 : 0.90
             }
 
             Kirigami.Icon {
-                width: 16
-                height: 16
-                Layout.preferredWidth: 16
-                Layout.preferredHeight: 16
-                source: root.volumeIconName
+                width: 18
+                height: 18
+                Layout.preferredWidth: 18
+                Layout.preferredHeight: 18
+                source: root.volumeSymbolicIcon
                 isMask: true
                 color: Kirigami.Theme.textColor
                 opacity: pillMouse.containsMouse || root.expanded ? 1.0 : 0.90
@@ -232,10 +408,10 @@ PlasmoidItem {
 
             Kirigami.Icon {
                 visible: batteryModel.hasInternalBatteries
-                width: 16
-                height: 16
-                Layout.preferredWidth: 16
-                Layout.preferredHeight: 16
+                width: 18
+                height: 18
+                Layout.preferredWidth: 18
+                Layout.preferredHeight: 18
                 source: root.batteryIconName()
                 isMask: true
                 color: Kirigami.Theme.textColor
@@ -279,7 +455,7 @@ PlasmoidItem {
         Layout.maximumWidth: flyoutWidth
         Layout.preferredHeight: root.activeSubpage === ""
                                 ? mainContent.implicitHeight + 28
-                                : 320
+                                : 330
         Layout.minimumHeight: Layout.preferredHeight
         Layout.maximumHeight: Layout.preferredHeight
 
@@ -293,9 +469,9 @@ PlasmoidItem {
             anchors.right: parent.right
             anchors.top: parent.top
             anchors.margins: 14
-            spacing: 14
+            spacing: 12
 
-            // 3-Column Fluent Quick Toggle Grid
+            // 2x3 Fluent Quick Toggle Grid (exact Windows 11 layout)
             GridLayout {
                 Layout.fillWidth: true
                 columns: 3
@@ -304,10 +480,13 @@ PlasmoidItem {
 
                 QuickTile {
                     label: root.hasWireless ? i18n("Wi-Fi") : i18n("Network")
-                    iconName: root.networkIconName
-                    active: root.networkActive
+                    sublabel: root.wifiTileSubtitle
+                    iconName: root.hasWireless
+                              ? (root.wifiEnabled ? "network-wireless-symbolic" : "network-wireless-disconnected-symbolic")
+                              : "network-wired-symbolic"
+                    active: root.hasWireless ? root.wifiEnabled : root.networkingEnabled
                     hasSubpage: true
-                    onToggled: root.toggleNetwork()
+                    onToggled: root.toggleWifi()
                     onSubpageRequested: {
                         if (root.hasWireless) nmHandler.requestScan();
                         root.activeSubpage = "network";
@@ -317,12 +496,38 @@ PlasmoidItem {
                 QuickTile {
                     label: i18n("Bluetooth")
                     sublabel: root.btSubtitle
-                    iconName: root.btPowered ? "network-bluetooth-activated" : "network-bluetooth"
+                    iconName: "network-bluetooth-symbolic"
                     active: root.btPowered
                     tileEnabled: root.btAvailable
                     hasSubpage: root.btAvailable
                     onToggled: root.toggleBluetooth()
                     onSubpageRequested: root.activeSubpage = "bluetooth"
+                }
+
+                QuickTile {
+                    label: i18n("Airplane mode")
+                    iconName: "transport-mode-flight"
+                    active: root.airplaneModeActive
+                    hasSubpage: false
+                    onToggled: root.toggleAirplaneMode()
+                }
+
+                QuickTile {
+                    label: i18n("Power mode")
+                    sublabel: root.powerProfileLabel
+                    iconName: root.powerProfileIcon
+                    active: root.currentPowerProfile !== "balanced"
+                    hasSubpage: false
+                    onToggled: root.cyclePowerProfile()
+                }
+
+                QuickTile {
+                    label: i18n("Night light")
+                    iconName: root.nightLightActive ? "redshift-status-day-symbolic" : "redshift-status-off-symbolic"
+                    active: root.nightLightActive
+                    tileEnabled: root.nightLightAvailable
+                    hasSubpage: false
+                    onToggled: root.toggleNightLight()
                 }
 
                 QuickTile {
@@ -334,12 +539,88 @@ PlasmoidItem {
                 }
             }
 
+            // Brightness Slider Row (auto-shown whenever laptop backlight or DDC/CI monitor is available)
+            RowLayout {
+                visible: root.hasBrightness
+                Layout.fillWidth: true
+                Layout.topMargin: 2
+                spacing: 8
+
+                Item {
+                    Layout.preferredWidth: 32
+                    Layout.preferredHeight: 32
+
+                    Kirigami.Icon {
+                        anchors.centerIn: parent
+                        width: 18
+                        height: 18
+                        source: root.primaryBrightnessPercent <= 40 ? "brightness-low-symbolic" : "brightness-high-symbolic"
+                        isMask: true
+                        color: Kirigami.Theme.textColor
+                        opacity: 0.90
+                    }
+                }
+
+                PC3.Slider {
+                    id: brightnessSlider
+                    Layout.fillWidth: true
+                    from: 5
+                    to: 100
+                    stepSize: 1
+                    value: root.primaryBrightnessPercent
+                    onMoved: root.setDisplayBrightnessPercent(root.primaryDisplay, value)
+                }
+
+                PC3.Label {
+                    Layout.preferredWidth: 32
+                    horizontalAlignment: Text.AlignRight
+                    text: root.primaryBrightnessPercent + "%"
+                    font.pixelSize: 11
+                    opacity: 0.78
+                }
+
+                // Multi-display brightness chevron (shown if >1 controllable display, spacer otherwise to align with volume slider)
+                Item {
+                    Layout.preferredWidth: 32
+                    Layout.preferredHeight: 32
+
+                    Rectangle {
+                        visible: brightnessDisplayTracker.count > 1
+                        anchors.fill: parent
+                        radius: 6
+                        color: dispPickerMouse.containsMouse ? root.hoverFill : root.hoverFillClear
+                        border.width: 1
+                        border.color: dispPickerMouse.containsMouse ? root.hoverBorder : root.hoverBorderClear
+                        Behavior on color { ColorAnimation { duration: 110; easing.type: Easing.OutCubic } }
+                        Behavior on border.color { ColorAnimation { duration: 110; easing.type: Easing.OutCubic } }
+                    }
+
+                    Kirigami.Icon {
+                        visible: brightnessDisplayTracker.count > 1
+                        anchors.centerIn: parent
+                        width: 14
+                        height: 14
+                        source: "arrow-right"
+                        isMask: true
+                        color: Kirigami.Theme.textColor
+                        opacity: 0.85
+                    }
+
+                    MouseArea {
+                        id: dispPickerMouse
+                        visible: brightnessDisplayTracker.count > 1
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        onClicked: root.activeSubpage = "brightness"
+                    }
+                }
+            }
+
             // Volume Slider + Audio Output Picker Row
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 8
 
-                // Mute button
                 Item {
                     Layout.preferredWidth: 32
                     Layout.preferredHeight: 32
@@ -358,7 +639,7 @@ PlasmoidItem {
                         anchors.centerIn: parent
                         width: 18
                         height: 18
-                        source: root.volumeIconName
+                        source: root.volumeSymbolicIcon
                         isMask: true
                         color: Kirigami.Theme.textColor
                     }
@@ -371,7 +652,6 @@ PlasmoidItem {
                     }
                 }
 
-                // Volume Slider
                 PC3.Slider {
                     id: volumeSlider
                     Layout.fillWidth: true
@@ -382,7 +662,6 @@ PlasmoidItem {
                     onMoved: root.setVolumePercent(value)
                 }
 
-                // Volume Percentage
                 PC3.Label {
                     Layout.preferredWidth: 32
                     horizontalAlignment: Text.AlignRight
@@ -391,7 +670,6 @@ PlasmoidItem {
                     opacity: 0.78
                 }
 
-                // Output Device Picker Chevron (>)
                 Item {
                     Layout.preferredWidth: 32
                     Layout.preferredHeight: 32
@@ -470,7 +748,6 @@ PlasmoidItem {
                     Layout.fillWidth: true
                 }
 
-                // Settings gear button
                 Item {
                     Layout.preferredWidth: 30
                     Layout.preferredHeight: 30
@@ -506,7 +783,7 @@ PlasmoidItem {
         }
 
         // ---------------------------------------------------------------------
-        // SUBPAGES: NETWORK / BLUETOOTH / AUDIO OUTPUT
+        // SUBPAGES: NETWORK / BLUETOOTH / AUDIO OUTPUT / BRIGHTNESS
         // ---------------------------------------------------------------------
         ColumnLayout {
             visible: root.activeSubpage !== ""
@@ -514,7 +791,6 @@ PlasmoidItem {
             anchors.margins: 12
             spacing: 10
 
-            // Subpage Header
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 8
@@ -556,6 +832,7 @@ PlasmoidItem {
                         if (root.activeSubpage === "network") return root.hasWireless ? i18n("Wi-Fi & Network") : i18n("Network");
                         if (root.activeSubpage === "bluetooth") return i18n("Bluetooth");
                         if (root.activeSubpage === "audio") return i18n("Sound output");
+                        if (root.activeSubpage === "brightness") return i18n("Display brightness");
                         return "";
                     }
                     font.pixelSize: 13
@@ -594,6 +871,7 @@ PlasmoidItem {
 
                         readonly property bool isConnected: model.ConnectionState === PlasmaNM.Enums.Activated
                         readonly property bool isConnecting: model.ConnectionState === PlasmaNM.Enums.Activating
+                        readonly property bool isWifi: model.Type === PlasmaNM.Enums.Wireless
 
                         Rectangle {
                             anchors.fill: parent
@@ -618,7 +896,7 @@ PlasmoidItem {
                                 height: 18
                                 Layout.preferredWidth: 18
                                 Layout.preferredHeight: 18
-                                source: model.ConnectionIcon || "network-wired"
+                                source: isWifi ? "network-wireless-symbolic" : "network-wired-symbolic"
                                 isMask: true
                                 color: isConnected ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
                             }
@@ -702,7 +980,7 @@ PlasmoidItem {
                                 height: 18
                                 Layout.preferredWidth: 18
                                 Layout.preferredHeight: 18
-                                source: (dev && dev.icon) ? dev.icon : "network-bluetooth"
+                                source: (dev && dev.icon) ? dev.icon : "network-bluetooth-symbolic"
                                 isMask: true
                                 color: (dev && dev.connected) ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
                             }
@@ -782,7 +1060,6 @@ PlasmoidItem {
                             Behavior on border.color { ColorAnimation { duration: 110; easing.type: Easing.OutCubic } }
                         }
 
-                        // Win11 left accent pill on active output device
                         Rectangle {
                             visible: isDefault
                             anchors.left: parent.left
@@ -833,6 +1110,54 @@ PlasmoidItem {
                 }
             }
 
+            // Multi-Display Brightness List
+            PC3.ScrollView {
+                visible: root.activeSubpage === "brightness"
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+
+                ListView {
+                    clip: true
+                    spacing: 10
+                    model: brightnessControl.displays
+
+                    delegate: ColumnLayout {
+                        width: ListView.view.width - 8
+                        spacing: 4
+
+                        readonly property int pct: model.maxBrightness > 0 ? Math.round(model.brightness / model.maxBrightness * 100) : 0
+
+                        RowLayout {
+                            Layout.fillWidth: true
+                            PC3.Label {
+                                Layout.fillWidth: true
+                                text: model.label || model.displayName || i18n("Display")
+                                font.pixelSize: 12
+                                elide: Text.ElideRight
+                            }
+                            PC3.Label {
+                                text: pct + "%"
+                                font.pixelSize: 11
+                                opacity: 0.78
+                            }
+                        }
+
+                        PC3.Slider {
+                            Layout.fillWidth: true
+                            from: 5
+                            to: 100
+                            stepSize: 1
+                            value: pct
+                            onMoved: {
+                                if (model.maxBrightness > 0) {
+                                    brightnessControl.setBrightness(model.displayName, Math.round(value / 100 * model.maxBrightness));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
             // Bottom "More settings" link
             Rectangle {
                 Layout.fillWidth: true
@@ -862,6 +1187,7 @@ PlasmoidItem {
                         if (root.activeSubpage === "network") return i18n("More network settings");
                         if (root.activeSubpage === "bluetooth") return i18n("More Bluetooth settings");
                         if (root.activeSubpage === "audio") return i18n("More volume settings");
+                        if (root.activeSubpage === "brightness") return i18n("More display settings");
                         return i18n("More settings");
                     }
                     font.pixelSize: 11
@@ -877,6 +1203,7 @@ PlasmoidItem {
                         if (root.activeSubpage === "network") root.openSettings("kcm_networkmanagement");
                         else if (root.activeSubpage === "bluetooth") root.openSettings("kcm_bluetooth");
                         else if (root.activeSubpage === "audio") root.openSettings("kcm_pulseaudio");
+                        else if (root.activeSubpage === "brightness") root.openSettings("kcm_kscreen");
                         else root.openSettings("");
                     }
                 }
