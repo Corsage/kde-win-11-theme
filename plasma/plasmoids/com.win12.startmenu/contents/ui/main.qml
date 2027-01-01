@@ -716,10 +716,47 @@ PlasmoidItem {
             searchField.text = "";
             root.searchQuery = "";
             root.activeView = 0;
+            searchList.lastPointerX = -1;
+            searchList.lastPointerY = -1;
+            searchList.currentIndex = -1;
+        }
+
+        function moveSearchSelection(delta) {
+            if (root.activeView !== 3 || searchList.count <= 0) return;
+            const current = searchList.currentIndex < 0 ? 0 : searchList.currentIndex;
+            const next = Math.max(0, Math.min(searchList.count - 1, current + delta));
+            searchList.currentIndex = next;
+            searchList.positionViewAtIndex(next, ListView.Contain);
+        }
+
+        function triggerSelectedSearchResult() {
+            if (root.activeView === 3 && searchList.model && searchList.count > 0) {
+                const idx = (searchList.currentIndex >= 0 && searchList.currentIndex < searchList.count)
+                            ? searchList.currentIndex : 0;
+                searchList.model.trigger(idx, "", null);
+                root.expanded = false;
+            }
         }
 
         // Type anywhere in the Start Menu to begin searching immediately
         Keys.onPressed: function(event) {
+            if (root.activeView === 3 && !appContextMenu.visible) {
+                if (event.key === Qt.Key_Down) {
+                    fullRoot.moveSearchSelection(1);
+                    event.accepted = true;
+                    return;
+                }
+                if (event.key === Qt.Key_Up) {
+                    fullRoot.moveSearchSelection(-1);
+                    event.accepted = true;
+                    return;
+                }
+                if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+                    fullRoot.triggerSelectedSearchResult();
+                    event.accepted = true;
+                    return;
+                }
+            }
             if (!searchField.activeFocus
                     && event.text && event.text.length > 0
                     && !(event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier))
@@ -865,12 +902,30 @@ PlasmoidItem {
                             onTextChanged: {
                                 root.searchQuery = text;
                                 root.activeView = text.length > 0 ? 3 : 0;
+                                searchList.lastPointerX = -1;
+                                searchList.lastPointerY = -1;
+                                searchList.currentIndex = searchList.count > 0 ? 0 : -1;
+                                searchList.positionViewAtBeginning();
                             }
-                            Keys.onReturnPressed: {
-                                if (searchList.model && searchList.count > 0) {
-                                    searchList.model.trigger(0, "", null);
-                                    root.expanded = false;
+                            Keys.onDownPressed: function(event) {
+                                if (root.activeView === 3 && searchList.count > 0) {
+                                    fullRoot.moveSearchSelection(1);
+                                    event.accepted = true;
                                 }
+                            }
+                            Keys.onUpPressed: function(event) {
+                                if (root.activeView === 3 && searchList.count > 0) {
+                                    fullRoot.moveSearchSelection(-1);
+                                    event.accepted = true;
+                                }
+                            }
+                            Keys.onReturnPressed: function(event) {
+                                fullRoot.triggerSelectedSearchResult();
+                                event.accepted = true;
+                            }
+                            Keys.onEnterPressed: function(event) {
+                                fullRoot.triggerSelectedSearchResult();
+                                event.accepted = true;
                             }
                             Keys.onEscapePressed: {
                                 if (text.length > 0) {
@@ -1325,15 +1380,53 @@ PlasmoidItem {
                                 id: searchList
                                 clip: true
                                 spacing: 4
+                                currentIndex: -1
+                                highlightFollowsCurrentItem: false
+                                property real lastPointerX: -1
+                                property real lastPointerY: -1
                                 model: runnerModel.count > 0 ? runnerModel.modelForRow(0) : null
+
+                                onModelChanged: {
+                                    currentIndex = count > 0 ? 0 : -1;
+                                    positionViewAtBeginning();
+                                }
+                                onCountChanged: {
+                                    if (count === 0) {
+                                        currentIndex = -1;
+                                    } else if (currentIndex < 0) {
+                                        currentIndex = 0;
+                                        positionViewAtBeginning();
+                                    } else if (currentIndex >= count) {
+                                        currentIndex = count - 1;
+                                    }
+                                }
 
                                 delegate: MouseArea {
                                     id: searchTile
+                                    readonly property bool isSelected: ListView.isCurrentItem
                                     width: searchList.width - 14
                                     height: 42
                                     hoverEnabled: true
                                     acceptedButtons: Qt.LeftButton | Qt.RightButton
+                                    onEntered: {
+                                        const p = mapToItem(fullRoot, mouseX, mouseY);
+                                        if (searchList.lastPointerX < 0) {
+                                            searchList.lastPointerX = p.x;
+                                            searchList.lastPointerY = p.y;
+                                        }
+                                    }
+                                    onPositionChanged: function(mouse) {
+                                        const p = mapToItem(fullRoot, mouse.x, mouse.y);
+                                        if (Math.abs(p.x - searchList.lastPointerX) > 1 || Math.abs(p.y - searchList.lastPointerY) > 1) {
+                                            searchList.lastPointerX = p.x;
+                                            searchList.lastPointerY = p.y;
+                                            if (searchList.currentIndex !== index) {
+                                                searchList.currentIndex = index;
+                                            }
+                                        }
+                                    }
                                     onClicked: function(mouse) {
+                                        searchList.currentIndex = index;
                                         if (mouse.button === Qt.RightButton) {
                                             appContextMenu.openFor(this, root.resolvePinId(model.favoriteId, model.url), searchList.model, index, model.actionList, false);
                                         } else {
@@ -1345,9 +1438,9 @@ PlasmoidItem {
                                     Rectangle {
                                         anchors.fill: parent
                                         radius: 6
-                                        color: searchTile.containsMouse ? fullRoot.itemHoverFill : fullRoot.itemHoverFillClear
+                                        color: searchTile.isSelected ? fullRoot.itemHoverFill : fullRoot.itemHoverFillClear
                                         border.width: 1
-                                        border.color: searchTile.containsMouse ? fullRoot.itemHoverBorder : fullRoot.itemHoverBorderClear
+                                        border.color: searchTile.isSelected ? fullRoot.itemHoverBorder : fullRoot.itemHoverBorderClear
                                         Behavior on color { ColorAnimation { duration: 110; easing.type: Easing.OutCubic } }
                                         Behavior on border.color { ColorAnimation { duration: 110; easing.type: Easing.OutCubic } }
 
@@ -1356,13 +1449,13 @@ PlasmoidItem {
                                             anchors.leftMargin: 10
                                             anchors.rightMargin: 10
                                             spacing: 10
-                                            Kirigami.Icon { width: 24; height: 24; source: model.decoration; active: searchTile.containsMouse }
+                                            Kirigami.Icon { width: 24; height: 24; source: model.decoration; active: searchTile.isSelected }
                                             PC3.Label {
                                                 Layout.fillWidth: true
                                                 elide: Text.ElideRight
                                                 text: model.display
                                                 font.pixelSize: 13
-                                                opacity: searchTile.containsMouse ? 1.0 : 0.86
+                                                opacity: searchTile.isSelected ? 1.0 : 0.86
                                                 Behavior on opacity { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } }
                                             }
                                         }
