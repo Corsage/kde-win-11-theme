@@ -1,123 +1,85 @@
-# Midnight Glass Dark Theme Suite for Bazzite & KDE Plasma 6
+# Windows 11 Frosted Dark Theme for KDE Plasma 6
 
-A modern Dark Mode Global Theme Suite built for **Bazzite** and modern **KDE Plasma 6 (Wayland)** desktops, using neutral black/dark-gray surfaces paired with dynamic user-selected accent colors.
+A clean, neutral frosted-dark Windows 11-inspired theme and taskbar widget suite for **KDE Plasma 6 (Wayland)** and **Bazzite**.
 
-## Environment & Cross-Distro Compatibility
+**Goal:** Deliver a cohesive Windows 11 desktop experience on Plasma 6 — neutral frosted surfaces with zero Breeze blue clutter, a consistent `18px` right-side taskbar suite, compact flyouts and context menus — built **100% in user-space** (pure QML, SVGs, Kvantum, and Python stdlib) with no compiled C++ plugins, no `/usr` writes, and full survival across immutable OS updates.
 
-- **Supported Systems:** Works across **KDE Plasma 6.2+ / Qt 6.7+ (Wayland)** distributions, including **Bazzite / Aurora / Nobara**, **Fedora KDE**, **Arch / CachyOS / EndeavourOS / Manjaro**, **Kubuntu 26.04 LTS+ / KDE neon / Debian 13 Trixie+ / Tuxedo OS**, **openSUSE Tumbleweed / Kalpa**, and **NixOS**. (Tested primarily on Bazzite with KDE Plasma 6.8, Qt 6.11, Wayland.)
-- **100% User-Space Installation:** Writes strictly to `~/.local/share` and `~/.config`. Makes **zero** `/usr` writes, **zero** `rpm-ostree` package layerings, and survives immutable OS image updates.
-- **Minimal Dependencies:** Requires only **Kvantum** (package `kvantum` on Fedora/Arch, `kvantum-qt6` on openSUSE, `qt6-style-kvantum` on Debian/Ubuntu, `kdePackages.qtstyleplugin-kvantum` on NixOS), **Python 3** (stdlib only), and stock **KDE Plasma 6 / KWin** with its **Aurorae** decoration engine (a separate package since Plasma 6.4 that most distros install with Plasma: `aurorae` on Fedora/Arch/NixOS, `aurorae6` on openSUSE, `kwin-style-aurorae` on Debian/Ubuntu). No compiled C++ decoration plugins, external blur forks, or background daemons.
-- **Missing Dependencies Are Never Installed for You:** The installer never installs or layers packages (no `rpm-ostree`/`transactional-update`). If Kvantum or Aurorae is missing it prints the package name and falls back to the Breeze style or Breeze window frame for that part, so on immutable systems you can decide yourself whether to add them.
+![Desktop & Start Menu](screenshots/desktop-startmenu.png)
 
----
+## Preview
 
-## Key Features
+| Quick Settings | Date & Time Calendar |
+| :---: | :---: |
+| ![Quick Settings](screenshots/quicksettings.png) | ![Date & Time Calendar](screenshots/calendar.png) |
 
-- **Neutral Dark Surfaces + Dynamic User Accent:** Base UI surfaces use calm, layered dark grays (`#202020` window/titlebar, `#191919` content view, `#2a2a2a` controls, `#242424` menus), while automatically deriving highlights, active controls, and folder icons from your chosen KDE accent color. The Start button uses the Bazzite logo.
-- **Two Taskbar Layouts:**
-  - **Full-Width Taskbar (Default):** Edge-to-edge centered taskbar (`dodgewindows` auto-hide, group-by-program, click-active-to-minimize, middle-click new instance).
-  - **Minimal Floating Taskbar (`--minimal`):** Centered, non-stretched, auto-sizing floating single-island taskbar.
-- **Two Blur / Transparency Modes (Live Toggle):**
-  - **Classic Frosted Dark (Default):** Dense `#242424` / `#1a1a1a` matte-frosted charcoal with subtle KWin blur grain.
-  - **Clear Frosted Glass (Optional):** High-transparency frosted glass for both the taskbar and Start Menu, toggleable live from the Start Menu's settings.
-- **Floating Start Menu (`com.win12.startmenu`):**
-  - Centered floating popup with `Meta` (Super) key activation (`Alt+F1` binding) and instant type-anywhere search auto-focus.
-  - **Customizable Pinned Grid:** Drag-and-drop to reorder pins, right-click any app across *Pinned*, *Recommended*, *All apps*, or *Search* to **Pin/Unpin from Start** or **Pin to Taskbar**, or drag `.desktop` launchers onto the grid.
-  - **Verified Default Pins:** Automatically detects your system's default browser along with Dolphin, Konsole, and Bazaar — verifying each application exists before pinning.
-  - Full-bleed bottom footer with user avatar, System Settings shortcut, and Power/Session menu.
-- **Optional Taskbar Search (`com.win12.searchpill`):** Not placed on the taskbar by default. If added manually, it defaults to a compact glassmorphic Search icon matching Task View; right-click → **Configure…** to switch between **Search icon only** and **Search box**. Clicking it opens the Start Menu in search mode: just the search box at first, growing to show results as you type. Without a Midnight Glass Start Menu on the same panel, it opens its own search popup.
-- **Pure-QML KWin Window Decoration:** Uniform `1px` specular borders on all four sides, `12px` rounded top corners that square off automatically when maximized or tiled, unclipped drop shadows, and full-height draggable titlebars. The installer also disables Bazaar's `force-adwaita-icons` override so its libadwaita titlebar uses the same Win12 window-control glyphs.
-- **Pro-Inspector Dolphin & Clean Portal Dialogs:** Scoped solid dark-gray Dolphin layout (wide `8px` rounded breadcrumb bar, flat list canvas, decluttered `F11` right-hand Inspector/Preview pane, full-width status bar with zoom slider, minimal hairline tab close icons) plus opaque dark-gray `xdg-desktop-portal-kde` Open/Save dialogs.
+| System Tray Overflow | Notifications & Do Not Disturb |
+| :---: | :---: |
+| ![System Tray Overflow](screenshots/systray.png) | ![Notifications](screenshots/notifications.png) |
 
 ---
 
-## Installation
+## What's Included
+
+- **Neutral Frosted Theme (`Win12-Adaptive` & `Win12-Adaptive-Glass`):**
+  - Calm dark surfaces (`#202020` chrome, `#191919` views, `#242424` popups) with neutral translucent frosted outlines and active states across sliders, switches, tabs, buttons, inputs, tiles, and calendar.
+  - Live toggle between **Classic Frosted Dark** and **Clear Frosted Glass** in Start Menu settings.
+  - Compact Kvantum context menus (`Win12Dark`), pure-QML Aurorae window decorations, and optional Dolphin & GTK3/GTK4 styling.
+- **Start Menu (`com.win12.startmenu`):**
+  - Centered frosted flyout (`Meta` key + instant search focus), drag-and-drop pinned grid, and right-click **Pin/Unpin from Start** & **Pin/Unpin from Taskbar**.
+  - Optional taskbar search widget (`com.win12.searchpill`).
+- **Modular Right-Side Taskbar Suite** (pure QML, `18px` icons):
+  - **System Tray (`com.win12.systray`):** Left `^` overflow chevron, compact icon-grid popup, live DBusMenu actions, right-click **Pin to taskbar / Hide in overflow**, and compact hover tooltips.
+  - **Quick Settings (`com.win12.quicksettings`):** Unified Network + Volume (+ laptop Battery) pill opening a 2×3 tile grid (Wi-Fi, Bluetooth, Airplane mode, Power mode, Night Light, Do Not Disturb), Brightness & Volume sliders, and audio/network/display subpages.
+  - **Date & Time (`com.win12.clock`):** Stacked taskbar clock/date with a compact `320×356` calendar flyout (Days/Months/Years drill-out, wheel month-scrolling, Today jump).
+  - **Notifications (`com.win12.notifications`):** Separate bell icon, instant 1-click Do Not Disturb switch, and bottom-right frosted toast popups.
+  - **Disks & Devices (`com.win12.devicenotifier`):** Removable drive mount, open, and safe eject flyout.
+  - **Keyboard Layout (`com.win12.keyboardlayout`):** Compact layout indicator and switcher.
+- **Two Taskbar Layouts:** Full-width centered taskbar (default) or floating single-island taskbar (`--minimal`).
+
+---
+
+## Requirements
+
+- **KDE Plasma 6.2+ (Wayland)** — tested on **Bazzite** (Plasma 6.8), works across Fedora KDE, Arch/CachyOS/EndeavourOS, Kubuntu/Debian/KDE neon, openSUSE, and NixOS.
+- **Kvantum** (`kvantum` / `kvantum-qt6` / `qt6-style-kvantum`), **Aurorae** (`aurorae` / `aurorae6` / `kwin-style-aurorae`), and **Python 3** (stdlib only). The installer never installs system packages and falls back gracefully if optional pieces are missing.
+
+---
+
+## Install & Uninstall
+
+Run as your normal user (never with `sudo`) inside your Plasma session:
 
 ```bash
 chmod +x scripts/install.sh scripts/uninstall.sh scripts/sync-colors.py
 
-# Install and apply immediately (Full-Width Taskbar default; preserves your wallpaper & existing taskbar pins,
-# replaces your current panels — uninstall.sh puts them back)
+# Install & apply (full-width taskbar)
 ./scripts/install.sh --apply
 
-# Or install and apply with the centered Minimal Floating Taskbar
+# Or use the minimal floating taskbar
 ./scripts/install.sh --apply --minimal
 ```
 
-### Installer Options
+**Options:** `--accent "#RRGGBB"` (custom accent color) · `--no-gtk` (skip GTK3/4 CSS) · `--no-dolphin` (skip Dolphin tweaks)
 
-| Flag | Description |
-| :--- | :--- |
-| `--apply` | Immediately apply the Global Theme, KWin blur/decoration, Dolphin layout, and taskbar template |
-| `--minimal` | Use the centered, non-stretched floating single-island taskbar (`com.win12.layout.minimal`) |
-| `--accent "#RRGGBB"` | Derive the accent palette from a specific hex color instead of reading `~/.config/kdeglobals` |
-| `--no-gtk` | Skip optional user-space `~/.config/gtk-3.0/gtk.css` and `gtk-4.0/gtk.css` styling |
-| `--no-dolphin` | Skip optional user-space Dolphin toolbar, QSS, and view defaults |
+**Re-sync accent color after changing it in System Settings:**
+```bash
+python3 scripts/sync-colors.py --apply
+```
 
-If a full Plasma shell reload is ever needed after upgrading applets on Bazzite, use systemd rather than `kquitapp6`:
-
+**Reload Plasma shell on immutable distros (Bazzite/Aurora):**
 ```bash
 systemctl --user restart plasma-plasmashell.service
 ```
 
----
-
-## Updating Your Accent Color
-
-When you change your accent color in **System Settings → Colors & Themes → Colors**:
-
-1. **One-Click (GUI):** Right-click the Start button → **Configure Midnight Glass Start Menu…** → click **Sync Accent Color Now**, *or*
-2. **CLI:** Run:
-   ```bash
-   python3 scripts/sync-colors.py --apply
-   # Or specify an explicit hex color:
-   python3 scripts/sync-colors.py --accent "#a78bfa" --apply
-   ```
-
-This updates `Win12Adaptive.colors`, Kvantum (`Win12Dark`), and GTK3/GTK4 CSS, and reloads KWin and `xdg-desktop-portal-kde`.
-
----
-
-## Uninstallation
-
+**Uninstall (restores your previous theme and panel layout snapshot):**
 ```bash
-./scripts/uninstall.sh
+./scripts/uninstall.sh            # full restore
+./scripts/uninstall.sh --keep-layout  # keep current panels
 ```
 
-- Restores the configuration snapshot taken on first install: your previous colors, Plasma style, icons, cursor, window decoration, splash screen, Dolphin/Konsole settings, GTK CSS, Dolphin toolbar, and your previous **panel layout** (Plasma restarts briefly to load it). The running session switches back to your previous look immediately.
-- Removes every installed theme file from `~/.local/share` and `~/.config`, including the stale Global Theme defaults Plasma keeps in `~/.config/kdedefaults`.
-- `--keep-layout` keeps your current panels instead of restoring the old layout. The theme's widgets are removed, and a panel that held its Start Menu is replaced by KDE's default panel so you always keep an app launcher.
-- `--no-restore` skips the snapshot and resets to KDE's Breeze Dark look and default panel instead.
-- Run both scripts as your normal user (not with `sudo`). Run `install.sh --apply` from a terminal inside your Plasma session.
-
 ---
 
-## Known Limitations
+## Credits & License
 
-- **Dolphin Titlebar & Tabs:** Stock Dolphin uses KWin server-side window decorations, so folder tabs render in a strip directly below the titlebar rather than merged inside the titlebar chrome.
-- **Open / Save File Dialogs:** Browser and Flatpak Open/Save pickers are rendered by `xdg-desktop-portal-kde` (`KFileWidget`), not Dolphin. They inherit the opaque dark-gray Kvantum theme and user accent color automatically, though their internal widget layout is fixed by KDE Frameworks.
-- **Taskbar Right-Click Menu vs. Start Pins:** Stock Plasma `org.kde.plasma.icontasks` manages its own taskbar pins separately from Start Menu pins; to pin an app to Start, right-click it inside the Start Menu, drag a `.desktop` launcher onto the Pinned grid, or add it in **Configure Midnight Glass Start Menu…**.
-- **Accent Color Re-Sync:** Kvantum SVGs and GTK CSS do not auto-regenerate in the background when KDE's accent swatch changes until you click **Sync Accent Color Now** in Start settings (or run `sync-colors.py --apply`).
-
----
-
-## Translations
-
-All widget text is translatable through KDE's standard KI18n system. Templates live in `po/`, and `scripts/translations.sh` creates, updates and compiles translations into the widgets. See [po/README.md](po/README.md) for the steps.
-
-## Building a Release Archive
-
-```bash
-./scripts/package-release.sh 1.0.0
-```
-
-Creates a clean distributable `dist/midnight-glass-dark-plasma6-v1.0.0.tar.gz` archive (plus `.sha256` checksum) excluding caches, git metadata, and temporary files.
-
----
-
-## AI ACKNOWLEDGEMENT
-This theme was created with Claude. 
-
-## License
-
-Released under the [GNU General Public License v3.0 or later](LICENSE) (`GPL-3.0-or-later`).
+Customized fork of [Crayolable/petl-plasma6](https://github.com/Crayolable/petl-plasma6), developed with AI assistance.  
+Licensed under the [GNU General Public License v3.0 or later](LICENSE) (`GPL-3.0-or-later`).
