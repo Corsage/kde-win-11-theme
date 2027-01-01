@@ -101,17 +101,16 @@ tasks.writeConfig("launchers", verifiedTaskLaunchers);
 // Right Flexible Spacer
 panel.addWidget("org.kde.plasma.panelspacer");
 
-// Right: System Tray -> Show Desktop -> 12px spacer -> Stacked Clock & Date
-var tray = panel.addWidget("org.kde.plasma.systemtray");
-tray.currentConfigGroup = ["General"];
-tray.writeConfig("scaleIconsToFit", false);
-tray.writeConfig("iconSpacing", 1);
-panel.addWidget("com.win12.showdesktop");
+// Right: Win11 App Tray -> USB Device Notifier -> Keyboard Layout -> Win11 Quick Settings -> Spacer -> Clock -> Notifications -> Show Desktop
+panel.addWidget("com.win12.systray");
+panel.addWidget("org.kde.plasma.devicenotifier");
+panel.addWidget("org.kde.plasma.keyboardlayout");
+panel.addWidget("com.win12.quicksettings");
 
 var trayClockSpacer = panel.addWidget("org.kde.plasma.panelspacer");
 trayClockSpacer.currentConfigGroup = ["General"];
 trayClockSpacer.writeConfig("expanding", false);
-trayClockSpacer.writeConfig("length", 12);
+trayClockSpacer.writeConfig("length", 6);
 
 var clock = panel.addWidget("org.kde.plasma.digitalclock");
 clock.currentConfigGroup = ["Appearance"];
@@ -124,3 +123,6 @@ clock.writeConfig("showDate", true);
 clock.writeConfig("dateDisplayFormat", "BelowTime");
 clock.writeConfig("dateFormat", "custom");
 clock.writeConfig("customDateFormat", "ddd, MMMM d");
+
+panel.addWidget("org.kde.plasma.notifications");
+panel.addWidget("com.win12.showdesktop");
