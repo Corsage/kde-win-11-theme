@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="60" viewBox="0 0 160 60">
+  <defs>
+    <style id="current-color-scheme" type="text/css">
+      .ColorScheme-Background { color: #141414; }
+      .ColorScheme-Text { color: #f3f3f3; }
+      .ColorScheme-Highlight { color: #4cc2ff; }
+    </style>
+  </defs>
+
+  <rect id="hint-tile-center" x="0" y="0" width="2" height="2" fill="#ff00ff" fill-opacity="0"/>
+
+  <g id="plain-center" transform="translate(18,18)"><rect width="16" height="16" fill="currentColor" fill-opacity="0.0" class="ColorScheme-Text"/></g>
+  <g id="plain-top" transform="translate(18,10)"><rect width="16" height="8" fill="none"/></g>
+  <g id="plain-bottom" transform="translate(18,34)"><rect width="16" height="8" fill="none"/></g>
+  <g id="plain-left" transform="translate(10,18)"><rect width="8" height="16" fill="none"/></g>
+  <g id="plain-right" transform="translate(34,18)"><rect width="8" height="16" fill="none"/></g>
+  <g id="plain-topleft" transform="translate(10,10)"><rect width="8" height="8" fill="none"/></g>
+  <g id="plain-topright" transform="translate(34,10)"><rect width="8" height="8" fill="none"/></g>
+  <g id="plain-bottomleft" transform="translate(10,34)"><rect width="8" height="8" fill="none"/></g>
+  <g id="plain-bottomright" transform="translate(34,34)"><rect width="8" height="8" fill="none"/></g>
+  <rect id="plain-hint-top-margin" x="25" y="10" width="2" height="6" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="plain-hint-bottom-margin" x="25" y="36" width="2" height="6" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="plain-hint-left-margin" x="10" y="25" width="6" height="2" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="plain-hint-right-margin" x="36" y="25" width="6" height="2" fill="#ff00ff" fill-opacity="0"/>
+
+  <g id="raised-center" transform="translate(63,18)"><rect width="16" height="16" fill="currentColor" fill-opacity="0.05" class="ColorScheme-Text"/></g>
+  <g id="raised-top" transform="translate(63,10)"><rect width="16" height="8" fill="none"/><rect x="0" y="1" width="16" height="7" fill="currentColor" fill-opacity="0.05" class="ColorScheme-Text"/><rect x="0" y="0" width="16" height="1" fill="currentColor" fill-opacity="0.1" class="ColorScheme-Text"/></g>
+  <g id="raised-bottom" transform="translate(63,34)"><rect width="16" height="8" fill="none"/><rect x="0" y="0" width="16" height="7" fill="currentColor" fill-opacity="0.05" class="ColorScheme-Text"/><rect x="0" y="7" width="16" height="1" fill="currentColor" fill-opacity="0.1" class="ColorScheme-Text"/></g>
+  <g id="raised-left" transform="translate(55,18)"><rect width="8" height="16" fill="none"/><rect x="1" y="0" width="7" height="16" fill="currentColor" fill-opacity="0.05" class="ColorScheme-Text"/><rect x="0" y="0" width="1" height="16" fill="currentColor" fill-opacity="0.1" class="ColorScheme-Text"/></g>
+  <g id="raised-right" transform="translate(79,18)"><rect width="8" height="16" fill="none"/><rect x="0" y="0" width="7" height="16" fill="currentColor" fill-opacity="0.05" class="ColorScheme-Text"/><rect x="7" y="0" width="1" height="16" fill="currentColor" fill-opacity="0.1" class="ColorScheme-Text"/></g>
+  <g id="raised-topleft" transform="translate(55,10)"><rect width="8" height="8" fill="none"/><path d="M 8,1 A 7,7 0 0 0 1,8 L 8,8 Z" fill="currentColor" fill-opacity="0.05" class="ColorScheme-Text"/><path d="M 8,0 A 8,8 0 0 0 0,8 L 1,8 A 7,7 0 0 1 8,1 Z" fill="currentColor" fill-opacity="0.1" class="ColorScheme-Text"/></g>
+  <g id="raised-topright" transform="translate(79,10)"><rect width="8" height="8" fill="none"/><path d="M 0,1 L 0,8 L 7,8 A 7,7 0 0 0 0,1 Z" fill="currentColor" fill-opacity="0.05" class="ColorScheme-Text"/><path d="M 0,0 L 0,1 A 7,7 0 0 1 7,8 L 8,8 A 8,8 0 0 0 0,0 Z" fill="currentColor" fill-opacity="0.1" class="ColorScheme-Text"/></g>
+  <g id="raised-bottomleft" transform="translate(55,34)"><rect width="8" height="8" fill="none"/><path d="M 1,0 A 7,7 0 0 0 8,7 L 8,0 Z" fill="currentColor" fill-opacity="0.05" class="ColorScheme-Text"/><path d="M 0,0 A 8,8 0 0 0 8,8 L 8,7 A 7,7 0 0 1 1,0 Z" fill="currentColor" fill-opacity="0.1" class="ColorScheme-Text"/></g>
+  <g id="raised-bottomright" transform="translate(79,34)"><rect width="8" height="8" fill="none"/><path d="M 0,0 L 0,7 A 7,7 0 0 0 7,0 Z" fill="currentColor" fill-opacity="0.05" class="ColorScheme-Text"/><path d="M 7,0 A 7,7 0 0 1 0,7 L 0,8 A 8,8 0 0 0 8,0 Z" fill="currentColor" fill-opacity="0.1" class="ColorScheme-Text"/></g>
+  <rect id="raised-hint-top-margin" x="70" y="10" width="2" height="6" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="raised-hint-bottom-margin" x="70" y="36" width="2" height="6" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="raised-hint-left-margin" x="55" y="25" width="6" height="2" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="raised-hint-right-margin" x="81" y="25" width="6" height="2" fill="#ff00ff" fill-opacity="0"/>
+
+  <g id="sunken-center" transform="translate(108,18)"><rect width="16" height="16" fill="currentColor" fill-opacity="0.35" class="ColorScheme-Background"/></g>
+  <g id="sunken-top" transform="translate(108,10)"><rect width="16" height="8" fill="none"/><rect x="0" y="1" width="16" height="7" fill="currentColor" fill-opacity="0.35" class="ColorScheme-Background"/><rect x="0" y="0" width="16" height="1" fill="currentColor" fill-opacity="0.1" class="ColorScheme-Text"/></g>
+  <g id="sunken-bottom" transform="translate(108,34)"><rect width="16" height="8" fill="none"/><rect x="0" y="0" width="16" height="7" fill="currentColor" fill-opacity="0.35" class="ColorScheme-Background"/><rect x="0" y="7" width="16" height="1" fill="currentColor" fill-opacity="0.1" class="ColorScheme-Text"/></g>
+  <g id="sunken-left" transform="translate(100,18)"><rect width="8" height="16" fill="none"/><rect x="1" y="0" width="7" height="16" fill="currentColor" fill-opacity="0.35" class="ColorScheme-Background"/><rect x="0" y="0" width="1" height="16" fill="currentColor" fill-opacity="0.1" class="ColorScheme-Text"/></g>
+  <g id="sunken-right" transform="translate(124,18)"><rect width="8" height="16" fill="none"/><rect x="0" y="0" width="7" height="16" fill="currentColor" fill-opacity="0.35" class="ColorScheme-Background"/><rect x="7" y="0" width="1" height="16" fill="currentColor" fill-opacity="0.1" class="ColorScheme-Text"/></g>
+  <g id="sunken-topleft" transform="translate(100,10)"><rect width="8" height="8" fill="none"/><path d="M 8,1 A 7,7 0 0 0 1,8 L 8,8 Z" fill="currentColor" fill-opacity="0.35" class="ColorScheme-Background"/><path d="M 8,0 A 8,8 0 0 0 0,8 L 1,8 A 7,7 0 0 1 8,1 Z" fill="currentColor" fill-opacity="0.1" class="ColorScheme-Text"/></g>
+  <g id="sunken-topright" transform="translate(124,10)"><rect width="8" height="8" fill="none"/><path d="M 0,1 L 0,8 L 7,8 A 7,7 0 0 0 0,1 Z" fill="currentColor" fill-opacity="0.35" class="ColorScheme-Background"/><path d="M 0,0 L 0,1 A 7,7 0 0 1 7,8 L 8,8 A 8,8 0 0 0 0,0 Z" fill="currentColor" fill-opacity="0.1" class="ColorScheme-Text"/></g>
+  <g id="sunken-bottomleft" transform="translate(100,34)"><rect width="8" height="8" fill="none"/><path d="M 1,0 A 7,7 0 0 0 8,7 L 8,0 Z" fill="currentColor" fill-opacity="0.35" class="ColorScheme-Background"/><path d="M 0,0 A 8,8 0 0 0 8,8 L 8,7 A 7,7 0 0 1 1,0 Z" fill="currentColor" fill-opacity="0.1" class="ColorScheme-Text"/></g>
+  <g id="sunken-bottomright" transform="translate(124,34)"><rect width="8" height="8" fill="none"/><path d="M 0,0 L 0,7 A 7,7 0 0 0 7,0 Z" fill="currentColor" fill-opacity="0.35" class="ColorScheme-Background"/><path d="M 7,0 A 7,7 0 0 1 0,7 L 0,8 A 8,8 0 0 0 8,0 Z" fill="currentColor" fill-opacity="0.1" class="ColorScheme-Text"/></g>
+  <rect id="sunken-hint-top-margin" x="115" y="10" width="2" height="6" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="sunken-hint-bottom-margin" x="115" y="36" width="2" height="6" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="sunken-hint-left-margin" x="100" y="25" width="6" height="2" fill="#ff00ff" fill-opacity="0"/>
+  <rect id="sunken-hint-right-margin" x="126" y="25" width="6" height="2" fill="#ff00ff" fill-opacity="0"/>
+</svg>

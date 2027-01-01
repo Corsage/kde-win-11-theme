@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="24" viewBox="0 0 44 24">
+  <defs>
+    <style id="current-color-scheme" type="text/css">
+      .ColorScheme-Background { color: #141414; }
+      .ColorScheme-Text { color: #f3f3f3; }
+      .ColorScheme-Highlight { color: #4cc2ff; }
+    </style>
+  </defs>
+
+  <g id="checkbox" transform="translate(2,2)">
+    <rect width="16" height="16" fill="none"/>
+    <path d="M 3.5,8.5 L 6.5,11.5 L 12.5,4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ColorScheme-Text"/>
+  </g>
+  <g id="radiobutton" transform="translate(22,2)">
+    <rect width="16" height="16" fill="none"/>
+    <circle cx="8" cy="8" r="4" fill="currentColor" class="ColorScheme-Text"/>
+  </g>
+</svg>

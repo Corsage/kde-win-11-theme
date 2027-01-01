@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Window
+import QtQml.Models
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasma5support as Plasma5Support
 import org.kde.plasma.plasmoid
@@ -103,6 +104,23 @@ PlasmoidItem {
         query: root.searchQuery
     }
 
+    // Lazily index All apps rows only while the start menu is open.
+    // Never bind model.actionList here: reading it during plasmashell startup
+    // segfaults in Plasma::Applet::containment() before the containment exists.
+    Instantiator {
+        id: allAppsActions
+        active: root.expanded && rootModel.count > 0
+        model: active ? rootModel.modelForRow(0) : null
+        delegate: QtObject {
+            readonly property int row: index
+            readonly property string pinId: root.resolvePinId(model.favoriteId, model.url)
+            readonly property string normId: root.normalizeDesktopId(pinId)
+            function getActionList() {
+                return model.actionList;
+            }
+        }
+    }
+
     Plasma5Support.DataSource {
         id: themeRunner
         engine: "executable"
@@ -119,6 +137,179 @@ PlasmoidItem {
             disconnectSource(sourceName);
             root.seedVerifiedDefaultPins(out);
         }
+    }
+
+    property var taskbarLaunchers: []
+    property string preferredFileManagerId: ""
+    property string preferredBrowserId: ""
+    property int taskbarOpSeq: 0
+    property var taskbarQuerySeq: ({})
+    property var taskbarUnpinSeq: ({})
+
+    Plasma5Support.DataSource {
+        id: taskbarQueryRunner
+        engine: "executable"
+        connectedSources: []
+        onNewData: function(sourceName, data) {
+            const out = (data && data["stdout"]) ? String(data["stdout"]) : "";
+            const seq = root.taskbarQuerySeq[sourceName];
+            delete root.taskbarQuerySeq[sourceName];
+            disconnectSource(sourceName);
+            if (seq !== undefined && seq !== root.taskbarOpSeq) return;
+            const lines = out.split("\n");
+            const raw = lines.length > 0 ? lines[0].trim() : "";
+            if (raw.startsWith("[")) {
+                try {
+                    const arr = JSON.parse(raw);
+                    if (Array.isArray(arr)) {
+                        const parsed = [];
+                        for (let i = 0; i < arr.length; i++) {
+                            const p = String(arr[i]).trim();
+                            if (p.length > 0) parsed.push(p);
+                        }
+                        root.taskbarLaunchers = parsed;
+                    }
+                } catch (e) {
+                    console.warn("win12 startmenu: failed to parse launchers:", e);
+                }
+            }
+            if (lines.length > 1 && lines[1].trim().length > 0) {
+                root.preferredFileManagerId = root.normalizeDesktopId(lines[1]);
+            }
+            if (lines.length > 2 && lines[2].trim().length > 0) {
+                root.preferredBrowserId = root.normalizeDesktopId(lines[2]);
+            }
+        }
+    }
+
+    Plasma5Support.DataSource {
+        id: taskbarUnpinRunner
+        engine: "executable"
+        connectedSources: []
+        onNewData: function(sourceName) {
+            const seq = root.taskbarUnpinSeq[sourceName];
+            delete root.taskbarUnpinSeq[sourceName];
+            disconnectSource(sourceName);
+            if (seq === undefined || seq === root.taskbarOpSeq) {
+                root.refreshTaskbarLaunchers();
+            }
+        }
+    }
+
+    Timer {
+        id: taskbarRefreshTimer
+        interval: 250
+        repeat: false
+        onTriggered: root.refreshTaskbarLaunchers()
+    }
+
+    function shQuote(str) {
+        return "'" + String(str).replace(/'/g, "'\\''") + "'";
+    }
+
+    function refreshTaskbarLaunchers() {
+        const js = "var ps=panels();for(var i=0;i<ps.length;i++){var ws=ps[i].widgets();for(var j=0;j<ws.length;j++){var w=ws[j];if(w.type==='org.kde.plasma.icontasks'||w.type==='org.kde.plasma.taskmanager'||w.type==='org.kde.plasma.expandingiconstaskmanager'){w.currentConfigGroup=['General'];var cur=w.readConfig('launchers',[]);var arr=(typeof cur==='string')?cur.split(','):cur;var out=[];for(var k=0;k<arr.length;k++){var s=String(arr[k]).trim();if(s.length>0)out.push(s);}print(JSON.stringify(out));break;}}}";
+        const fetchPreferred = (root.preferredFileManagerId.length === 0 || root.preferredBrowserId.length === 0);
+        const cmd = "QB=$(command -v qdbus-qt6 || command -v qdbus6 || true); "
+                  + "if [ -n \"$QB\" ]; then "
+                  + "  \"$QB\" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript " + root.shQuote(js) + " 2>/dev/null | head -n1; "
+                  + "else echo ''; fi"
+                  + (fetchPreferred
+                     ? "; xdg-mime query default inode/directory 2>/dev/null | head -n1 || echo ''; "
+                       + "(xdg-settings get default-web-browser 2>/dev/null || xdg-mime query default x-scheme-handler/https 2>/dev/null) | head -n1 || echo ''"
+                     : "")
+                  + " # " + Date.now() + "_" + root.taskbarOpSeq;
+        root.taskbarQuerySeq[cmd] = root.taskbarOpSeq;
+        taskbarQueryRunner.connectSource(cmd);
+    }
+
+    function findPinnedTaskbarLauncher(pinId) {
+        const normPin = root.normalizeDesktopId(pinId);
+        if (normPin.length === 0) return "";
+        const list = root.taskbarLaunchers || [];
+        for (let i = 0; i < list.length; i++) {
+            const entry = String(list[i]).trim();
+            if (entry === "preferred://filemanager" && root.preferredFileManagerId.length > 0 && root.preferredFileManagerId === normPin) {
+                return entry;
+            }
+            if (entry === "preferred://browser" && root.preferredBrowserId.length > 0 && root.preferredBrowserId === normPin) {
+                return entry;
+            }
+            if (root.normalizeDesktopId(entry) === normPin) {
+                return entry;
+            }
+        }
+        return "";
+    }
+
+    function unpinFromTaskbar(launcherToken) {
+        if (!launcherToken || String(launcherToken).length === 0) return;
+        const target = String(launcherToken).trim();
+        root.taskbarOpSeq += 1;
+        const seq = root.taskbarOpSeq;
+        taskbarRefreshTimer.stop();
+        root.taskbarLaunchers = (root.taskbarLaunchers || []).filter(function(item) {
+            return String(item).trim() !== target;
+        });
+        // launchers is a QStringList: always write back a JS Array, never join(','),
+        // or KConfigGroup escapes commas as \, and collapses all entries into one.
+        const js = "var t=" + JSON.stringify(target) + ";"
+                 + "var ps=panels();for(var i=0;i<ps.length;i++){var ws=ps[i].widgets();for(var j=0;j<ws.length;j++){var w=ws[j];"
+                 + "if(w.type==='org.kde.plasma.icontasks'||w.type==='org.kde.plasma.taskmanager'||w.type==='org.kde.plasma.expandingiconstaskmanager'){"
+                 + "w.currentConfigGroup=['General'];"
+                 + "var cur=w.readConfig('launchers',[]);"
+                 + "var arr=(typeof cur==='string')?cur.split(','):cur;"
+                 + "var next=[];for(var k=0;k<arr.length;k++){var c=String(arr[k]).trim();if(c.length>0&&c!==t)next.push(c);}"
+                 + "w.writeConfig('launchers',next);"
+                 + "if(w.reloadConfig)w.reloadConfig();"
+                 + "}}}";
+        const cmd = "QB=$(command -v qdbus-qt6 || command -v qdbus6 || true); "
+                  + "if [ -n \"$QB\" ]; then "
+                  + "  \"$QB\" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript " + root.shQuote(js) + " >/dev/null 2>&1; "
+                  + "fi # " + Date.now() + "_" + seq;
+        root.taskbarUnpinSeq[cmd] = seq;
+        taskbarUnpinRunner.connectSource(cmd);
+    }
+
+    // Write Pin via the same QStringList evaluateScript path as Unpin so KConfigGroup
+    // and the live taskbar stay immediately in sync (Kicker's addToTaskManager flushes
+    // lazily, which caused stale refreshes to drop the new pin).
+    function pinToTaskbar(pinId) {
+        const norm = root.normalizeDesktopId(pinId);
+        if (norm.length === 0) return;
+        if (root.findPinnedTaskbarLauncher(norm).length > 0) return;
+        const token = "applications:" + norm;
+        root.taskbarOpSeq += 1;
+        const seq = root.taskbarOpSeq;
+        taskbarRefreshTimer.stop();
+        const opt = (root.taskbarLaunchers || []).slice();
+        opt.push(token);
+        root.taskbarLaunchers = opt;
+        const js = "var t=" + JSON.stringify(token) + ";"
+                 + "var norm=" + JSON.stringify(norm) + ";"
+                 + "var prefFM=" + JSON.stringify(root.preferredFileManagerId) + ";"
+                 + "var prefBR=" + JSON.stringify(root.preferredBrowserId) + ";"
+                 + "function baseId(s){s=String(s).trim();if(s.indexOf('applications:')===0)s=s.slice(13);var i=s.lastIndexOf('/');return i>=0?s.slice(i+1):s;}"
+                 + "var ps=panels();for(var i=0;i<ps.length;i++){var ws=ps[i].widgets();for(var j=0;j<ws.length;j++){var w=ws[j];"
+                 + "if(w.type==='org.kde.plasma.icontasks'||w.type==='org.kde.plasma.taskmanager'||w.type==='org.kde.plasma.expandingiconstaskmanager'){"
+                 + "w.currentConfigGroup=['General'];"
+                 + "var cur=w.readConfig('launchers',[]);"
+                 + "var arr=(typeof cur==='string')?cur.split(','):cur;"
+                 + "var next=[];var exists=false;"
+                 + "for(var k=0;k<arr.length;k++){var c=String(arr[k]).trim();if(c.length>0){next.push(c);"
+                 + "if(c===t||baseId(c)===norm||(c==='preferred://filemanager'&&prefFM.length>0&&prefFM===norm)||(c==='preferred://browser'&&prefBR.length>0&&prefBR===norm))exists=true;}}"
+                 + "if(!exists){next.push(t);w.writeConfig('launchers',next);if(w.reloadConfig)w.reloadConfig();}"
+                 + "}}}";
+        const cmd = "QB=$(command -v qdbus-qt6 || command -v qdbus6 || true); "
+                  + "if [ -n \"$QB\" ]; then "
+                  + "  \"$QB\" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript " + root.shQuote(js) + " >/dev/null 2>&1; "
+                  + "fi # " + Date.now() + "_" + seq;
+        root.taskbarUnpinSeq[cmd] = seq;
+        taskbarUnpinRunner.connectSource(cmd);
+    }
+
+    function scheduleTaskbarRefresh() {
+        taskbarRefreshTimer.restart();
     }
 
     readonly property var browserFallbackCandidates: [
@@ -249,22 +440,44 @@ PlasmoidItem {
     }
 
     function isPinned(pinId) {
-        return !!pinId && Array.from(Plasmoid.configuration.pinnedApps).indexOf(pinId) !== -1;
+        if (!pinId) return false;
+        const norm = root.normalizeDesktopId(pinId);
+        const list = Array.from(Plasmoid.configuration.pinnedApps);
+        for (let i = 0; i < list.length; i++) {
+            if (list[i] === pinId || (norm.length > 0 && root.normalizeDesktopId(list[i]) === norm)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     function pinApp(pinId) {
-        if (!pinId || !root.pinExists(pinId)) return;
-        const clean = String(pinId).trim();
+        if (!pinId) return;
+        const norm = root.normalizeDesktopId(pinId);
+        const candidate = (norm.length > 0 && root.pinExists(norm)) ? norm : String(pinId).trim();
+        if (!root.pinExists(candidate)) return;
         const list = Array.from(Plasmoid.configuration.pinnedApps);
-        if (list.indexOf(clean) === -1) {
-            list.push(clean);
+        const exists = list.some(function(item) {
+            return item === candidate || (norm.length > 0 && root.normalizeDesktopId(item) === norm);
+        });
+        if (!exists) {
+            list.push(candidate);
             Plasmoid.configuration.pinnedApps = list;
         }
     }
 
     function unpinApp(pinId, fallbackRow) {
         const list = Array.from(Plasmoid.configuration.pinnedApps);
-        let idx = pinId ? list.indexOf(pinId) : -1;
+        const norm = root.normalizeDesktopId(pinId);
+        let idx = -1;
+        if (pinId) {
+            for (let i = 0; i < list.length; i++) {
+                if (list[i] === pinId || (norm.length > 0 && root.normalizeDesktopId(list[i]) === norm)) {
+                    idx = i;
+                    break;
+                }
+            }
+        }
         if (idx === -1 && fallbackRow !== undefined && fallbackRow >= 0 && fallbackRow < list.length) {
             idx = fallbackRow;
         }
@@ -305,6 +518,41 @@ PlasmoidItem {
             const act = actionList[i];
             if (act && (act.actionId === "addToTaskManager" || act.actionId === "addToPanel")) {
                 return act;
+            }
+        }
+        return null;
+    }
+
+    function normalizeDesktopId(val) {
+        if (!val) return "";
+        let s = String(val).trim();
+        if (s.startsWith("applications:")) s = s.slice("applications:".length);
+        const slash = s.lastIndexOf("/");
+        if (slash >= 0) s = s.slice(slash + 1);
+        return s;
+    }
+
+    function resolveTaskbarTarget(pinId, srcModel, rowIdx, actionList) {
+        const direct = root.findTaskbarAction(actionList);
+        if (direct && srcModel) {
+            return { model: srcModel, row: rowIdx, action: direct };
+        }
+        const allAppsModel = rootModel.count > 0 ? rootModel.modelForRow(0) : null;
+        const normPin = root.normalizeDesktopId(pinId);
+        if (normPin.length > 0 && allAppsModel && allAppsActions.active) {
+            for (let i = 0; i < allAppsActions.count; i++) {
+                const entry = allAppsActions.objectAt(i);
+                if (entry && (entry.pinId === pinId || entry.normId === normPin)) {
+                    try {
+                        const act = root.findTaskbarAction(entry.getActionList());
+                        if (act) {
+                            return { model: allAppsModel, row: entry.row, action: act };
+                        }
+                    } catch (e) {
+                        console.warn("win12 startmenu: failed to read actionList:", e);
+                    }
+                    break;
+                }
             }
         }
         return null;
@@ -407,6 +655,11 @@ PlasmoidItem {
         readonly property real bleedRight: popupWin && popupWin.rightPadding !== undefined ? Math.max(0, popupWin.rightPadding - 1) : 9
         readonly property real bleedBottom: popupWin && popupWin.bottomPadding !== undefined ? Math.max(0, popupWin.bottomPadding - 1) : 9
 
+        readonly property color itemHoverFill: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.09)
+        readonly property color itemHoverFillClear: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.0)
+        readonly property color itemHoverBorder: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.18)
+        readonly property color itemHoverBorderClear: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.0)
+
         Layout.minimumWidth: 620
         Layout.preferredWidth: 640
         Layout.minimumHeight: compactSearch ? compactSearchHeight : (root.activeView === 0 ? homeHeight : 572)
@@ -482,12 +735,14 @@ PlasmoidItem {
             id: appContextMenu
             startRoot: root
             pinnedCount: favoritesModel.count
+            glassMode: Plasmoid.configuration.glassTransparency
         }
 
         Connections {
             target: root
             function onExpandedChanged() {
                 if (root.expanded) {
+                    root.refreshTaskbarLaunchers();
                     fullRoot.applyFloatingDialog();
                     fullRoot.focusSearchNow();
                 } else {
@@ -573,6 +828,12 @@ PlasmoidItem {
                     border.width: Plasmoid.configuration.glassTransparency ? 1 : 0
                     border.color: Qt.rgba(1, 1, 1, 0.12)
 
+                    MouseArea {
+                        anchors.fill: parent
+                        cursorShape: Qt.IBeamCursor
+                        onClicked: searchField.forceActiveFocus()
+                    }
+
                     RowLayout {
                         anchors.fill: parent
                         anchors.leftMargin: 12
@@ -630,6 +891,12 @@ PlasmoidItem {
                                 font.pixelSize: 12
                                 visible: searchField.text.length === 0
                             }
+
+                            MouseArea {
+                                anchors.fill: parent
+                                acceptedButtons: Qt.NoButton
+                                cursorShape: Qt.IBeamCursor
+                            }
                         }
 
                         MouseArea {
@@ -637,6 +904,7 @@ PlasmoidItem {
                             height: 22
                             visible: searchField.text.length > 0
                             hoverEnabled: true
+                            cursorShape: Qt.ArrowCursor
                             onClicked: {
                                 searchField.text = "";
                                 searchField.forceActiveFocus();
@@ -674,8 +942,8 @@ PlasmoidItem {
                             property int dropTargetIndex: -1
 
                             Layout.fillWidth: true
-                            Layout.leftMargin: -8
-                            Layout.rightMargin: -8
+                            Layout.leftMargin: 17
+                            Layout.rightMargin: 17
                             Layout.preferredHeight: fullRoot.pinnedRows * 84
                             cellWidth: Math.floor(width / 6)
                             cellHeight: 84
@@ -765,15 +1033,20 @@ PlasmoidItem {
                                     radius: 8
                                     readonly property bool isBeingDragged: pinnedGrid.draggedIndex === index
                                     readonly property bool isDropTarget: pinnedGrid.draggedIndex !== -1 && pinnedGrid.dropTargetIndex === index && pinnedGrid.draggedIndex !== index
+                                    readonly property bool isHovered: pinTile.containsMouse && !isBeingDragged && pinnedGrid.draggedIndex === -1
                                     opacity: isBeingDragged ? 0.45 : 1.0
                                     scale: isBeingDragged ? 0.94 : 1.0
                                     Behavior on opacity { NumberAnimation { duration: 100 } }
                                     Behavior on scale { NumberAnimation { duration: 100 } }
                                     color: isDropTarget
                                            ? Qt.rgba(Kirigami.Theme.highlightColor.r, Kirigami.Theme.highlightColor.g, Kirigami.Theme.highlightColor.b, 0.22)
-                                           : "transparent"
-                                    border.width: isDropTarget ? 1 : 0
-                                    border.color: Qt.rgba(Kirigami.Theme.highlightColor.r, Kirigami.Theme.highlightColor.g, Kirigami.Theme.highlightColor.b, 0.70)
+                                           : (isHovered ? fullRoot.itemHoverFill : fullRoot.itemHoverFillClear)
+                                    border.width: 1
+                                    border.color: isDropTarget
+                                                  ? Qt.rgba(Kirigami.Theme.highlightColor.r, Kirigami.Theme.highlightColor.g, Kirigami.Theme.highlightColor.b, 0.70)
+                                                  : (isHovered ? fullRoot.itemHoverBorder : fullRoot.itemHoverBorderClear)
+                                    Behavior on color { ColorAnimation { duration: 110; easing.type: Easing.OutCubic } }
+                                    Behavior on border.color { ColorAnimation { duration: 110; easing.type: Easing.OutCubic } }
 
                                     ColumnLayout {
                                         anchors.fill: parent
@@ -835,37 +1108,51 @@ PlasmoidItem {
                                     }
                                 }
 
-                                RowLayout {
+                                Rectangle {
                                     anchors.fill: parent
-                                    anchors.leftMargin: 12
-                                    anchors.rightMargin: 12
-                                    spacing: 12
+                                    anchors.leftMargin: 4
+                                    anchors.rightMargin: 4
+                                    anchors.topMargin: 2
+                                    anchors.bottomMargin: 2
+                                    radius: 8
+                                    color: recTile.containsMouse ? fullRoot.itemHoverFill : fullRoot.itemHoverFillClear
+                                    border.width: 1
+                                    border.color: recTile.containsMouse ? fullRoot.itemHoverBorder : fullRoot.itemHoverBorderClear
+                                    Behavior on color { ColorAnimation { duration: 110; easing.type: Easing.OutCubic } }
+                                    Behavior on border.color { ColorAnimation { duration: 110; easing.type: Easing.OutCubic } }
 
-                                    Kirigami.Icon {
-                                        width: 30
-                                        height: 30
-                                        source: model.decoration
-                                        active: recTile.containsMouse
-                                    }
-                                    ColumnLayout {
-                                        Layout.fillWidth: true
-                                        spacing: 1
-                                        PC3.Label {
-                                            Layout.fillWidth: true
-                                            elide: Text.ElideRight
-                                            text: model.display
-                                            font.pixelSize: 12
-                                            font.weight: Font.Medium
-                                            opacity: recTile.containsMouse ? 1.0 : 0.88
-                                            Behavior on opacity { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } }
+                                    RowLayout {
+                                        anchors.fill: parent
+                                        anchors.leftMargin: 8
+                                        anchors.rightMargin: 8
+                                        spacing: 12
+
+                                        Kirigami.Icon {
+                                            width: 30
+                                            height: 30
+                                            source: model.decoration
+                                            active: recTile.containsMouse
                                         }
-                                        PC3.Label {
+                                        ColumnLayout {
                                             Layout.fillWidth: true
-                                            elide: Text.ElideRight
-                                            text: model.description || i18n("Recently used")
-                                            font.pixelSize: 10
-                                            opacity: recTile.containsMouse ? 0.78 : 0.60
-                                            Behavior on opacity { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } }
+                                            spacing: 1
+                                            PC3.Label {
+                                                Layout.fillWidth: true
+                                                elide: Text.ElideRight
+                                                text: model.display
+                                                font.pixelSize: 12
+                                                font.weight: Font.Medium
+                                                opacity: recTile.containsMouse ? 1.0 : 0.88
+                                                Behavior on opacity { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } }
+                                            }
+                                            PC3.Label {
+                                                Layout.fillWidth: true
+                                                elide: Text.ElideRight
+                                                text: model.description || i18n("Recently used")
+                                                font.pixelSize: 10
+                                                opacity: recTile.containsMouse ? 0.78 : 0.60
+                                                Behavior on opacity { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } }
+                                            }
                                         }
                                     }
                                 }
@@ -912,19 +1199,29 @@ PlasmoidItem {
                                         }
                                     }
 
-                                    RowLayout {
+                                    Rectangle {
                                         anchors.fill: parent
-                                        anchors.leftMargin: 10
-                                        anchors.rightMargin: 10
-                                        spacing: 12
-                                        Kirigami.Icon { width: 24; height: 24; source: model.decoration; active: allAppTile.containsMouse }
-                                        PC3.Label {
-                                            Layout.fillWidth: true
-                                            elide: Text.ElideRight
-                                            text: model.display
-                                            font.pixelSize: 12
-                                            opacity: allAppTile.containsMouse ? 1.0 : 0.86
-                                            Behavior on opacity { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } }
+                                        radius: 6
+                                        color: allAppTile.containsMouse ? fullRoot.itemHoverFill : fullRoot.itemHoverFillClear
+                                        border.width: 1
+                                        border.color: allAppTile.containsMouse ? fullRoot.itemHoverBorder : fullRoot.itemHoverBorderClear
+                                        Behavior on color { ColorAnimation { duration: 110; easing.type: Easing.OutCubic } }
+                                        Behavior on border.color { ColorAnimation { duration: 110; easing.type: Easing.OutCubic } }
+
+                                        RowLayout {
+                                            anchors.fill: parent
+                                            anchors.leftMargin: 10
+                                            anchors.rightMargin: 10
+                                            spacing: 12
+                                            Kirigami.Icon { width: 24; height: 24; source: model.decoration; active: allAppTile.containsMouse }
+                                            PC3.Label {
+                                                Layout.fillWidth: true
+                                                elide: Text.ElideRight
+                                                text: model.display
+                                                font.pixelSize: 12
+                                                opacity: allAppTile.containsMouse ? 1.0 : 0.86
+                                                Behavior on opacity { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } }
+                                            }
                                         }
                                     }
                                 }
@@ -971,31 +1268,41 @@ PlasmoidItem {
                                         }
                                     }
 
-                                    RowLayout {
+                                    Rectangle {
                                         anchors.fill: parent
-                                        anchors.leftMargin: 10
-                                        anchors.rightMargin: 10
-                                        spacing: 12
-                                        Kirigami.Icon { width: 28; height: 28; source: model.decoration; active: moreRecTile.containsMouse }
-                                        ColumnLayout {
-                                            Layout.fillWidth: true
-                                            spacing: 1
-                                            PC3.Label {
+                                        radius: 6
+                                        color: moreRecTile.containsMouse ? fullRoot.itemHoverFill : fullRoot.itemHoverFillClear
+                                        border.width: 1
+                                        border.color: moreRecTile.containsMouse ? fullRoot.itemHoverBorder : fullRoot.itemHoverBorderClear
+                                        Behavior on color { ColorAnimation { duration: 110; easing.type: Easing.OutCubic } }
+                                        Behavior on border.color { ColorAnimation { duration: 110; easing.type: Easing.OutCubic } }
+
+                                        RowLayout {
+                                            anchors.fill: parent
+                                            anchors.leftMargin: 10
+                                            anchors.rightMargin: 10
+                                            spacing: 12
+                                            Kirigami.Icon { width: 28; height: 28; source: model.decoration; active: moreRecTile.containsMouse }
+                                            ColumnLayout {
                                                 Layout.fillWidth: true
-                                                elide: Text.ElideRight
-                                                text: model.display
-                                                font.pixelSize: 12
-                                                font.weight: Font.Medium
-                                                opacity: moreRecTile.containsMouse ? 1.0 : 0.88
-                                                Behavior on opacity { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } }
-                                            }
-                                            PC3.Label {
-                                                Layout.fillWidth: true
-                                                elide: Text.ElideRight
-                                                text: model.description || i18n("Recently used")
-                                                font.pixelSize: 10
-                                                opacity: moreRecTile.containsMouse ? 0.78 : 0.60
-                                                Behavior on opacity { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } }
+                                                spacing: 1
+                                                PC3.Label {
+                                                    Layout.fillWidth: true
+                                                    elide: Text.ElideRight
+                                                    text: model.display
+                                                    font.pixelSize: 12
+                                                    font.weight: Font.Medium
+                                                    opacity: moreRecTile.containsMouse ? 1.0 : 0.88
+                                                    Behavior on opacity { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } }
+                                                }
+                                                PC3.Label {
+                                                    Layout.fillWidth: true
+                                                    elide: Text.ElideRight
+                                                    text: model.description || i18n("Recently used")
+                                                    font.pixelSize: 10
+                                                    opacity: moreRecTile.containsMouse ? 0.78 : 0.60
+                                                    Behavior on opacity { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } }
+                                                }
                                             }
                                         }
                                     }
@@ -1035,19 +1342,29 @@ PlasmoidItem {
                                         }
                                     }
 
-                                    RowLayout {
+                                    Rectangle {
                                         anchors.fill: parent
-                                        anchors.leftMargin: 10
-                                        anchors.rightMargin: 10
-                                        spacing: 10
-                                        Kirigami.Icon { width: 24; height: 24; source: model.decoration; active: searchTile.containsMouse }
-                                        PC3.Label {
-                                            Layout.fillWidth: true
-                                            elide: Text.ElideRight
-                                            text: model.display
-                                            font.pixelSize: 13
-                                            opacity: searchTile.containsMouse ? 1.0 : 0.86
-                                            Behavior on opacity { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } }
+                                        radius: 6
+                                        color: searchTile.containsMouse ? fullRoot.itemHoverFill : fullRoot.itemHoverFillClear
+                                        border.width: 1
+                                        border.color: searchTile.containsMouse ? fullRoot.itemHoverBorder : fullRoot.itemHoverBorderClear
+                                        Behavior on color { ColorAnimation { duration: 110; easing.type: Easing.OutCubic } }
+                                        Behavior on border.color { ColorAnimation { duration: 110; easing.type: Easing.OutCubic } }
+
+                                        RowLayout {
+                                            anchors.fill: parent
+                                            anchors.leftMargin: 10
+                                            anchors.rightMargin: 10
+                                            spacing: 10
+                                            Kirigami.Icon { width: 24; height: 24; source: model.decoration; active: searchTile.containsMouse }
+                                            PC3.Label {
+                                                Layout.fillWidth: true
+                                                elide: Text.ElideRight
+                                                text: model.display
+                                                font.pixelSize: 13
+                                                opacity: searchTile.containsMouse ? 1.0 : 0.86
+                                                Behavior on opacity { NumberAnimation { duration: 110; easing.type: Easing.OutCubic } }
+                                            }
                                         }
                                     }
                                 }

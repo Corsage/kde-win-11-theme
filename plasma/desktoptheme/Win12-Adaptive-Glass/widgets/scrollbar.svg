@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="40" viewBox="0 0 110 40">
+  <defs>
+    <style id="current-color-scheme" type="text/css">
+      .ColorScheme-Background { color: #141414; }
+      .ColorScheme-Text { color: #f3f3f3; }
+      .ColorScheme-Highlight { color: #4cc2ff; }
+    </style>
+  </defs>
+
+  <rect id="hint-tile-center" x="0" y="0" width="2" height="2" fill="#ff00ff" fill-opacity="0"/>
+
+  <rect id="hint-scrollbar-size" x="4" y="0" width="6" height="6" fill="#ff0000" fill-opacity="0"/>
+
+  <g id="background-vertical-center" transform="translate(12,12)"><rect width="4" height="4" fill="currentColor" fill-opacity="0.0" class="ColorScheme-Text"/></g>
+  <g id="background-vertical-top" transform="translate(12,10)"><rect width="4" height="2" fill="none"/></g>
+  <g id="background-vertical-bottom" transform="translate(12,16)"><rect width="4" height="2" fill="none"/></g>
+  <g id="background-vertical-left" transform="translate(10,12)"><rect width="2" height="4" fill="none"/></g>
+  <g id="background-vertical-right" transform="translate(16,12)"><rect width="2" height="4" fill="none"/></g>
+  <g id="background-vertical-topleft" transform="translate(10,10)"><rect width="2" height="2" fill="none"/></g>
+  <g id="background-vertical-topright" transform="translate(16,10)"><rect width="2" height="2" fill="none"/></g>
+  <g id="background-vertical-bottomleft" transform="translate(10,16)"><rect width="2" height="2" fill="none"/></g>
+  <g id="background-vertical-bottomright" transform="translate(16,16)"><rect width="2" height="2" fill="none"/></g>
+
+  <g id="background-horizontal-center" transform="translate(32,12)"><rect width="4" height="4" fill="currentColor" fill-opacity="0.0" class="ColorScheme-Text"/></g>
+  <g id="background-horizontal-top" transform="translate(32,10)"><rect width="4" height="2" fill="none"/></g>
+  <g id="background-horizontal-bottom" transform="translate(32,16)"><rect width="4" height="2" fill="none"/></g>
+  <g id="background-horizontal-left" transform="translate(30,12)"><rect width="2" height="4" fill="none"/></g>
+  <g id="background-horizontal-right" transform="translate(36,12)"><rect width="2" height="4" fill="none"/></g>
+  <g id="background-horizontal-topleft" transform="translate(30,10)"><rect width="2" height="2" fill="none"/></g>
+  <g id="background-horizontal-topright" transform="translate(36,10)"><rect width="2" height="2" fill="none"/></g>
+  <g id="background-horizontal-bottomleft" transform="translate(30,16)"><rect width="2" height="2" fill="none"/></g>
+  <g id="background-horizontal-bottomright" transform="translate(36,16)"><rect width="2" height="2" fill="none"/></g>
+
+  <g id="slider-center" transform="translate(53,13)"><rect width="6" height="6" fill="currentColor" fill-opacity="0.28" class="ColorScheme-Text"/></g>
+  <g id="slider-top" transform="translate(53,10)"><rect width="6" height="3" fill="none"/><rect x="0" y="0" width="6" height="3" fill="currentColor" fill-opacity="0.28" class="ColorScheme-Text"/></g>
+  <g id="slider-bottom" transform="translate(53,19)"><rect width="6" height="3" fill="none"/><rect x="0" y="0" width="6" height="3" fill="currentColor" fill-opacity="0.28" class="ColorScheme-Text"/></g>
+  <g id="slider-left" transform="translate(50,13)"><rect width="3" height="6" fill="none"/><rect x="0" y="0" width="3" height="6" fill="currentColor" fill-opacity="0.28" class="ColorScheme-Text"/></g>
+  <g id="slider-right" transform="translate(59,13)"><rect width="3" height="6" fill="none"/><rect x="0" y="0" width="3" height="6" fill="currentColor" fill-opacity="0.28" class="ColorScheme-Text"/></g>
+  <g id="slider-topleft" transform="translate(50,10)"><rect width="3" height="3" fill="none"/><path d="M 3,0 A 3,3 0 0 0 0,3 L 3,3 Z" fill="currentColor" fill-opacity="0.28" class="ColorScheme-Text"/></g>
+  <g id="slider-topright" transform="translate(59,10)"><rect width="3" height="3" fill="none"/><path d="M 0,0 L 0,3 L 3,3 A 3,3 0 0 0 0,0 Z" fill="currentColor" fill-opacity="0.28" class="ColorScheme-Text"/></g>
+  <g id="slider-bottomleft" transform="translate(50,19)"><rect width="3" height="3" fill="none"/><path d="M 0,0 A 3,3 0 0 0 3,3 L 3,0 Z" fill="currentColor" fill-opacity="0.28" class="ColorScheme-Text"/></g>
+  <g id="slider-bottomright" transform="translate(59,19)"><rect width="3" height="3" fill="none"/><path d="M 0,0 L 0,3 A 3,3 0 0 0 3,0 Z" fill="currentColor" fill-opacity="0.28" class="ColorScheme-Text"/></g>
+
+  <g id="mouseover-slider-center" transform="translate(78,13)"><rect width="6" height="6" fill="currentColor" fill-opacity="0.5" class="ColorScheme-Text"/></g>
+  <g id="mouseover-slider-top" transform="translate(78,10)"><rect width="6" height="3" fill="none"/><rect x="0" y="0" width="6" height="3" fill="currentColor" fill-opacity="0.5" class="ColorScheme-Text"/></g>
+  <g id="mouseover-slider-bottom" transform="translate(78,19)"><rect width="6" height="3" fill="none"/><rect x="0" y="0" width="6" height="3" fill="currentColor" fill-opacity="0.5" class="ColorScheme-Text"/></g>
+  <g id="mouseover-slider-left" transform="translate(75,13)"><rect width="3" height="6" fill="none"/><rect x="0" y="0" width="3" height="6" fill="currentColor" fill-opacity="0.5" class="ColorScheme-Text"/></g>
+  <g id="mouseover-slider-right" transform="translate(84,13)"><rect width="3" height="6" fill="none"/><rect x="0" y="0" width="3" height="6" fill="currentColor" fill-opacity="0.5" class="ColorScheme-Text"/></g>
+  <g id="mouseover-slider-topleft" transform="translate(75,10)"><rect width="3" height="3" fill="none"/><path d="M 3,0 A 3,3 0 0 0 0,3 L 3,3 Z" fill="currentColor" fill-opacity="0.5" class="ColorScheme-Text"/></g>
+  <g id="mouseover-slider-topright" transform="translate(84,10)"><rect width="3" height="3" fill="none"/><path d="M 0,0 L 0,3 L 3,3 A 3,3 0 0 0 0,0 Z" fill="currentColor" fill-opacity="0.5" class="ColorScheme-Text"/></g>
+  <g id="mouseover-slider-bottomleft" transform="translate(75,19)"><rect width="3" height="3" fill="none"/><path d="M 0,0 A 3,3 0 0 0 3,3 L 3,0 Z" fill="currentColor" fill-opacity="0.5" class="ColorScheme-Text"/></g>
+  <g id="mouseover-slider-bottomright" transform="translate(84,19)"><rect width="3" height="3" fill="none"/><path d="M 0,0 L 0,3 A 3,3 0 0 0 3,0 Z" fill="currentColor" fill-opacity="0.5" class="ColorScheme-Text"/></g>
+</svg>
