@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Midnight Glass Theme Project"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Compact Windows 11-style USB and removable device notifier with one-click mount, open, and safe eject.",
+        "Icon": "drive-removable-media-usb-symbolic",
+        "Id": "com.win12.devicenotifier",
+        "License": "GPL-3.0-or-later",
+        "Name": "Win11 USB & Devices",
+        "Version": "1.0.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -898,7 +898,7 @@ PlasmoidItem {
                                 Layout.preferredHeight: 18
                                 source: isWifi ? "network-wireless-symbolic" : "network-wired-symbolic"
                                 isMask: true
-                                color: isConnected ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
+                                color: isConnected ? Kirigami.Theme.textColor : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.72)
                             }
 
                             ColumnLayout {
@@ -915,8 +915,8 @@ PlasmoidItem {
                                     visible: isConnected || isConnecting
                                     text: isConnecting ? i18n("Connecting…") : i18n("Connected")
                                     font.pixelSize: 10
-                                    color: Kirigami.Theme.highlightColor
-                                    opacity: 0.9
+                                    color: Kirigami.Theme.textColor
+                                    opacity: 0.72
                                 }
                             }
                         }
@@ -982,7 +982,7 @@ PlasmoidItem {
                                 Layout.preferredHeight: 18
                                 source: (dev && dev.icon) ? dev.icon : "network-bluetooth-symbolic"
                                 isMask: true
-                                color: (dev && dev.connected) ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
+                                color: (dev && dev.connected) ? Kirigami.Theme.textColor : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.72)
                             }
 
                             ColumnLayout {
@@ -1007,8 +1007,8 @@ PlasmoidItem {
                                         return i18n("Paired");
                                     }
                                     font.pixelSize: 10
-                                    color: (dev && dev.connected) ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
-                                    opacity: (dev && dev.connected) ? 0.9 : 0.6
+                                    color: Kirigami.Theme.textColor
+                                    opacity: (dev && dev.connected) ? 0.78 : 0.52
                                 }
                             }
                         }
@@ -1068,7 +1068,7 @@ PlasmoidItem {
                             width: 3
                             height: 18
                             radius: 2
-                            color: Kirigami.Theme.highlightColor
+                            color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.85)
                         }
 
                         RowLayout {
@@ -1084,7 +1084,7 @@ PlasmoidItem {
                                 Layout.preferredHeight: 18
                                 source: (sinkObj && sinkObj.iconName) ? sinkObj.iconName : "audio-speakers-symbolic"
                                 isMask: true
-                                color: isDefault ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
+                                color: isDefault ? Kirigami.Theme.textColor : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.72)
                             }
 
                             PC3.Label {

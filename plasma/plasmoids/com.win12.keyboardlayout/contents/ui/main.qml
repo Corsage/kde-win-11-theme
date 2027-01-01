@@ -159,7 +159,7 @@ PlasmoidItem {
                         width: 3
                         height: 16
                         radius: 2
-                        color: Kirigami.Theme.highlightColor
+                        color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.85)
                     }
 
                     RowLayout {
@@ -173,7 +173,8 @@ PlasmoidItem {
                             text: String(modelData.displayName || modelData.shortName || "").toUpperCase()
                             font.pixelSize: 11
                             font.weight: Font.DemiBold
-                            color: isSelected ? Kirigami.Theme.highlightColor : Kirigami.Theme.textColor
+                            color: Kirigami.Theme.textColor
+                            opacity: isSelected ? 1.0 : 0.72
                         }
 
                         PC3.Label {

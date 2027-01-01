@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="100" viewBox="0 0 120 100">
+  <defs>
+    <style id="current-color-scheme" type="text/css">
+      .ColorScheme-Background { color: #141414; }
+      .ColorScheme-Text { color: #f3f3f3; }
+      .ColorScheme-Highlight { color: #e5e5e5; }
+    </style>
+  </defs>
+
+  <rect id="hint-tile-center" x="0" y="0" width="2" height="2" fill="#ff00ff" fill-opacity="0"/>
+
+  <rect id="hint-handle-size" x="4" y="0" width="20" height="20" fill="#ff00ff" fill-opacity="0"/>
+
+  <rect id="groove-center" x="12" y="28" width="12" height="2" fill="currentColor" fill-opacity="0.22" class="ColorScheme-Text"/>
+  <rect id="groove-top" x="12" y="26" width="12" height="2" fill="currentColor" fill-opacity="0.22" class="ColorScheme-Text"/>
+  <rect id="groove-bottom" x="12" y="30" width="12" height="2" fill="currentColor" fill-opacity="0.22" class="ColorScheme-Text"/>
+  <rect id="groove-left" x="10" y="28" width="2" height="2" fill="currentColor" fill-opacity="0.22" class="ColorScheme-Text"/>
+  <rect id="groove-right" x="24" y="28" width="2" height="2" fill="currentColor" fill-opacity="0.22" class="ColorScheme-Text"/>
+  <g id="groove-topleft" transform="translate(10,26)"><rect width="2" height="2" fill="none"/><path d="M 2,0 A 2,2 0 0 0 0,2 L 2,2 Z" fill="currentColor" fill-opacity="0.22" class="ColorScheme-Text"/></g>
+  <g id="groove-topright" transform="translate(24,26)"><rect width="2" height="2" fill="none"/><path d="M 0,0 L 0,2 L 2,2 A 2,2 0 0 0 0,0 Z" fill="currentColor" fill-opacity="0.22" class="ColorScheme-Text"/></g>
+  <g id="groove-bottomleft" transform="translate(10,30)"><rect width="2" height="2" fill="none"/><path d="M 0,0 A 2,2 0 0 0 2,2 L 2,0 Z" fill="currentColor" fill-opacity="0.22" class="ColorScheme-Text"/></g>
+  <g id="groove-bottomright" transform="translate(24,30)"><rect width="2" height="2" fill="none"/><path d="M 0,0 L 0,2 A 2,2 0 0 0 2,0 Z" fill="currentColor" fill-opacity="0.22" class="ColorScheme-Text"/></g>
+
+  <rect id="groove-highlight-center" x="42" y="28" width="12" height="2" fill="currentColor" fill-opacity="0.86" class="ColorScheme-Text"/>
+  <rect id="groove-highlight-top" x="42" y="26" width="12" height="2" fill="currentColor" fill-opacity="0.86" class="ColorScheme-Text"/>
+  <rect id="groove-highlight-bottom" x="42" y="30" width="12" height="2" fill="currentColor" fill-opacity="0.86" class="ColorScheme-Text"/>
+  <rect id="groove-highlight-left" x="40" y="28" width="2" height="2" fill="currentColor" fill-opacity="0.86" class="ColorScheme-Text"/>
+  <rect id="groove-highlight-right" x="54" y="28" width="2" height="2" fill="currentColor" fill-opacity="0.86" class="ColorScheme-Text"/>
+  <g id="groove-highlight-topleft" transform="translate(40,26)"><rect width="2" height="2" fill="none"/><path d="M 2,0 A 2,2 0 0 0 0,2 L 2,2 Z" fill="currentColor" fill-opacity="0.86" class="ColorScheme-Text"/></g>
+  <g id="groove-highlight-topright" transform="translate(54,26)"><rect width="2" height="2" fill="none"/><path d="M 0,0 L 0,2 L 2,2 A 2,2 0 0 0 0,0 Z" fill="currentColor" fill-opacity="0.86" class="ColorScheme-Text"/></g>
+  <g id="groove-highlight-bottomleft" transform="translate(40,30)"><rect width="2" height="2" fill="none"/><path d="M 0,0 A 2,2 0 0 0 2,2 L 2,0 Z" fill="currentColor" fill-opacity="0.86" class="ColorScheme-Text"/></g>
+  <g id="groove-highlight-bottomright" transform="translate(54,30)"><rect width="2" height="2" fill="none"/><path d="M 0,0 L 0,2 A 2,2 0 0 0 2,0 Z" fill="currentColor" fill-opacity="0.86" class="ColorScheme-Text"/></g>
+
+  <g id="horizontal-slider-handle" transform="translate(10,44)">
+    <rect width="20" height="20" fill="none"/>
+    <circle cx="10" cy="10" r="8.5" fill="currentColor" fill-opacity="0.96" class="ColorScheme-Background"/>
+    <circle cx="10" cy="10" r="8.5" fill="currentColor" fill-opacity="0.16" class="ColorScheme-Text"/>
+    <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.24" class="ColorScheme-Text"/>
+    <circle cx="10" cy="10" r="4.4" fill="currentColor" fill-opacity="0.92" class="ColorScheme-Text"/>
+  </g>
+
+  <g id="horizontal-slider-hover" transform="translate(36,44)">
+    <rect width="20" height="20" fill="none"/>
+    <circle cx="10" cy="10" r="8.5" fill="currentColor" fill-opacity="0.96" class="ColorScheme-Background"/>
+    <circle cx="10" cy="10" r="8.5" fill="currentColor" fill-opacity="0.16" class="ColorScheme-Text"/>
+    <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.36" class="ColorScheme-Text"/>
+    <circle cx="10" cy="10" r="5.4" fill="currentColor" fill-opacity="0.92" class="ColorScheme-Text"/>
+  </g>
+
+  <g id="horizontal-slider-focus" transform="translate(62,44)">
+    <rect width="20" height="20" fill="none"/>
+    <circle cx="10" cy="10" r="8.5" fill="currentColor" fill-opacity="0.96" class="ColorScheme-Background"/>
+    <circle cx="10" cy="10" r="8.5" fill="currentColor" fill-opacity="0.16" class="ColorScheme-Text"/>
+    <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.55" class="ColorScheme-Text"/>
+    <circle cx="10" cy="10" r="5.0" fill="currentColor" fill-opacity="0.92" class="ColorScheme-Text"/>
+  </g>
+
+  <g id="horizontal-slider-shadow" transform="translate(88,44)"><rect width="20" height="20" fill="none"/><circle cx="10" cy="11" r="8.5" fill="#000000" fill-opacity="0.18"/></g>
+
+  <g id="vertical-slider-handle" transform="translate(10,72)">
+    <rect width="20" height="20" fill="none"/>
+    <circle cx="10" cy="10" r="8.5" fill="currentColor" fill-opacity="0.96" class="ColorScheme-Background"/>
+    <circle cx="10" cy="10" r="8.5" fill="currentColor" fill-opacity="0.16" class="ColorScheme-Text"/>
+    <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.24" class="ColorScheme-Text"/>
+    <circle cx="10" cy="10" r="4.4" fill="currentColor" fill-opacity="0.92" class="ColorScheme-Text"/>
+  </g>
+
+  <g id="vertical-slider-hover" transform="translate(36,72)">
+    <rect width="20" height="20" fill="none"/>
+    <circle cx="10" cy="10" r="8.5" fill="currentColor" fill-opacity="0.96" class="ColorScheme-Background"/>
+    <circle cx="10" cy="10" r="8.5" fill="currentColor" fill-opacity="0.16" class="ColorScheme-Text"/>
+    <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.36" class="ColorScheme-Text"/>
+    <circle cx="10" cy="10" r="5.4" fill="currentColor" fill-opacity="0.92" class="ColorScheme-Text"/>
+  </g>
+
+  <g id="vertical-slider-focus" transform="translate(62,72)">
+    <rect width="20" height="20" fill="none"/>
+    <circle cx="10" cy="10" r="8.5" fill="currentColor" fill-opacity="0.96" class="ColorScheme-Background"/>
+    <circle cx="10" cy="10" r="8.5" fill="currentColor" fill-opacity="0.16" class="ColorScheme-Text"/>
+    <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.55" class="ColorScheme-Text"/>
+    <circle cx="10" cy="10" r="5.0" fill="currentColor" fill-opacity="0.92" class="ColorScheme-Text"/>
+  </g>
+
+  <g id="vertical-slider-shadow" transform="translate(88,72)"><rect width="20" height="20" fill="none"/><circle cx="10" cy="11" r="8.5" fill="#000000" fill-opacity="0.18"/></g>
+</svg>

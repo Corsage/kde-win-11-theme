@@ -103,7 +103,7 @@ midSpacer.writeConfig("length", 18);
 
 // Right: Win11 App Tray + USB Device Notifier + Keyboard Layout + Win11 Quick Settings + Spacer + Clock + Notifications + Show Desktop
 panel.addWidget("com.win12.systray");
-panel.addWidget("org.kde.plasma.devicenotifier");
+panel.addWidget("com.win12.devicenotifier");
 panel.addWidget("com.win12.keyboardlayout");
 panel.addWidget("com.win12.quicksettings");
 
@@ -124,5 +124,5 @@ clock.writeConfig("dateDisplayFormat", "BelowTime");
 clock.writeConfig("dateFormat", "custom");
 clock.writeConfig("customDateFormat", "ddd, MMMM d");
 
-panel.addWidget("org.kde.plasma.notifications");
+panel.addWidget("com.win12.notifications");
 panel.addWidget("com.win12.showdesktop");

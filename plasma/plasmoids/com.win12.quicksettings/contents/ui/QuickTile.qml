@@ -23,9 +23,11 @@ ColumnLayout {
     readonly property color idleHoverFill: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.11)
     readonly property color idleBorder: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.12)
     readonly property color idleHoverBorder: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.22)
-    readonly property color activeFill: Qt.rgba(Kirigami.Theme.highlightColor.r, Kirigami.Theme.highlightColor.g, Kirigami.Theme.highlightColor.b, 0.88)
-    readonly property color activeHoverFill: Qt.rgba(Kirigami.Theme.highlightColor.r, Kirigami.Theme.highlightColor.g, Kirigami.Theme.highlightColor.b, 1.0)
-    readonly property color activeIconColor: Kirigami.Theme.highlightedTextColor
+    // Win11 neutral monochrome frosted-white active tile (no Breeze blue)
+    readonly property color activeFill: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.86)
+    readonly property color activeHoverFill: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.96)
+    readonly property color activeBorder: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.95)
+    readonly property color activeIconColor: Kirigami.Theme.backgroundColor
 
     Rectangle {
         id: pill
@@ -42,7 +44,7 @@ ColumnLayout {
         border.width: 1
         border.color: {
             if (tileRoot.active) {
-                return Qt.rgba(Kirigami.Theme.highlightColor.r, Kirigami.Theme.highlightColor.g, Kirigami.Theme.highlightColor.b, 0.95);
+                return tileRoot.activeBorder;
             }
             return (leftMouse.containsMouse || rightMouse.containsMouse) ? tileRoot.idleHoverBorder : tileRoot.idleBorder;
         }
